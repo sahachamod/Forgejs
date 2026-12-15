@@ -1,7 +1,7 @@
 # ForgeJS
 
-A Laravel-inspired, opinionated full-stack framework: a Fastify API with a Laravel-style
-folder structure, a React + Tailwind frontend, SQL or NoSQL out of the box, and a CLI
+An opinionated full-stack framework: a Fastify API with a structured, convention-based
+folder layout, a React + Tailwind frontend, SQL or NoSQL out of the box, and a CLI
 that scaffolds all of it plus 20 prebuilt, mobile-responsive Tailwind components.
 
 ## What you get
@@ -12,7 +12,7 @@ that scaffolds all of it plus 20 prebuilt, mobile-responsive Tailwind components
 - **SQL or NoSQL, chosen at setup**: PostgreSQL, MySQL, or SQLite via Knex, or MongoDB via
   Mongoose (`--db postgres|mysql|sqlite|mongodb|none`). `make:model` generates the right
   kind of model for whichever driver the project uses.
-- **Artisan-style generators**: `make:controller`, `make:middleware`, `make:model`,
+- **Code generators**: `make:controller`, `make:middleware`, `make:model`,
   `make:service`, `make:route` (auto-wires into `routes/index.ts`), `make:migration`,
   `make:seeder`.
 - **Database commands**: `db:migrate`, `db:rollback`, `db:seed`.
