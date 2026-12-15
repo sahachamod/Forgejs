@@ -4,6 +4,7 @@ import { createUser, findUserByEmail, findUserById } from "../../../Models/User.
 import { UserRegistered } from "../../../Events/UserRegistered.js";
 import { UserPolicy } from "../../../Policies/UserPolicy.js";
 import { authorize } from "../../../Services/Gate.js";
+import { AuditLogger } from "../../../Services/AuditLogger.js";
 
 interface Credentials {
   email: string;
@@ -11,8 +12,8 @@ interface Credentials {
   name?: string;
 }
 
-function publicUser(user: { id: string; email: string; name?: string }) {
-  return { id: user.id, email: user.email, name: user.name };
+function publicUser(user: { id: string; email: string; name?: string; role: string }) {
+  return { id: user.id, email: user.email, name: user.name, role: user.role };
 }
 
 export class AuthController {
@@ -33,6 +34,7 @@ export class AuthController {
     const passwordHash = await hashPassword(password);
     const user = await createUser({ email, name, passwordHash });
     request.server.events.emit(new UserRegistered(publicUser(user)));
+    AuditLogger.record({ actorId: user.id, actorEmail: user.email, action: "user.registered", ip: request.ip });
 
     request.session.set("userId", user.id);
     await request.session.save();
@@ -45,9 +47,11 @@ export class AuthController {
     const user = await findUserByEmail(email);
 
     if (!user || !(await verifyPassword(password, user.passwordHash))) {
+      AuditLogger.record({ actorEmail: email, action: "user.login_failed", ip: request.ip });
       return reply.code(401).send({ message: "Invalid email or password" });
     }
 
+    AuditLogger.record({ actorId: user.id, actorEmail: user.email, action: "user.login", ip: request.ip });
     request.session.set("userId", user.id);
     await request.session.save();
 
@@ -55,7 +59,11 @@ export class AuthController {
   }
 
   async logout(request: FastifyRequest, reply: FastifyReply) {
+    const userId = request.session.get("userId");
     await request.session.destroy();
+    if (userId) {
+      AuditLogger.record({ actorId: userId, action: "user.logout", ip: request.ip });
+    }
     return reply.code(204).send();
   }
 
@@ -70,6 +78,11 @@ export class AuthController {
     // way and actually get refused when actor.id !== target.id.
     authorize(UserPolicy.view(publicUser(user), publicUser(user)));
     return reply.send({ data: publicUser(user) });
+  }
+
+  /** GET /api/auth/admin/ping - demonstrates requireRole("admin"); see routes.ts. */
+  async adminPing(_request: FastifyRequest, reply: FastifyReply) {
+    return reply.send({ data: "pong (admin-only)" });
   }
 }
 

@@ -3,10 +3,14 @@ import path from "node:path";
 import prompts from "prompts";
 import { Command } from "commander";
 import { log } from "../utils/logger.js";
-import { apiDir, findProjectRoot, readProjectConfig, webSrcDir } from "../utils/project.js";
+import { apiDir, apiSrcDir, findProjectRoot, readProjectConfig, webSrcDir } from "../utils/project.js";
 import { applyAuthStrategy, AUTH_STRATEGIES, AUTH_STRATEGY_LABELS, type AuthStrategy } from "../utils/auth.js";
-import { authTemplatesDir } from "../utils/paths.js";
+import { authTemplatesDir, scriptsDir } from "../utils/paths.js";
+import { run } from "../utils/exec.js";
+import { loadEnvFile } from "../utils/env.js";
 import type { DbDriver } from "../utils/database.js";
+
+const setUserRoleScript = path.join(scriptsDir, "set-user-role.mjs");
 
 export function registerAuthCommand(program: Command) {
   program
@@ -122,6 +126,29 @@ export function registerAuthCommand(program: Command) {
         log.success("Added SignUp/SignIn pages, routed at /sign-up and /sign-in.");
       } else {
         log.info("Pages already existed; routes are wired up.");
+      }
+    });
+
+  program
+    .command("user:role <email> <role>")
+    .description("Set a user's RBAC role by email (e.g. `forgejs user:role jane@example.com admin`)")
+    .action(async (email: string, role: string) => {
+      const root = findProjectRoot(process.cwd());
+      const config = await readProjectConfig(root);
+
+      if (!config.auth || config.auth.strategy === "none") {
+        log.error("This project has no auth strategy configured - there's no User model/role to set.");
+        process.exitCode = 1;
+        return;
+      }
+
+      const cwd = apiDir(root);
+      const env = await loadEnvFile(cwd);
+      try {
+        await run("npx", ["tsx", setUserRoleScript, apiSrcDir(root), email, role], cwd, env);
+      } catch (err) {
+        log.error((err as Error).message);
+        process.exitCode = 1;
       }
     });
 }

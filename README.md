@@ -37,7 +37,7 @@ scaffolds all of it plus **20 prebuilt, mobile-responsive Tailwind components**.
 |---|---|
 | 🏗️ **`forgejs new <app>`** | Scaffolds a Fastify API (`app/Http/Controllers`, `Middleware`, `Models`, `Services`, `Events`/`Listeners`, `Jobs`, `Policies`, `routes`, `database`) and a React + Vite + Tailwind frontend as one npm workspace. |
 | 🗄️ **SQL or NoSQL, chosen at setup** | PostgreSQL, MySQL, or SQLite via Knex — or MongoDB via Mongoose (`--db postgres\|mysql\|sqlite\|mongodb\|none`). `make:model` generates the right kind of model for whichever driver the project uses; SQL models get `hasMany`/`belongsTo`/`hasOne` relation helpers for free. |
-| 🔐 **Auth, built in** | `--auth session\|jwt`, argon2id password hashing, CSRF on every mutating auth route, and `make:auth-pages` for ready-made SignUp/SignIn screens. |
+| 🔐 **Auth, built in** | `--auth session\|jwt`, argon2id password hashing, CSRF on every mutating auth route, RBAC (`requireRole`/`requirePermission`, granted via `forgejs user:role`), audit logging on every sensitive action, and `make:auth-pages` for ready-made SignUp/SignIn screens. |
 | 🛡️ **Production hardening, by default** | Helmet security headers, rate limiting, schema validation, a unified error shape, OpenAPI docs at `/docs`, Vitest, Docker + CI — all wired in, no opt-in required. |
 | ⚙️ **App-layer building blocks** | A BullMQ + Redis job queue (retries, backoff, dead-letter), in-process events/listeners, policies + a `Gate.authorize()`, a Redis-backed cache, mail (log/SMTP), and local file storage — each a few lines, not a new framework to learn. |
 | ⚡ **Code generators** | `make:controller`, `make:middleware`, `make:model`, `make:service`, `make:request`, `make:job`, `make:event`, `make:listener`, `make:policy`, `make:route` (auto-wires into `routes/index.ts`), `make:migration`, `make:seeder`. |
@@ -178,6 +178,7 @@ node bin/forgejs.js --help
 | `make:seeder <name>` | New seeder |
 | `make:auth <session\|jwt>` | Add an auth strategy to an existing project |
 | `make:auth-pages` | Add SignUp/SignIn pages at `/sign-up` and `/sign-in` |
+| `user:role <email> <role>` | Grant an RBAC role to a user |
 | `db:migrate` / `db:rollback` | Run / undo migrations |
 | `db:seed [name]` | Run seeders |
 | `ui:list` / `ui:add <names...>` / `ui:remove <names...>` | Browse / install / remove components |

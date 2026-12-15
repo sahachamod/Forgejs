@@ -3,6 +3,7 @@ export interface AuthUser {
   email: string;
   name?: string;
   passwordHash: string;
+  role: string;
 }
 
 /**
@@ -23,8 +24,15 @@ export async function findUserById(id: string): Promise<AuthUser | undefined> {
 }
 
 export async function createUser(data: { email: string; name?: string; passwordHash: string }): Promise<AuthUser> {
+  // Role always defaults to "user" here - there's no self-service way to sign up as
+  // anything else. Grant elevated roles with `forgejs user:role <email> <role>`.
   const id = String(nextId++);
-  const user: AuthUser = { id, email: data.email, name: data.name, passwordHash: data.passwordHash };
+  const user: AuthUser = { id, email: data.email, name: data.name, passwordHash: data.passwordHash, role: "user" };
   users.set(id, user);
   return user;
+}
+
+export async function setUserRole(id: string, role: string): Promise<void> {
+  const user = users.get(id);
+  if (user) user.role = role;
 }

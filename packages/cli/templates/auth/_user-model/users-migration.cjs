@@ -5,6 +5,7 @@ exports.up = function up(knex) {
     table.string("email").notNullable().unique();
     table.string("name");
     table.string("password_hash").notNullable();
+    table.string("role").notNullable().defaultTo("user");
     table.timestamps(true, true);
   });
 };

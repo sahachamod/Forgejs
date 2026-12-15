@@ -17,6 +17,7 @@ apps/
           Requests/        Request validation (one class per endpoint)
           Resources/        Response shaping/transformers
         Models/            forgejs make:model - SQL models extend Model (hasMany/belongsTo/hasOne), or Mongoose, depending on your DB driver
+          AuditLog.ts        present when auth is enabled - backs AuditLogger, driver-aware (SQL table, Mongo collection, or a file)
         Services/           forgejs make:service - plus the built-in Mailer, Storage, Gate, PasswordHasher
         Repositories/        Data-access layer, independent of the ORM/driver
         Interfaces/           Shared contracts/types
@@ -26,6 +27,7 @@ apps/
         Jobs/                     forgejs make:job - run via fastify.queue (BullMQ + Redis), see Jobs/index.ts
         Notifications/             Email/SMS/push notification classes
         Policies/                   forgejs make:policy - authorization rules, enforced via Services/Gate.ts's authorize()
+        (Http/Middleware/RbacMiddleware.ts)  requireRole / requirePermission - roles defined in config/rbac.ts
         Observers/                   Model lifecycle hooks
         Rules/                        Reusable custom validation rules
         Enums/                         Shared enums/unions
@@ -97,6 +99,7 @@ forgejs ui:remove sidebar
 
 forgejs make:auth session   # or: forgejs make:auth jwt
 forgejs make:auth-pages     # adds SignUp/SignIn pages at /sign-up and /sign-in
+forgejs user:role jane@example.com admin   # grant an RBAC role
 forgejs info
 ```
 
@@ -108,11 +111,33 @@ If this project was created with `--auth session` or `--auth jwt` (or you ran `f
 - `session`: httpOnly cookie session with server-side expiry (`rolling` sessions)
 - `jwt`: short-lived access token + httpOnly refresh cookie, with a `/refresh` endpoint
 
-Endpoints (mounted at `/api/auth`): `GET /csrf`, `POST /register`, `POST /login`, `POST /logout`, `GET /me`, and `POST /refresh` (JWT only).
+Endpoints (mounted at `/api/auth`): `GET /csrf`, `POST /register`, `POST /login`, `POST /logout`, `GET /me`, `POST /refresh` (JWT only), and `GET /admin/ping` (RBAC example, see below).
 
 Run `forgejs make:auth-pages` to add real SignUp/SignIn pages at `/sign-up` and `/sign-in` - they call the same `register`/`login` helpers in `apps/web/src/lib/auth-client.ts`, work the same way regardless of session vs JWT, and show the API's actual error message (invalid credentials, email already in use, etc.) in the form.
 
 Set real secrets in `apps/api/.env` before deploying - `SESSION_SECRET` / `JWT_SECRET` default to an insecure dev value and the app refuses to boot in production until you change them. Passwords are hashed with argon2id.
+
+### RBAC
+
+Every user has a `role` (`"user"` by default - there's no self-service way to sign up as anything else). Protect a route with:
+
+```ts
+import { requireRole, requirePermission } from "../app/Http/Middleware/RbacMiddleware.js";
+
+fastify.get("/admin/ping", { onRequest: [authMiddleware, requireRole("admin")] }, handler);
+// or, for finer-grained checks:
+fastify.get("/reports", { onRequest: [authMiddleware, requirePermission("reports.view")] }, handler);
+```
+
+Both re-fetch the user from the DB on every request (not from the JWT's claims), so a role change or revocation takes effect on the very next request, not whenever the token happens to expire. Roles/permissions are defined in `src/config/rbac.ts`. Grant a role from the command line - there's no admin UI, by design:
+
+```bash
+forgejs user:role jane@example.com admin
+```
+
+### Audit logging
+
+`AuditLogger.record({ actorId, actorEmail, action, metadata, ip })` (`app/Services/AuditLogger.ts`) writes an append-only entry - to a real `audit_logs` table on SQL drivers, an `AuditLog` collection on MongoDB, or `storage/audit.log` (JSONL) if no DB driver is configured. Already wired into `register`, `login`, `login_failed`, `logout`, and every `access_denied` from the RBAC middleware - add your own calls for other sensitive actions. It's fire-and-forget (a failed audit write never breaks the request); switch that in `AuditLogger.ts` if your compliance needs require it to block instead.
 
 ## Production hardening
 

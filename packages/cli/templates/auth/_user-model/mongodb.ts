@@ -5,12 +5,14 @@ export interface AuthUser {
   email: string;
   name?: string;
   passwordHash: string;
+  role: string;
 }
 
 interface UserDocument {
   email: string;
   name?: string;
   passwordHash: string;
+  role: string;
 }
 
 const userSchema = new mongoose.Schema<UserDocument>(
@@ -18,6 +20,7 @@ const userSchema = new mongoose.Schema<UserDocument>(
     email: { type: String, required: true, unique: true, lowercase: true, trim: true },
     name: { type: String },
     passwordHash: { type: String, required: true },
+    role: { type: String, required: true, default: "user" },
   },
   { timestamps: true }
 );
@@ -26,7 +29,7 @@ const UserModel = (mongoose.models.User as mongoose.Model<UserDocument>) ?? mong
 
 function mapDoc(doc: (UserDocument & { _id: unknown }) | null): AuthUser | undefined {
   if (!doc) return undefined;
-  return { id: String(doc._id), email: doc.email, name: doc.name ?? undefined, passwordHash: doc.passwordHash };
+  return { id: String(doc._id), email: doc.email, name: doc.name ?? undefined, passwordHash: doc.passwordHash, role: doc.role };
 }
 
 export async function findUserByEmail(email: string): Promise<AuthUser | undefined> {
@@ -38,6 +41,12 @@ export async function findUserById(id: string): Promise<AuthUser | undefined> {
 }
 
 export async function createUser(data: { email: string; name?: string; passwordHash: string }): Promise<AuthUser> {
-  const doc = await UserModel.create(data);
+  // Role always defaults to "user" here - there's no self-service way to sign up as
+  // anything else. Grant elevated roles with `forgejs user:role <email> <role>`.
+  const doc = await UserModel.create({ ...data, role: "user" });
   return mapDoc(doc.toObject())!;
+}
+
+export async function setUserRole(id: string, role: string): Promise<void> {
+  await UserModel.findByIdAndUpdate(id, { role });
 }

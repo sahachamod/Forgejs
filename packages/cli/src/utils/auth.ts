@@ -12,11 +12,20 @@ export const AUTH_STRATEGY_LABELS: Record<AuthStrategy, string> = {
   jwt: "JWT (short-lived access token + httpOnly refresh cookie, CSRF on refresh)",
 };
 
-const FILES = ["plugin.ts", "middleware.ts", "controller.ts", "routes.ts", "config.ts", "types.d.ts"] as const;
+const FILES = [
+  "plugin.ts",
+  "middleware.ts",
+  "rbac-middleware.ts",
+  "controller.ts",
+  "routes.ts",
+  "config.ts",
+  "types.d.ts",
+] as const;
 
 const DEST = {
   "plugin.ts": ["src", "plugins", "auth.ts"],
   "middleware.ts": ["src", "app", "Http", "Middleware", "AuthMiddleware.ts"],
+  "rbac-middleware.ts": ["src", "app", "Http", "Middleware", "RbacMiddleware.ts"],
   "controller.ts": ["src", "app", "Http", "Controllers", "Auth", "AuthController.ts"],
   "routes.ts": ["src", "routes", "auth.ts"],
   "config.ts": ["src", "config", "auth.ts"],
@@ -88,9 +97,12 @@ export async function applyAuthStrategy(
   await writePasswordHasher(apiDir);
   await writeAuthRequests(apiDir);
   await writeUserModel(apiDir, dbDriver);
+  await writeRbacConfig(apiDir);
+  await writeAuditLog(apiDir, dbDriver);
 
   if (dbDriver === "postgres" || dbDriver === "mysql" || dbDriver === "sqlite") {
     await writeUsersMigration(apiDir);
+    await writeAuditLogMigration(apiDir);
   }
 
   await writeWebAuthHelper(targetDir, strategy);
@@ -126,6 +138,37 @@ async function writeUsersMigration(apiDir: string): Promise<void> {
   const migrationsDir = path.join(apiDir, "src", "database", "migrations");
   await fs.ensureDir(migrationsDir);
   await fs.writeFile(path.join(migrationsDir, `${timestamp}_create-users-table.cjs`), content, "utf8");
+}
+
+async function writeRbacConfig(apiDir: string): Promise<void> {
+  const src = path.join(authTemplatesDir, "_shared", "rbac.ts");
+  const destDir = path.join(apiDir, "src", "config");
+  await fs.ensureDir(destDir);
+  await fs.copy(src, path.join(destDir, "rbac.ts"));
+}
+
+async function writeAuditLog(apiDir: string, driver: DbDriver): Promise<void> {
+  const base = path.join(authTemplatesDir, "_audit-log");
+  const file = driver === "mongodb" ? "mongodb.ts" : driver === "none" ? "memory.ts" : "sql.ts";
+  await fs.copy(path.join(base, file), path.join(apiDir, "src", "app", "Models", "AuditLog.ts"));
+
+  const loggerSrc = path.join(authTemplatesDir, "_shared", "AuditLogger.ts");
+  const loggerDestDir = path.join(apiDir, "src", "app", "Services");
+  await fs.ensureDir(loggerDestDir);
+  await fs.copy(loggerSrc, path.join(loggerDestDir, "AuditLogger.ts"));
+}
+
+async function writeAuditLogMigration(apiDir: string): Promise<void> {
+  const content = await fs.readFile(path.join(authTemplatesDir, "_audit-log", "audit-logs-migration.cjs"), "utf8");
+  const migrationsDir = path.join(apiDir, "src", "database", "migrations");
+  await fs.ensureDir(migrationsDir);
+  // One second after "now" so it always sorts after the users migration's timestamp,
+  // even when both are written within the same clock tick.
+  const timestamp = new Date(Date.now() + 1000)
+    .toISOString()
+    .replace(/[-:T]/g, "")
+    .slice(0, 14);
+  await fs.writeFile(path.join(migrationsDir, `${timestamp}_create-audit-logs-table.cjs`), content, "utf8");
 }
 
 async function writeWebAuthHelper(targetDir: string, strategy: AuthStrategy): Promise<void> {
