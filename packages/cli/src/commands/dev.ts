@@ -1,18 +1,27 @@
+import fs from "fs-extra";
 import path from "node:path";
 import { spawn, type ChildProcess } from "node:child_process";
 import { Command } from "commander";
 import chalk from "chalk";
 import { log } from "../utils/logger.js";
 import { apiDir, findProjectRoot } from "../utils/project.js";
+import { run } from "../utils/exec.js";
 
 export function registerDevCommand(program: Command) {
   program
     .command("dev")
-    .description("Run the Fastify API and the React/Tailwind web app together")
+    .description("Run the Fastify API and the React/Tailwind web app together (installs dependencies first if needed)")
     .action(async () => {
       const root = findProjectRoot(process.cwd());
       const webDir = path.join(root, "apps", "web");
       const apiDirPath = apiDir(root);
+      const hasWeb = await fs.pathExists(webDir);
+
+      if (!(await fs.pathExists(path.join(root, "node_modules")))) {
+        log.info("Dependencies aren't installed yet - running npm install...");
+        await run("npm", ["install"], root);
+        log.success("Dependencies installed.");
+      }
 
       log.title("Starting ForgeJS dev servers");
 
@@ -41,7 +50,11 @@ export function registerDevCommand(program: Command) {
       }
 
       spawnApp("api", chalk.cyan, apiDirPath);
-      spawnApp("web", chalk.magenta, webDir);
+      if (hasWeb) {
+        spawnApp("web", chalk.magenta, webDir);
+      } else {
+        log.dim("No apps/web in this project (--api-only) - running the API alone.");
+      }
 
       const shutdown = () => {
         if (shuttingDown) return;

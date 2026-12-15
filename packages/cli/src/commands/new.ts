@@ -33,6 +33,36 @@ async function walkAndReplace(dir: string, appName: string) {
   }
 }
 
+const WEB_CI_JOB = `  web:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install
+      - run: npm run build --workspace=apps/web
+
+`;
+
+/** Strips apps/web and everything that only makes sense alongside it, for `--api-only`. */
+async function stripWebApp(targetDir: string): Promise<void> {
+  await fs.remove(path.join(targetDir, "apps", "web"));
+
+  const pkgPath = path.join(targetDir, "package.json");
+  const pkg = await fs.readJSON(pkgPath);
+  delete pkg.scripts?.["dev:web"];
+  await fs.writeJSON(pkgPath, pkg, { spaces: 2 });
+
+  const ciPath = path.join(targetDir, ".github", "workflows", "ci.yml");
+  if (await fs.pathExists(ciPath)) {
+    const ci = await fs.readFile(ciPath, "utf8");
+    if (ci.includes(WEB_CI_JOB)) {
+      await fs.writeFile(ciPath, ci.replace(WEB_CI_JOB, ""), "utf8");
+    }
+  }
+}
+
 export function registerNewCommand(program: Command) {
   program
     .command("new <appName>")
@@ -40,7 +70,8 @@ export function registerNewCommand(program: Command) {
     .option("--no-install", "Skip installing dependencies")
     .option("--db <driver>", `Database driver: ${DB_DRIVERS.join(", ")}`)
     .option("--auth <strategy>", `Auth strategy: ${AUTH_STRATEGIES.join(", ")}`)
-    .action(async (appName: string, opts: { install: boolean; db?: string; auth?: string }) => {
+    .option("--api-only", "Scaffold only the backend API - no apps/web, no frontend build/CI job")
+    .action(async (appName: string, opts: { install: boolean; db?: string; auth?: string; apiOnly?: boolean }) => {
       try {
         assertSafeName(appName, "project name");
       } catch (error) {
@@ -142,10 +173,19 @@ export function registerNewCommand(program: Command) {
         }
       }
 
+      if (opts.apiOnly) {
+        log.info("Stripping apps/web (--api-only)...");
+        await stripWebApp(targetDir);
+      }
+
       log.success(`Project files created in ./${kebabName}`);
 
       if (opts.install) {
-        log.info("Installing dependencies with npm (single install at the project root - apps/api and apps/web are npm workspaces)...");
+        log.info(
+          opts.apiOnly
+            ? "Installing dependencies with npm..."
+            : "Installing dependencies with npm (single install at the project root - apps/api and apps/web are npm workspaces)..."
+        );
         try {
           await run("npm", ["install"], targetDir);
           log.success("Dependencies installed.");
@@ -168,8 +208,12 @@ export function registerNewCommand(program: Command) {
 
       log.title("Done! Next steps:");
       console.log(`  cd ${kebabName}`);
-      console.log(`  forgejs ui:add navbar sidebar     # pull in prebuilt Tailwind components`);
-      console.log(`  forgejs dev                       # run the API (http://localhost:4000) + web (http://localhost:5173) together`);
+      if (opts.apiOnly) {
+        console.log(`  forgejs dev                       # run the API at http://localhost:4000`);
+      } else {
+        console.log(`  forgejs ui:add navbar sidebar     # pull in prebuilt Tailwind components`);
+        console.log(`  forgejs dev                       # run the API (http://localhost:4000) + web (http://localhost:5173) together`);
+      }
       if (authStrategy !== "none") {
         console.log(`\n  Auth endpoints under /api/auth: csrf, register, login, ${authStrategy === "jwt" ? "refresh, " : ""}logout, me`);
       }

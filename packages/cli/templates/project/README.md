@@ -65,10 +65,10 @@ Dockerfile, compose.yaml, .github/   Build/run/test the API in CI or a container
 `apps/api` and `apps/web` are npm workspaces of this project, so one install covers both. The job queue and cache need a real Redis (`docker run -p 6379:6379 redis:7-alpine`, or `docker compose up redis`), pointed at via `REDIS_URL` in `apps/api/.env`:
 
 ```bash
-npm install
-
-forgejs dev                     # runs API (http://localhost:4000) + web (http://localhost:5173) together
+forgejs dev                     # installs dependencies if needed, then runs API (http://localhost:4000)
+                                 # + web (http://localhost:5173) together - one command end to end
 # or separately:
+npm install
 npm run dev --prefix apps/api
 npm run dev --prefix apps/web
 ```

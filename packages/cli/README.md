@@ -156,13 +156,16 @@ quotes, or shell/code metacharacters.
 forgejs new <app-name> [options]
   --db <driver>      postgres | mysql | sqlite | mongodb | none   (prompted if omitted)
   --auth <strategy>  none | session | jwt                         (prompted if omitted)
+  --api-only         scaffold only the backend API - no apps/web, no frontend build/CI job
   --no-install       skip npm install
 
 forgejs new my-app --db postgres --auth jwt
 forgejs new my-app --db sqlite --auth session
 forgejs new my-app --db none --no-install     # wire up a DB yourself later
+forgejs new my-api --db postgres --auth jwt --api-only   # backend only, no apps/web
 
-forgejs dev    # run the API (:4000) and web app (:5173) together, color-coded logs
+forgejs dev    # one command: installs dependencies if needed, then runs the API (:4000)
+               # and web app (:5173) together, color-coded logs (API alone if --api-only)
 forgejs info   # show this project's DB driver, auth strategy, and installed UI components
 ```
 
