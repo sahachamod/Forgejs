@@ -58,3 +58,16 @@ export async function me(): Promise<AuthUser | null> {
   const { data } = await res.json();
   return data;
 }
+
+export function ssoLoginUrl(): string {
+  return "/api/auth/oidc/login";
+}
+
+/**
+ * Nothing to pick up here - the session cookie is already set server-side by the time
+ * the browser lands back on the SPA. Kept so SignIn.tsx can call the same function name
+ * regardless of which auth strategy's client this is.
+ */
+export function completeSsoLogin(): boolean {
+  return false;
+}

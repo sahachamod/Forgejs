@@ -1,3 +1,20 @@
+/**
+ * Every make:* generator and `forgejs new` turn a user-supplied name into a class name,
+ * a file path, and a table/collection name via string interpolation with no escaping -
+ * so the name itself is the only gate. Anything outside this allowlist (quotes, parens,
+ * backticks, "/", "..", semicolons, etc.) could otherwise break out of a string literal in
+ * generated source (code injection on `forgejs db:migrate`) or escape the intended output
+ * directory (arbitrary file write/overwrite). Letters, digits, spaces, "-", and "_" are
+ * all that's ever needed for a class/file/table name.
+ */
+export function assertSafeName(name: string, kind = "name"): void {
+  if (!name || !/^[A-Za-z0-9 _-]+$/.test(name)) {
+    throw new Error(
+      `Invalid ${kind} "${name}" - only letters, digits, spaces, "-", and "_" are allowed (no "/", ".", quotes, or other punctuation).`
+    );
+  }
+}
+
 export function toPascalCase(input: string): string {
   return input
     .replace(/[-_\s]+(.)?/g, (_, c) => (c ? c.toUpperCase() : ""))

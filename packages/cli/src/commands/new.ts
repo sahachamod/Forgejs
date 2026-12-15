@@ -4,7 +4,7 @@ import prompts from "prompts";
 import { Command } from "commander";
 import { log } from "../utils/logger.js";
 import { projectTemplateDir, cwdPath } from "../utils/paths.js";
-import { toKebabCase } from "../utils/strings.js";
+import { assertSafeName, toKebabCase } from "../utils/strings.js";
 import { run } from "../utils/exec.js";
 import { applyDbDriver, DB_DRIVERS, DB_DRIVER_LABELS, type DbDriver } from "../utils/database.js";
 import { applyAuthStrategy, AUTH_STRATEGIES, AUTH_STRATEGY_LABELS, type AuthStrategy } from "../utils/auth.js";
@@ -41,6 +41,14 @@ export function registerNewCommand(program: Command) {
     .option("--db <driver>", `Database driver: ${DB_DRIVERS.join(", ")}`)
     .option("--auth <strategy>", `Auth strategy: ${AUTH_STRATEGIES.join(", ")}`)
     .action(async (appName: string, opts: { install: boolean; db?: string; auth?: string }) => {
+      try {
+        assertSafeName(appName, "project name");
+      } catch (error) {
+        log.error((error as Error).message);
+        process.exitCode = 1;
+        return;
+      }
+
       const kebabName = toKebabCase(appName);
       const targetDir = cwdPath(kebabName);
 
@@ -141,6 +149,15 @@ export function registerNewCommand(program: Command) {
         try {
           await run("npm", ["install"], targetDir);
           log.success("Dependencies installed.");
+          // Every dependency here is a caret range resolved fresh against the live
+          // registry - this is the one chance to catch something already known-bad
+          // before it's buried in node_modules. `npm audit` exits non-zero when it
+          // finds anything, which is expected and not itself a failure of `new`.
+          try {
+            await run("npm", ["audit", "--audit-level=high"], targetDir);
+          } catch {
+            log.warn("npm audit found issues above - review them (npm audit) before deploying.");
+          }
         } catch (err) {
           log.warn(`Dependency install failed: ${(err as Error).message}`);
           log.warn("You can install manually later with npm install at the project root.");

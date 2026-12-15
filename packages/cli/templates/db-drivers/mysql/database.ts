@@ -1,5 +1,11 @@
 import KnexBuilder, { type Knex } from "knex";
 
+const isProduction = (process.env.NODE_ENV ?? "development") === "production";
+
+if (isProduction && !process.env.DATABASE_URL && !process.env.DB_PASSWORD) {
+  throw new Error("DB_PASSWORD (or DATABASE_URL) must be set in production - it's still the default empty root password.");
+}
+
 /**
  * SQL driver: MySQL via Knex. The same `db` query builder is reused
  * by every model in src/app/Models (see `forgejs make:model`).

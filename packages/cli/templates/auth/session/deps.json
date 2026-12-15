@@ -2,5 +2,6 @@
   "@fastify/cookie": "^11.1.5",
   "@fastify/session": "^11.2.2",
   "@fastify/csrf-protection": "^8.0.2",
-  "hash-wasm": "^4.13.0"
+  "hash-wasm": "^4.13.0",
+  "openid-client": "^6.9.1"
 }

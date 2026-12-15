@@ -1,11 +1,16 @@
 import "dotenv/config";
+import { initSentry } from "./observability/sentry.js";
+import { initTracing, shutdownTracing } from "./observability/tracing.js";
 import { buildApp } from "./app.js";
 import { appConfig } from "./config/app.js";
 import { connectDatabase } from "./config/database.js";
 
+initSentry();
+initTracing();
 await connectDatabase();
 
 const app = await buildApp();
+app.addHook("onClose", shutdownTracing);
 
 app
   .listen({ port: appConfig.port, host: appConfig.host })

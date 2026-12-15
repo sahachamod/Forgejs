@@ -8,6 +8,7 @@ import { registerStorage } from "./plugins/storage.js";
 import { registerSecurity } from "./plugins/security.js";
 import { registerCors } from "./plugins/cors.js";
 import { registerDocs } from "./plugins/docs.js";
+import { registerMetrics } from "./plugins/metrics.js";
 import { registerRoutes } from "./routes/index.js";
 import { jobs } from "./app/Jobs/index.js";
 import { registerListeners } from "./app/Listeners/index.js";
@@ -26,6 +27,7 @@ export async function buildApp() {
   await registerSecurity(fastify);
   await registerCors(fastify);
   await registerDocs(fastify);
+  await registerMetrics(fastify);
   // forgejs:plugins
   await registerRoutes(fastify);
 

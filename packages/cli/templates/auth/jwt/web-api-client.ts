@@ -87,3 +87,20 @@ export async function me(): Promise<AuthUser | null> {
   const { data } = await res.json();
   return data;
 }
+
+export function ssoLoginUrl(): string {
+  return "/api/auth/oidc/login";
+}
+
+/**
+ * Call on mount from the SignIn page: after a successful /api/auth/oidc/callback
+ * redirect, the access token arrives in the URL fragment (never sent to any server,
+ * only readable by this page's own JS) rather than a JSON response. Picks it up into
+ * memory and scrubs it from the visible URL/history. Returns true if it found one.
+ */
+export function completeSsoLogin(): boolean {
+  if (!location.hash.startsWith("#access_token=")) return false;
+  accessToken = decodeURIComponent(location.hash.slice("#access_token=".length));
+  history.replaceState(null, "", location.pathname + location.search);
+  return true;
+}

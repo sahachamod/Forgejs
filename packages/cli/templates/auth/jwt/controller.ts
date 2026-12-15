@@ -1,5 +1,6 @@
+import { randomUUID } from "node:crypto";
 import type { FastifyRequest, FastifyReply } from "fastify";
-import { hashPassword, verifyPassword } from "../../../Services/PasswordHasher.js";
+import { DUMMY_PASSWORD_HASH, hashPassword, verifyPassword } from "../../../Services/PasswordHasher.js";
 import { createUser, findUserByEmail, findUserById } from "../../../Models/User.js";
 import { authConfig } from "../../../../config/auth.js";
 import { UserRegistered } from "../../../Events/UserRegistered.js";
@@ -23,24 +24,55 @@ export class AuthController {
     return reply.send({ csrfToken: reply.generateCsrf() });
   }
 
-  private async issueTokens(
-    user: { id: string; email: string; name?: string; role: string },
-    reply: FastifyReply,
-    statusCode = 200
-  ) {
-    const payload = { sub: user.id, email: user.email };
-    const accessToken = await reply.jwtSign(payload, { expiresIn: authConfig.accessTokenTtl });
-    const refreshToken = await reply.jwtSign(payload, { expiresIn: authConfig.refreshTokenTtl });
+  private async signTokensAndSetRefreshCookie(user: { id: string; email: string; name?: string; role: string }, reply: FastifyReply) {
+    // `type` keeps the two tokens from being interchangeable - without it, a leaked
+    // access token (short-lived, but handled in more places: logs, browser memory,
+    // Authorization headers) could otherwise be replayed straight into /refresh to
+    // mint a brand-new 7-day refresh token. `jti` on the refresh token is what logout()
+    // revokes - access tokens are too short-lived to need their own revocation list.
+    const accessToken = await reply.jwtSign(
+      { sub: user.id, email: user.email, type: "access" },
+      { expiresIn: authConfig.accessTokenTtl }
+    );
+    const jti = randomUUID();
+    const refreshToken = await reply.jwtSign(
+      { sub: user.id, email: user.email, type: "refresh", jti },
+      { expiresIn: authConfig.refreshTokenTtl }
+    );
 
     reply.setCookie(authConfig.refreshCookieName, refreshToken, {
       httpOnly: true,
       secure: authConfig.isProduction,
       sameSite: "lax",
-      path: "/api/auth/refresh",
+      path: "/api/auth",
       maxAge: authConfig.refreshCookieMaxAgeSec,
     });
 
+    return accessToken;
+  }
+
+  private async issueTokens(
+    user: { id: string; email: string; name?: string; role: string },
+    reply: FastifyReply,
+    statusCode = 200
+  ) {
+    const accessToken = await this.signTokensAndSetRefreshCookie(user, reply);
     return reply.code(statusCode).send({ data: { user: publicUser(user), accessToken } });
+  }
+
+  /**
+   * Used by the OIDC callback instead of issueTokens: the browser is mid-redirect from the
+   * identity provider, not making an XHR, so there's no JSON response to hand the access
+   * token to. It's appended to the frontend redirect as a URL fragment instead - fragments
+   * are never sent to any server (not logged, not visible to the frontend's own backend),
+   * only readable by JS running on the page it lands on, which should read it from
+   * location.hash and discard it immediately.
+   */
+  async completeOidcLogin(user: { id: string; email: string; name?: string; role: string }, reply: FastifyReply, redirectTo: string) {
+    const accessToken = await this.signTokensAndSetRefreshCookie(user, reply);
+    const target = new URL(redirectTo);
+    target.hash = `access_token=${accessToken}`;
+    return reply.redirect(target.href);
   }
 
   async register(request: FastifyRequest, reply: FastifyReply) {
@@ -64,7 +96,8 @@ export class AuthController {
     const { email, password } = request.body as Credentials;
     const user = await findUserByEmail(email);
 
-    if (!user || !(await verifyPassword(password, user.passwordHash))) {
+    const passwordValid = await verifyPassword(password, user?.passwordHash ?? DUMMY_PASSWORD_HASH);
+    if (!user || !passwordValid) {
       AuditLogger.record({ actorEmail: email, action: "user.login_failed", ip: request.ip });
       return reply.code(401).send({ message: "Invalid email or password" });
     }
@@ -80,10 +113,17 @@ export class AuthController {
       return reply.code(401).send({ message: "Missing refresh token" });
     }
 
-    let payload: { sub: string; email: string };
+    let payload: { sub: string; email: string; type?: string; jti?: string };
     try {
       payload = request.server.jwt.verify(token);
     } catch {
+      return reply.code(401).send({ message: "Invalid or expired refresh token" });
+    }
+
+    if (payload.type !== "refresh" || !payload.jti) {
+      return reply.code(401).send({ message: "Invalid or expired refresh token" });
+    }
+    if (await request.server.cache.get(`revoked_jti:${payload.jti}`)) {
       return reply.code(401).send({ message: "Invalid or expired refresh token" });
     }
 
@@ -95,8 +135,22 @@ export class AuthController {
     return this.issueTokens(user, reply);
   }
 
-  async logout(_request: FastifyRequest, reply: FastifyReply) {
-    reply.clearCookie(authConfig.refreshCookieName, { path: "/api/auth/refresh" });
+  /** POST /api/auth/logout - cookie-authenticated, so it's behind CSRF protection. */
+  async logout(request: FastifyRequest, reply: FastifyReply) {
+    const token = request.cookies[authConfig.refreshCookieName];
+    if (token) {
+      try {
+        const payload = request.server.jwt.verify<{ jti?: string }>(token);
+        if (payload.jti) {
+          // Revoke for the refresh token's own remaining lifetime - that's the only
+          // way a stolen-but-not-yet-expired refresh token stops working on logout.
+          await request.server.cache.set(`revoked_jti:${payload.jti}`, true, authConfig.refreshCookieMaxAgeSec * 1000);
+        }
+      } catch {
+        // Already invalid/expired - nothing to revoke.
+      }
+    }
+    reply.clearCookie(authConfig.refreshCookieName, { path: "/api/auth" });
     return reply.code(204).send();
   }
 

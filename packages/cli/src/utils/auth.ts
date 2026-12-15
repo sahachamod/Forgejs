@@ -18,6 +18,7 @@ const FILES = [
   "rbac-middleware.ts",
   "controller.ts",
   "routes.ts",
+  "oidc-routes.ts",
   "config.ts",
   "types.d.ts",
 ] as const;
@@ -28,6 +29,7 @@ const DEST = {
   "rbac-middleware.ts": ["src", "app", "Http", "Middleware", "RbacMiddleware.ts"],
   "controller.ts": ["src", "app", "Http", "Controllers", "Auth", "AuthController.ts"],
   "routes.ts": ["src", "routes", "auth.ts"],
+  "oidc-routes.ts": ["src", "routes", "oidc.ts"],
   "config.ts": ["src", "config", "auth.ts"],
   "types.d.ts": ["src", "types", "fastify-auth.d.ts"],
 } satisfies Record<(typeof FILES)[number], string[]>;
@@ -86,12 +88,18 @@ export async function applyAuthStrategy(
     .replace("  // forgejs:plugins", `  await registerAuth(fastify);\n  // forgejs:plugins`);
   await fs.writeFile(appTsPath, appTs, "utf8");
 
-  // Wire routes/index.ts: register auth routes under /api/auth.
+  // Wire routes/index.ts: register auth + OIDC SSO routes, both under /api/auth.
   const routesIndexPath = path.join(apiDir, "src", "routes", "index.ts");
   let routesIndex = await fs.readFile(routesIndexPath, "utf8");
   routesIndex = routesIndex
-    .replace("// forgejs:imports", `import authRoutes from "./auth.js";\n// forgejs:imports`)
-    .replace("  // forgejs:register", `  await fastify.register(authRoutes, { prefix: "/api/auth" });\n  // forgejs:register`);
+    .replace(
+      "// forgejs:imports",
+      `import authRoutes from "./auth.js";\nimport oidcRoutes from "./oidc.js";\n// forgejs:imports`
+    )
+    .replace(
+      "  // forgejs:register",
+      `  await fastify.register(authRoutes, { prefix: "/api/auth" });\n  await fastify.register(oidcRoutes, { prefix: "/api/auth" });\n  // forgejs:register`
+    );
   await fs.writeFile(routesIndexPath, routesIndex, "utf8");
 
   await writePasswordHasher(apiDir);
@@ -99,6 +107,7 @@ export async function applyAuthStrategy(
   await writeUserModel(apiDir, dbDriver);
   await writeRbacConfig(apiDir);
   await writeAuditLog(apiDir, dbDriver);
+  await writeOidcConfig(apiDir);
 
   if (dbDriver === "postgres" || dbDriver === "mysql" || dbDriver === "sqlite") {
     await writeUsersMigration(apiDir);
@@ -145,6 +154,13 @@ async function writeRbacConfig(apiDir: string): Promise<void> {
   const destDir = path.join(apiDir, "src", "config");
   await fs.ensureDir(destDir);
   await fs.copy(src, path.join(destDir, "rbac.ts"));
+}
+
+async function writeOidcConfig(apiDir: string): Promise<void> {
+  const src = path.join(authTemplatesDir, "_shared", "oidc.ts");
+  const destDir = path.join(apiDir, "src", "config");
+  await fs.ensureDir(destDir);
+  await fs.copy(src, path.join(destDir, "oidc.ts"));
 }
 
 async function writeAuditLog(apiDir: string, driver: DbDriver): Promise<void> {

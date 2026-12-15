@@ -1,5 +1,5 @@
 import type { FastifyRequest, FastifyReply } from "fastify";
-import { hashPassword, verifyPassword } from "../../../Services/PasswordHasher.js";
+import { DUMMY_PASSWORD_HASH, hashPassword, verifyPassword } from "../../../Services/PasswordHasher.js";
 import { createUser, findUserByEmail, findUserById } from "../../../Models/User.js";
 import { UserRegistered } from "../../../Events/UserRegistered.js";
 import { UserPolicy } from "../../../Policies/UserPolicy.js";
@@ -46,7 +46,8 @@ export class AuthController {
     const { email, password } = request.body as Credentials;
     const user = await findUserByEmail(email);
 
-    if (!user || !(await verifyPassword(password, user.passwordHash))) {
+    const passwordValid = await verifyPassword(password, user?.passwordHash ?? DUMMY_PASSWORD_HASH);
+    if (!user || !passwordValid) {
       AuditLogger.record({ actorEmail: email, action: "user.login_failed", ip: request.ip });
       return reply.code(401).send({ message: "Invalid email or password" });
     }
@@ -83,6 +84,17 @@ export class AuthController {
   /** GET /api/auth/admin/ping - demonstrates requireRole("admin"); see routes.ts. */
   async adminPing(_request: FastifyRequest, reply: FastifyReply) {
     return reply.send({ data: "pong (admin-only)" });
+  }
+
+  /**
+   * Used by the OIDC callback instead of login/register: the session cookie is already
+   * enough to authenticate the browser's next request, so there's nothing to hand back
+   * except a redirect to the SPA.
+   */
+  async completeOidcLogin(user: { id: string }, request: FastifyRequest, reply: FastifyReply, redirectTo: string) {
+    request.session.set("userId", user.id);
+    await request.session.save();
+    return reply.redirect(redirectTo);
   }
 }
 

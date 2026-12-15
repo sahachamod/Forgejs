@@ -1,7 +1,7 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import type { FormEvent } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import { login } from "../lib/auth-client";
+import { completeSsoLogin, login, ssoLoginUrl } from "../lib/auth-client";
 
 export default function SignIn() {
   const navigate = useNavigate();
@@ -9,6 +9,12 @@ export default function SignIn() {
   const [password, setPassword] = useState("");
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
+
+  // Lands here after a successful SSO redirect (jwt strategy only - session's auth
+  // cookie is already set by then and this is a no-op).
+  useEffect(() => {
+    if (completeSsoLogin()) navigate("/");
+  }, [navigate]);
 
   async function handleSubmit(event: FormEvent) {
     event.preventDefault();
@@ -75,6 +81,19 @@ export default function SignIn() {
             {loading ? "Signing in..." : "Sign in"}
           </button>
         </form>
+
+        <div className="mt-6 flex items-center gap-3 text-xs uppercase text-slate-400">
+          <div className="h-px flex-1 bg-slate-200" />
+          or
+          <div className="h-px flex-1 bg-slate-200" />
+        </div>
+
+        <a
+          href={ssoLoginUrl()}
+          className="mt-4 block w-full rounded-md border border-slate-300 px-4 py-2 text-center text-sm font-medium text-slate-700 hover:bg-slate-50"
+        >
+          Continue with SSO
+        </a>
       </div>
     </div>
   );

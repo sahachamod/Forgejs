@@ -1,4 +1,5 @@
 import type { FastifyError, FastifyInstance } from "fastify";
+import { Sentry } from "../observability/sentry.js";
 
 /**
  * Keeps every error response in the same { message } shape, including
@@ -14,6 +15,7 @@ export async function registerErrorHandler(fastify: FastifyInstance) {
     const statusCode = error.statusCode ?? 500;
     if (statusCode >= 500) {
       fastify.log.error(error);
+      Sentry.captureException(error);
       return reply.code(500).send({ message: "Internal server error" });
     }
 

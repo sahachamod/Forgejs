@@ -15,8 +15,10 @@ services:
 
   redis:
     image: redis:7-alpine
-    ports:
-      - "6379:6379"
+    # No ports published to the host - the api service reaches this over the internal
+    # compose network as redis://redis:6379. Publishing 6379 here would expose an
+    # unauthenticated Redis to anything that can reach the host's network interface.
+    # Add your own `ports:` override (plus a password) if you need host-side access.
     volumes:
       - redis-data:/data
     restart: unless-stopped

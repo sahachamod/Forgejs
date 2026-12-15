@@ -18,7 +18,12 @@ export class Mailer {
     const driver = process.env.MAIL_DRIVER ?? "log";
 
     if (driver === "log") {
-      console.log(`[mail] to=${message.to} subject="${message.subject}"\n${message.text ?? message.html ?? ""}`);
+      // In production, the body is never printed - it's the one place a password-reset
+      // token or magic link would otherwise end up sitting in plaintext in whatever log
+      // aggregator is watching stdout. Set MAIL_DRIVER=smtp for a real send instead.
+      const isProduction = process.env.NODE_ENV === "production";
+      const body = isProduction ? "[redacted - set MAIL_DRIVER=smtp to actually send mail in production]" : (message.text ?? message.html ?? "");
+      console.log(`[mail] to=${message.to} subject="${message.subject}"\n${body}`);
       return;
     }
 

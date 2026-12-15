@@ -3,7 +3,7 @@ import path from "node:path";
 import { Command } from "commander";
 import { log } from "../utils/logger.js";
 import { apiSrcDir, findProjectRoot, readProjectConfig } from "../utils/project.js";
-import { toPascalCase } from "../utils/strings.js";
+import { assertSafeName, toPascalCase } from "../utils/strings.js";
 import type { DbDriver } from "../utils/database.js";
 import {
   controllerTemplate,
@@ -33,6 +33,18 @@ async function patchRegistry(
   await fs.writeFile(indexPath, content, "utf8");
 }
 
+/** Every make:* action calls this first - returns false (and logs why) if `name` isn't safe to interpolate into a file path or generated source. */
+function requireSafeName(name: string, kind = "name"): boolean {
+  try {
+    assertSafeName(name, kind);
+    return true;
+  } catch (error) {
+    log.error((error as Error).message);
+    process.exitCode = 1;
+    return false;
+  }
+}
+
 async function writeGeneratedFile(fullPath: string, content: string) {
   if (await fs.pathExists(fullPath)) {
     log.error(`${path.relative(process.cwd(), fullPath)} already exists. Aborting.`);
@@ -50,6 +62,7 @@ export function registerMakeCommands(program: Command) {
     .command("make:controller <name>")
     .description("Create a new controller in apps/api/src/app/Http/Controllers/Api/V1")
     .action(async (name: string) => {
+      if (!requireSafeName(name)) return;
       const root = findProjectRoot(process.cwd());
       const { fileName, content } = controllerTemplate(name);
       await writeGeneratedFile(
@@ -62,6 +75,7 @@ export function registerMakeCommands(program: Command) {
     .command("make:middleware <name>")
     .description("Create a new middleware in apps/api/src/app/Http/Middleware")
     .action(async (name: string) => {
+      if (!requireSafeName(name)) return;
       const root = findProjectRoot(process.cwd());
       const { fileName, content } = middlewareTemplate(name);
       await writeGeneratedFile(path.join(apiSrcDir(root), "app", "Http", "Middleware", fileName), content);
@@ -71,6 +85,7 @@ export function registerMakeCommands(program: Command) {
     .command("make:model <name>")
     .description("Create a new model in apps/api/src/app/Models (SQL via Knex, or MongoDB via Mongoose)")
     .action(async (name: string) => {
+      if (!requireSafeName(name)) return;
       const root = findProjectRoot(process.cwd());
       const config = await readProjectConfig(root);
       const driver = config.database.driver as DbDriver;
@@ -82,6 +97,7 @@ export function registerMakeCommands(program: Command) {
     .command("make:request <name>")
     .description("Create a route validation schema in apps/api/src/app/Http/Requests")
     .action(async (name: string) => {
+      if (!requireSafeName(name)) return;
       const root = findProjectRoot(process.cwd());
       const { fileName, content } = requestTemplate(name);
       await writeGeneratedFile(path.join(apiSrcDir(root), "app", "Http", "Requests", fileName), content);
@@ -91,6 +107,7 @@ export function registerMakeCommands(program: Command) {
     .command("make:job <name>")
     .description("Create a background job in apps/api/src/app/Jobs and register it with the queue")
     .action(async (name: string) => {
+      if (!requireSafeName(name)) return;
       const root = findProjectRoot(process.cwd());
       const { fileName, content, importSnippet, registerSnippet } = jobTemplate(name);
       const jobsDir = path.join(apiSrcDir(root), "app", "Jobs");
@@ -110,6 +127,7 @@ export function registerMakeCommands(program: Command) {
     .command("make:event <name>")
     .description("Create an event in apps/api/src/app/Events")
     .action(async (name: string) => {
+      if (!requireSafeName(name)) return;
       const root = findProjectRoot(process.cwd());
       const { fileName, content } = eventTemplate(name);
       await writeGeneratedFile(path.join(apiSrcDir(root), "app", "Events", fileName), content);
@@ -120,6 +138,7 @@ export function registerMakeCommands(program: Command) {
     .description("Create a listener in apps/api/src/app/Listeners and wire it to an event")
     .requiredOption("-e, --on <event>", "Name of the Event class to listen for (must already exist)")
     .action(async (name: string, opts: { on: string }) => {
+      if (!requireSafeName(name) || !requireSafeName(opts.on, "--on")) return;
       const root = findProjectRoot(process.cwd());
       const eventClassName = toPascalCase(opts.on);
       const { fileName, content, importSnippet, registerSnippet } = listenerTemplate(name, eventClassName);
@@ -140,6 +159,7 @@ export function registerMakeCommands(program: Command) {
     .command("make:policy <name>")
     .description("Create a policy in apps/api/src/app/Policies")
     .action(async (name: string) => {
+      if (!requireSafeName(name)) return;
       const root = findProjectRoot(process.cwd());
       const { fileName, content } = policyTemplate(name);
       await writeGeneratedFile(path.join(apiSrcDir(root), "app", "Policies", fileName), content);
@@ -149,6 +169,7 @@ export function registerMakeCommands(program: Command) {
     .command("make:migration <name>")
     .description("Create a Knex migration in apps/api/src/database/migrations (SQL drivers only)")
     .action(async (name: string) => {
+      if (!requireSafeName(name)) return;
       const root = findProjectRoot(process.cwd());
       const config = await readProjectConfig(root);
       if (config.database.driver === "mongodb") {
@@ -162,6 +183,7 @@ export function registerMakeCommands(program: Command) {
     .command("make:seeder <name>")
     .description("Create a seeder in apps/api/src/database/seeders")
     .action(async (name: string) => {
+      if (!requireSafeName(name)) return;
       const root = findProjectRoot(process.cwd());
       const { fileName, content } = seederTemplate(name);
       await writeGeneratedFile(path.join(apiSrcDir(root), "database", "seeders", fileName), content);
@@ -171,6 +193,7 @@ export function registerMakeCommands(program: Command) {
     .command("make:service <name>")
     .description("Create a new service in apps/api/src/app/Services")
     .action(async (name: string) => {
+      if (!requireSafeName(name)) return;
       const root = findProjectRoot(process.cwd());
       const { fileName, content } = serviceTemplate(name);
       await writeGeneratedFile(path.join(apiSrcDir(root), "app", "Services", fileName), content);
@@ -181,6 +204,7 @@ export function registerMakeCommands(program: Command) {
     .description("Create a resourceful route file and wire it into apps/api/src/routes/index.ts")
     .option("-c, --controller <controller>", "Controller to bind the route to (defaults to <name>)")
     .action(async (name: string, opts: { controller?: string }) => {
+      if (!requireSafeName(name) || (opts.controller && !requireSafeName(opts.controller, "--controller"))) return;
       const root = findProjectRoot(process.cwd());
       const { fileName, content, importSnippet, registerSnippet } = routeTemplate(name, opts.controller);
       const routesDir = path.join(apiSrcDir(root), "routes");
