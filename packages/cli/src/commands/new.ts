@@ -154,7 +154,7 @@ export function registerNewCommand(program: Command) {
           // before it's buried in node_modules. `npm audit` exits non-zero when it
           // finds anything, which is expected and not itself a failure of `new`.
           try {
-            await run("npm", ["audit", "--audit-level=high"], targetDir);
+            await run("npm", ["audit", "--omit=dev", "--audit-level=high"], targetDir);
           } catch {
             log.warn("npm audit found issues above - review them (npm audit) before deploying.");
           }

@@ -21,6 +21,7 @@ const FILES = [
   "oidc-routes.ts",
   "config.ts",
   "types.d.ts",
+  "redis-store.ts",
 ] as const;
 
 const DEST = {
@@ -32,6 +33,7 @@ const DEST = {
   "oidc-routes.ts": ["src", "routes", "oidc.ts"],
   "config.ts": ["src", "config", "auth.ts"],
   "types.d.ts": ["src", "types", "fastify-auth.d.ts"],
+  "redis-store.ts": ["src", "app", "Services", "RedisSessionStore.ts"],
 } satisfies Record<(typeof FILES)[number], string[]>;
 
 function replacePlaceholders(content: string, appName: string): string {

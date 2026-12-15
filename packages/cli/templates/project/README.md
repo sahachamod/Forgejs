@@ -57,7 +57,7 @@ docker/   Extra container config (reverse proxy, etc.) - empty until you add one
 docs/     Project documentation
 scripts/  One-off operational scripts
 
-Dockerfile, compose.yaml, .github/workflows/ci.yml   Build/run/test the API in CI or a container
+Dockerfile, compose.yaml, .github/   Build/run/test the API in CI or a container; .github/ also has CodeQL + Dependabot + an SBOM/audit CI gate
 ```
 
 ## Getting started
@@ -108,7 +108,7 @@ forgejs info
 If this project was created with `--auth session` or `--auth jwt` (or you ran `forgejs make:auth` afterwards), it ships with:
 
 - CSRF protection on every state-changing auth route
-- `session`: httpOnly cookie session with server-side expiry (`rolling` sessions)
+- `session`: httpOnly cookie session with server-side expiry (`rolling` sessions), backed by Redis - shared across every API instance and survives a restart, not stuck in one process's memory
 - `jwt`: short-lived access token + httpOnly refresh cookie, with a `/refresh` endpoint
 
 Endpoints (mounted at `/api/auth`): `GET /csrf`, `POST /register`, `POST /login`, `POST /logout`, `GET /me`, `POST /refresh` (JWT only), `GET /oidc/login` + `GET /oidc/callback` (SSO, see below), and `GET /admin/ping` (RBAC example, see below).
@@ -160,6 +160,7 @@ Every project ships with this already wired into `apps/api/src/app.ts`, regardle
 - **No default DB credentials in production** - the app refuses to boot in production if it's still pointed at the default Postgres/MySQL password with no `DATABASE_URL` override.
 - **Tests** - Vitest, with a real example at `apps/api/tests/Feature/health.test.ts` using Fastify's `app.inject()` (no server needs to be running). Run with `npm test --workspace=apps/api`.
 - **Docker** - `Dockerfile` + `compose.yaml` at the project root build and run just the API (`docker compose up --build`). `.github/workflows/ci.yml` builds and tests both apps on push/PR.
+- **Supply-chain scanning** - `.github/workflows/ci.yml`'s `security` job fails the build on any high/critical vulnerability in a production dependency (`npm audit --omit=dev`) and uploads a CycloneDX SBOM (`npm sbom`) as a build artifact on every run. `.github/workflows/codeql.yml` runs CodeQL static analysis on push/PR/weekly. `.github/dependabot.yml` opens weekly PRs for outdated npm and GitHub Actions dependencies. A fresh project audits clean (`npm audit --omit=dev --audit-level=high`) - the one known exception is `vite`'s dev server (`esbuild`, a devDependency only, never shipped to production); see [GHSA-67mh-4wv8-2f99](https://github.com/advisories/GHSA-67mh-4wv8-2f99).
 - **Service container** - `fastify.container.resolve("key")`, a small `bind`/`singleton`/`resolve` registry (see `src/plugins/container.ts`). Not a full IoC framework - it's additive, nothing is forced through it.
 - **Job queue (BullMQ + Redis)** - `fastify.queue.dispatch("JobName", payload)` runs jobs off the request path, durable in Redis, with retries (default 3, exponential backoff) and a dead-letter (failed) set you can inspect. Safe to run from multiple API instances, or split workers into their own process for throughput. `forgejs make:job <Name>` scaffolds one and registers it in `Jobs/index.ts`.
 - **Events & listeners** - `fastify.events.emit(new SomeEvent(...))` fans out to every listener wired in `Listeners/index.ts` (in-process, synchronous pub/sub). `forgejs make:event` / `make:listener --on <Event>` scaffold and wire both halves. Auth's `register()` already emits `UserRegistered`.
