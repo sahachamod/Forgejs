@@ -1,0 +1,5 @@
+npm run typecheck --workspace=apps/api
+npm test --workspace=apps/api
+if [ -d apps/web ]; then
+  npm run typecheck --workspace=apps/web
+fi

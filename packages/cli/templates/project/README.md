@@ -73,6 +73,8 @@ npm run dev --prefix apps/api
 npm run dev --prefix apps/web
 ```
 
+`forgejs new` also ran `git init` and wired a [Husky](https://typicode.github.io/husky/) pre-commit hook (`.husky/pre-commit`) that type-checks `apps/api` (and `apps/web`, if present) and runs `apps/api`'s test suite before every commit. Edit or delete that file if you want a different check, or none.
+
 ## Useful commands
 
 ```bash

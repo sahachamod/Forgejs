@@ -46,7 +46,7 @@ const WEB_CI_JOB = `  web:
 `;
 
 /** Strips apps/web and everything that only makes sense alongside it, for `--api-only`. */
-async function stripWebApp(targetDir: string): Promise<void> {
+export async function stripWebApp(targetDir: string): Promise<void> {
   await fs.remove(path.join(targetDir, "apps", "web"));
 
   const pkgPath = path.join(targetDir, "package.json");
@@ -163,6 +163,7 @@ export function registerNewCommand(program: Command) {
         ["env.example", ".env.example"],
         ["dockerignore", ".dockerignore"],
         ["github", ".github"],
+        ["husky", ".husky"],
       ];
       for (const [from, to] of renameMap) {
         for (const dir of [targetDir, path.join(targetDir, "apps", "api"), path.join(targetDir, "apps", "web")]) {
@@ -173,12 +174,24 @@ export function registerNewCommand(program: Command) {
         }
       }
 
+      const preCommitHook = path.join(targetDir, ".husky", "pre-commit");
+      if (await fs.pathExists(preCommitHook)) {
+        await fs.chmod(preCommitHook, 0o755);
+      }
+
       if (opts.apiOnly) {
         log.info("Stripping apps/web (--api-only)...");
         await stripWebApp(targetDir);
       }
 
       log.success(`Project files created in ./${kebabName}`);
+
+      try {
+        await run("git", ["init", "-b", "main"], targetDir);
+        log.success("Initialized a git repository (so npm install can wire up the Husky pre-commit hook).");
+      } catch {
+        log.warn("Could not run `git init` - Husky's pre-commit hook won't be wired up until you init git yourself and run npm install again.");
+      }
 
       if (opts.install) {
         log.info(
