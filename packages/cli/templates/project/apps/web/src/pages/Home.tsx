@@ -1,43 +1,66 @@
-import { useEffect, useState } from "react";
+import type { ReactNode } from "react";
 
-const LINKS = [
+const LINKS: { title: string; description: string; href: string; icon: ReactNode }[] = [
   {
     title: "Documentation",
     description: "The ForgeJS README - commands, components, and how everything is wired.",
     href: "https://github.com/sahachamod/Forgejs#readme",
+    icon: (
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" className="h-6 w-6">
+        <path d="M12 6.5c-1.5-1-4-1.5-6-1.5v13c2 0 4.5.5 6 1.5m0-13c1.5-1 4-1.5 6-1.5v13c-2 0-4.5.5-6 1.5m0-13v13" strokeLinecap="round" strokeLinejoin="round" />
+      </svg>
+    ),
   },
   {
     title: "API docs",
     description: "Auto-generated OpenAPI docs for every route, served at /docs in development.",
     href: "/docs",
+    icon: (
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" className="h-6 w-6">
+        <path d="M8.5 7 4 12l4.5 5M15.5 7 20 12l-4.5 5M13.5 4.5l-3 15" strokeLinecap="round" strokeLinejoin="round" />
+      </svg>
+    ),
   },
   {
     title: "UI components",
-    description: "Run `forgejs ui:list` to browse 43 prebuilt, mobile-responsive Tailwind components.",
-    href: "https://github.com/sahachamod/Forgejs#-the-43-components",
+    description: "Run `forgejs ui:list` to browse 54 prebuilt, mobile-responsive Tailwind components.",
+    href: "https://github.com/sahachamod/Forgejs#-the-54-components",
+    icon: (
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" className="h-6 w-6">
+        <rect x="4" y="4" width="7" height="7" rx="1.5" />
+        <rect x="13" y="4" width="7" height="7" rx="1.5" />
+        <rect x="4" y="13" width="7" height="7" rx="1.5" />
+        <rect x="13" y="13" width="7" height="7" rx="1.5" />
+      </svg>
+    ),
   },
   {
     title: "GitHub",
     description: "Source, issues, and the full command reference.",
     href: "https://github.com/sahachamod/Forgejs",
+    icon: (
+      <svg viewBox="0 0 24 24" fill="currentColor" className="h-6 w-6">
+        <path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.89 1.52 2.34 1.08 2.91.83.09-.65.35-1.08.63-1.33-2.22-.25-4.56-1.11-4.56-4.95 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.64 0 0 .84-.27 2.75 1.02a9.6 9.6 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.37.2 2.39.1 2.64.64.7 1.03 1.59 1.03 2.68 0 3.85-2.34 4.7-4.57 4.95.36.31.68.92.68 1.85v2.74c0 .27.18.58.69.48A10 10 0 0 0 12 2Z" />
+      </svg>
+    ),
   },
 ];
 
 export default function Home() {
-  const [status, setStatus] = useState<string>("checking...");
-
-  useEffect(() => {
-    fetch("/api/health")
-      .then((r) => r.json())
-      .then((data) => setStatus(data.status ?? "unknown"))
-      .catch(() => setStatus("unreachable"));
-  }, []);
-
-  const healthy = status === "ok";
-
   return (
     <div className="min-h-screen bg-white">
-      <div className="mx-auto flex max-w-4xl flex-col items-center px-6 py-20 text-center">
+      <header className="mx-auto flex max-w-4xl items-center justify-end px-6 pt-8">
+        <a
+          href="https://github.com/sahachamod/Forgejs"
+          target="_blank"
+          rel="noreferrer"
+          className="text-sm font-medium text-slate-500 hover:text-slate-900"
+        >
+          GitHub &#8599;
+        </a>
+      </header>
+
+      <div className="mx-auto flex max-w-4xl flex-col items-center px-6 pb-20 pt-10 text-center">
         <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-slate-900 text-xl font-bold text-white">
           {"__APP_NAME__".charAt(0).toUpperCase()}
         </div>
@@ -47,15 +70,6 @@ export default function Home() {
           Built with <span className="font-semibold text-slate-700">ForgeJS</span>
         </p>
 
-        <span
-          className={`mt-6 inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-xs font-medium ${
-            healthy ? "border-green-200 bg-green-50 text-green-700" : "border-slate-200 bg-slate-50 text-slate-500"
-          }`}
-        >
-          <span className={`h-1.5 w-1.5 rounded-full ${healthy ? "bg-green-500" : "bg-slate-400"}`} />
-          API health: {status}
-        </span>
-
         <div className="mt-14 grid w-full grid-cols-1 gap-4 text-left sm:grid-cols-2">
           {LINKS.map((link) => (
             <a
@@ -63,9 +77,10 @@ export default function Home() {
               href={link.href}
               target={link.href.startsWith("http") ? "_blank" : undefined}
               rel={link.href.startsWith("http") ? "noreferrer" : undefined}
-              className="rounded-xl border border-slate-200 p-5 transition-colors hover:border-slate-300 hover:bg-slate-50"
+              className="group rounded-xl border border-slate-200 p-5 transition-colors hover:border-slate-300 hover:bg-slate-50"
             >
-              <h2 className="font-semibold text-slate-900">{link.title}</h2>
+              <div className="text-slate-400 transition-colors group-hover:text-slate-700">{link.icon}</div>
+              <h2 className="mt-3 font-semibold text-slate-900">{link.title}</h2>
               <p className="mt-1 text-sm text-slate-500">{link.description}</p>
             </a>
           ))}
