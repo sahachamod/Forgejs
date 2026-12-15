@@ -23,7 +23,7 @@ apps/
         DTOs/                  Typed request/response payload shapes
         Actions/                Single-purpose use-case classes
         Events/ Listeners/       forgejs make:event / make:listener - wired through fastify.events, see Listeners/index.ts
-        Jobs/                     forgejs make:job - run via fastify.queue, persisted to storage/queue.jsonl, see Jobs/index.ts
+        Jobs/                     forgejs make:job - run via fastify.queue (BullMQ + Redis), see Jobs/index.ts
         Notifications/             Email/SMS/push notification classes
         Policies/                   forgejs make:policy - authorization rules, enforced via Services/Gate.ts's authorize()
         Observers/                   Model lifecycle hooks
@@ -39,7 +39,6 @@ apps/
         factories/    Fake-data factories for tests/seeders
     storage/
       app/        Local file storage (Services/Storage.ts), served at /storage/*
-      queue.jsonl   Pending/in-flight queue jobs (gitignored, runtime only)
     tests/
       Feature/   End-to-end route tests
       Unit/      Isolated unit tests
@@ -61,7 +60,7 @@ Dockerfile, compose.yaml, .github/workflows/ci.yml   Build/run/test the API in C
 
 ## Getting started
 
-`apps/api` and `apps/web` are npm workspaces of this project, so one install covers both:
+`apps/api` and `apps/web` are npm workspaces of this project, so one install covers both. The job queue and cache need a real Redis (`docker run -p 6379:6379 redis:7-alpine`, or `docker compose up redis`), pointed at via `REDIS_URL` in `apps/api/.env`:
 
 ```bash
 npm install
@@ -127,11 +126,11 @@ Every project ships with this already wired into `apps/api/src/app.ts`, regardle
 - **Tests** - Vitest, with a real example at `apps/api/tests/Feature/health.test.ts` using Fastify's `app.inject()` (no server needs to be running). Run with `npm test --workspace=apps/api`.
 - **Docker** - `Dockerfile` + `compose.yaml` at the project root build and run just the API (`docker compose up --build`). `.github/workflows/ci.yml` builds and tests both apps on push/PR.
 - **Service container** - `fastify.container.resolve("key")`, a small `bind`/`singleton`/`resolve` registry (see `src/plugins/container.ts`). Not a full IoC framework - it's additive, nothing is forced through it.
-- **Durable job queue** - `fastify.queue.dispatch("JobName", payload)` runs jobs off the request path and persists the pending list to `storage/queue.jsonl`, so a crash or restart replays whatever didn't finish. `forgejs make:job <Name>` scaffolds one and registers it in `Jobs/index.ts`. Still single-process, in order, no retries/backoff - swap in BullMQ + Redis if you need more than that.
+- **Job queue (BullMQ + Redis)** - `fastify.queue.dispatch("JobName", payload)` runs jobs off the request path, durable in Redis, with retries (default 3, exponential backoff) and a dead-letter (failed) set you can inspect. Safe to run from multiple API instances, or split workers into their own process for throughput. `forgejs make:job <Name>` scaffolds one and registers it in `Jobs/index.ts`.
 - **Events & listeners** - `fastify.events.emit(new SomeEvent(...))` fans out to every listener wired in `Listeners/index.ts` (in-process, synchronous pub/sub). `forgejs make:event` / `make:listener --on <Event>` scaffold and wire both halves. Auth's `register()` already emits `UserRegistered`.
 - **Policies** - `UserPolicy.view(actor, target)` + `authorize()` from `Services/Gate.ts` (throws, caught by the global error handler as a 403). Wired into `/api/auth/me` as a working example; `forgejs make:policy <Name>` scaffolds more.
 - **ORM relationships** - SQL models extend the base `Model` class and get `hasMany`/`belongsTo`/`hasOne` static helpers on top of Knex (e.g. `User.hasMany(Post, "userId", user.id)`). Rows are still plain objects, not active-record instances - relations are called as static methods with the parent id.
-- **Cache** - `fastify.cache.remember(key, ttlMs, resolve)` / `.get` / `.set` / `.forget`, in-memory with TTL (see `plugins/cache.ts`). Swap for Redis if you need it shared across processes.
+- **Cache (Redis)** - `fastify.cache.remember(key, ttlMs, resolve)` / `.get` / `.set` / `.forget` (see `plugins/cache.ts`), shared across every process/instance since it lives in Redis, not process memory.
 - **Mail** - `Mailer.send({ to, subject, text })` (`app/Services/Mailer.ts`). Defaults to `MAIL_DRIVER=log` (prints to the console, nothing leaves the box); set `MAIL_DRIVER=smtp` + `SMTP_*` env vars for a real send.
 - **File storage** - `Storage.put/get/delete/url` (`app/Services/Storage.ts`), local disk under `storage/app`, served back out at `/storage/*`. Swap for an S3 driver behind the same four methods if files need to outlive this one machine.
 - **Typed client** - the web app imports `AuthUser`/`ApiResult` straight from `apps/api/src/types/contracts.ts` via the `@api/*` alias (type-only, erased at build time), instead of redeclaring its own copy that could drift from the API's actual shape.

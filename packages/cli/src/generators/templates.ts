@@ -80,9 +80,8 @@ interface ${name}Payload {
 /**
  * Registered in ./index.ts as "${className}" - dispatch with:
  *   fastify.queue.dispatch("${className}", payload);
- * Queued jobs are persisted to storage/queue.jsonl, so a crash or restart
- * replays whatever didn't finish. Still single-process, in order, no
- * retries/backoff - swap for BullMQ + Redis if you need more than that.
+ * Backed by BullMQ + Redis - durable, retried with backoff on failure, and
+ * safe to run from multiple API instances or a dedicated worker process.
  */
 export class ${className} implements Job<${name}Payload> {
   async handle(payload: ${name}Payload) {
