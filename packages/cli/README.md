@@ -1,0 +1,148 @@
+<div align="center">
+
+<img src="https://capsule-render.vercel.app/api?type=waving&color=0:0f172a,100:334155&height=220&section=header&text=ForgeJS&fontSize=70&fontColor=ffffff&animation=fadeIn&fontAlignY=38&desc=Fastify%20%2B%20React%20%2B%20Tailwind%2C%20scaffolded%20in%20seconds&descAlignY=58&descSize=18" width="100%" alt="ForgeJS banner" />
+
+<br/>
+
+[![Typing SVG](https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=22&pause=1200&color=38BDF8&center=true&vCenter=true&width=700&lines=npx+%40sahan_chamod%2Fforgejs+new+my-app;forgejs+make%3Acontroller+Post;forgejs+ui%3Aadd+navbar+sidebar+button;forgejs+dev)](https://git.io/typing-svg)
+
+<p>
+  <a href="https://www.npmjs.com/package/@sahan_chamod/forgejs"><img src="https://img.shields.io/npm/v/@sahan_chamod/forgejs?style=for-the-badge&color=cb3837&logo=npm&label=npm" alt="npm version" /></a>
+  <img src="https://img.shields.io/badge/License-MIT-22c55e?style=for-the-badge" alt="MIT License" />
+</p>
+
+<p>
+  <img src="https://img.shields.io/badge/API-Fastify-black?style=flat-square&logo=fastify&logoColor=white" alt="Fastify" />
+  <img src="https://img.shields.io/badge/Frontend-React-20232a?style=flat-square&logo=react&logoColor=61DAFB" alt="React" />
+  <img src="https://img.shields.io/badge/Styling-TailwindCSS-0f172a?style=flat-square&logo=tailwindcss&logoColor=38BDF8" alt="Tailwind" />
+  <img src="https://img.shields.io/badge/Language-TypeScript-3178c6?style=flat-square&logo=typescript&logoColor=white" alt="TypeScript" />
+  <img src="https://img.shields.io/badge/SQL-Postgres%20%7C%20MySQL%20%7C%20SQLite-4479A1?style=flat-square&logo=postgresql&logoColor=white" alt="SQL drivers" />
+  <img src="https://img.shields.io/badge/NoSQL-MongoDB-47A248?style=flat-square&logo=mongodb&logoColor=white" alt="MongoDB driver" />
+</p>
+
+**The `forgejs` CLI** — scaffolds a production-hardened Fastify API + React/Tailwind
+frontend, with SQL or NoSQL built in, auth (sessions, JWT, RBAC, SSO) wired up on
+request, and **20 prebuilt, mobile-responsive Tailwind components** ready to drop in.
+
+</div>
+
+<br/>
+
+## Install
+
+No install needed - just run it:
+
+```bash
+npx @sahan_chamod/forgejs new my-app --db sqlite --auth jwt
+cd my-app
+npm install
+forgejs dev
+```
+
+```
+✓ Project files created in ./my-app
+→ Fastify API      http://localhost:4000
+→ React + Tailwind http://localhost:5173
+```
+
+Or add it to a project directly: `npm install -D @sahan_chamod/forgejs`.
+
+<br/>
+
+## ✨ What you get
+
+| | |
+|---|---|
+| 🏗️ **`forgejs new <app>`** | Scaffolds a Fastify API (`app/Http/Controllers`, `Middleware`, `Models`, `Services`, `Events`/`Listeners`, `Jobs`, `Policies`, `routes`, `database`) and a React + Vite + Tailwind frontend as one npm workspace. |
+| 🗄️ **SQL or NoSQL, chosen at setup** | PostgreSQL, MySQL, or SQLite via Knex — or MongoDB via Mongoose (`--db postgres\|mysql\|sqlite\|mongodb\|none`). `make:model` generates the right kind of model for whichever driver the project uses; SQL models get `hasMany`/`belongsTo`/`hasOne` relation helpers for free. |
+| 🔐 **Auth, built in** | `--auth session\|jwt`, argon2id password hashing (timing-safe, enumeration-resistant login), CSRF on every mutating auth route, RBAC (`requireRole`/`requirePermission`, granted via `forgejs user:role`), audit logging on every sensitive action, refresh-token revocation on logout, SSO via OIDC (Authorization Code + PKCE, "Continue with SSO"), and `make:auth-pages` for ready-made SignUp/SignIn screens. |
+| 🛡️ **Production hardening, by default** | Helmet security headers, rate limiting, schema validation, a unified error shape, an allowlisted CORS origin (required, not defaulted, in production), OpenAPI docs at `/docs` (off by default in production), sanitized CLI inputs, path-traversal-safe storage, Redis-backed sessions (scale past one instance), Vitest, Docker + CI — all wired in, no opt-in required. |
+| 🔗 **Supply-chain attestation** | CI fails the build on a high/critical vulnerability in a production dependency, generates a CycloneDX SBOM on every run, CodeQL static analysis on push/PR/weekly, and Dependabot for npm + GitHub Actions — all wired into every scaffolded project's `.github/`. |
+| 📈 **Observability, built in** | Prometheus metrics at `/metrics`, OpenTelemetry distributed tracing over OTLP, and Sentry-style error tracking — all inert until you point them at a collector/DSN, zero config to turn on. |
+| ⚙️ **App-layer building blocks** | A BullMQ + Redis job queue (retries, backoff, dead-letter), in-process events/listeners, policies + a `Gate.authorize()`, a Redis-backed cache, mail (log/SMTP), and local file storage — each a few lines, not a new framework to learn. |
+| ⚡ **Code generators** | `make:controller`, `make:middleware`, `make:model`, `make:service`, `make:request`, `make:job`, `make:event`, `make:listener`, `make:policy`, `make:route` (auto-wires into `routes/index.ts`), `make:migration`, `make:seeder`. |
+| 🎨 **20 prebuilt Tailwind components** | Mobile-responsive by default — install one at a time with `ui:add <name>`, remove with `ui:remove <name>`, browse with `ui:list`. |
+| 🚀 **`forgejs dev`** | Runs the API and the web app together with prefixed, color-coded logs. |
+
+<br/>
+
+## 🧩 The 20 components
+
+<div align="center">
+
+| Layout | Forms | Surfaces | Feedback | Data display |
+|:---:|:---:|:---:|:---:|:---:|
+| Navbar | Button | Card | Alert | Avatar |
+| Sidebar | Input | Modal | Badge | Table |
+| Footer | Dropdown | Tabs | Toast | Pagination |
+| Breadcrumb | | Accordion | Spinner / Tooltip | StatCard |
+
+</div>
+
+```bash
+forgejs ui:list              # browse all 20
+forgejs ui:add navbar sidebar button card modal
+forgejs ui:remove sidebar
+```
+
+<br/>
+
+## 🗄️ Pick your database
+
+```bash
+forgejs new my-app --db postgres   # SQL, via Knex
+forgejs new my-app --db mysql      # SQL, via Knex
+forgejs new my-app --db sqlite     # SQL, via Knex — zero external server
+forgejs new my-app --db mongodb    # NoSQL, via Mongoose
+forgejs new my-app --db none       # wire up your own later
+```
+
+`make:model <Name>` always generates the right shape for the chosen driver - a Knex
+query-builder model for postgres/mysql/sqlite, a Mongoose schema+model for mongodb,
+or a plain stub for `none`.
+
+<br/>
+
+## 📋 Command reference
+
+| Command | What it does |
+|---|---|
+| `new <app>` | Scaffold a new app (`--db`, `--auth`, `--no-install`) |
+| `dev` | Run the API and web app together |
+| `make:controller <name>` | New controller |
+| `make:middleware <name>` | New middleware |
+| `make:model <name>` | New model (driver-aware, with relation helpers on SQL drivers) |
+| `make:service <name>` | New service |
+| `make:request <name>` | New route validation schema |
+| `make:job <name>` | New background job, registered with the queue |
+| `make:event <name>` | New domain event |
+| `make:listener <name> --on <Event>` | New listener, wired to an event |
+| `make:policy <name>` | New authorization policy |
+| `make:route <name>` | New resource route, auto-registered |
+| `make:migration <name>` | New Knex migration |
+| `make:seeder <name>` | New seeder |
+| `make:auth <session\|jwt>` | Add an auth strategy to an existing project |
+| `make:auth-pages` | Add SignUp/SignIn pages at `/sign-up` and `/sign-in` |
+| `user:role <email> <role>` | Grant an RBAC role to a user |
+| `db:migrate` / `db:rollback` | Run / undo migrations |
+| `db:seed [name]` | Run seeders |
+| `ui:list` / `ui:add <names...>` / `ui:remove <names...>` | Browse / install / remove components |
+| `info` | Show project config and installed components |
+
+<br/>
+
+## Links
+
+- **Source & full docs:** [github.com/sahachamod/Forgejs](https://github.com/sahachamod/Forgejs)
+- **Issues:** [github.com/sahachamod/Forgejs/issues](https://github.com/sahachamod/Forgejs/issues)
+- **License:** MIT
+
+<br/>
+
+<div align="center">
+
+<img src="https://capsule-render.vercel.app/api?type=waving&color=0:334155,100:0f172a&height=120&section=footer" width="100%" alt="footer" />
+
+Made for building full-stack apps fast. **MIT licensed.**
+
+</div>
