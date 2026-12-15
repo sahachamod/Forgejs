@@ -1,0 +1,39 @@
+import fs from "fs-extra";
+import path from "node:path";
+
+export function findProjectRoot(startDir: string): string {
+  let dir = startDir;
+  while (true) {
+    if (fs.existsSync(path.join(dir, "forgejs.config.json"))) {
+      return dir;
+    }
+    const parent = path.dirname(dir);
+    if (parent === dir) {
+      throw new Error(
+        "Could not find a ForgeJS project (no forgejs.config.json found). Run this inside a project created with `forgejs new`."
+      );
+    }
+    dir = parent;
+  }
+}
+
+export function apiSrcDir(projectRoot: string): string {
+  return path.join(projectRoot, "apps", "api", "src");
+}
+
+export function apiDir(projectRoot: string): string {
+  return path.join(projectRoot, "apps", "api");
+}
+
+export function webSrcDir(projectRoot: string): string {
+  return path.join(projectRoot, "apps", "web", "src");
+}
+
+export type ForgeConfig = {
+  name: string;
+  database: { driver: string };
+};
+
+export async function readProjectConfig(projectRoot: string): Promise<ForgeConfig> {
+  return fs.readJSON(path.join(projectRoot, "forgejs.config.json"));
+}

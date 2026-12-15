@@ -1,0 +1,26 @@
+{
+  "navbar": { "title": "Navbar", "description": "Top navigation bar with brand, links, and right-side actions.", "file": "Navbar.tsx", "category": "layout" },
+  "sidebar": { "title": "Sidebar", "description": "Vertical nav with grouped sections and active-state highlighting.", "file": "Sidebar.tsx", "category": "layout" },
+  "footer": { "title": "Footer", "description": "Site footer with brand, link list, and a small note.", "file": "Footer.tsx", "category": "layout" },
+  "breadcrumb": { "title": "Breadcrumb", "description": "Breadcrumb trail with linked ancestors and a current page.", "file": "Breadcrumb.tsx", "category": "layout" },
+
+  "button": { "title": "Button", "description": "Primary/secondary/outline/ghost/danger variants, 3 sizes.", "file": "Button.tsx", "category": "forms" },
+  "input": { "title": "Input", "description": "Labeled text input with error and hint states.", "file": "Input.tsx", "category": "forms" },
+  "dropdown": { "title": "Dropdown", "description": "Click-triggered dropdown menu that closes on outside click.", "file": "Dropdown.tsx", "category": "forms" },
+
+  "card": { "title": "Card", "description": "Container with optional title and footer slots.", "file": "Card.tsx", "category": "surfaces" },
+  "modal": { "title": "Modal", "description": "Centered dialog with overlay, header, and footer actions.", "file": "Modal.tsx", "category": "surfaces" },
+  "tabs": { "title": "Tabs", "description": "Tabbed content switcher with internal state.", "file": "Tabs.tsx", "category": "surfaces" },
+  "accordion": { "title": "Accordion", "description": "Expand/collapse panels, single or multi-open.", "file": "Accordion.tsx", "category": "surfaces" },
+
+  "alert": { "title": "Alert", "description": "Inline info/success/warning/error banner.", "file": "Alert.tsx", "category": "feedback" },
+  "badge": { "title": "Badge", "description": "Small colored pill for status/labels.", "file": "Badge.tsx", "category": "feedback" },
+  "toast": { "title": "Toast", "description": "Dismissible notification card with a color accent.", "file": "Toast.tsx", "category": "feedback" },
+  "spinner": { "title": "Spinner", "description": "Animated loading indicator, 3 sizes.", "file": "Spinner.tsx", "category": "feedback" },
+  "tooltip": { "title": "Tooltip", "description": "Hover tooltip, CSS-only, top or bottom placement.", "file": "Tooltip.tsx", "category": "feedback" },
+
+  "avatar": { "title": "Avatar", "description": "User avatar with image or initials fallback.", "file": "Avatar.tsx", "category": "data-display" },
+  "table": { "title": "Table", "description": "Generic typed data table with custom cell rendering.", "file": "Table.tsx", "category": "data-display" },
+  "pagination": { "title": "Pagination", "description": "Page number controls with prev/next and ellipsis.", "file": "Pagination.tsx", "category": "data-display" },
+  "statcard": { "title": "StatCard", "description": "Dashboard metric card with label, value, and trend delta.", "file": "StatCard.tsx", "category": "data-display" }
+}
