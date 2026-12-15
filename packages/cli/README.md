@@ -4,7 +4,7 @@
 
 <br/>
 
-[![Typing SVG](https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=22&pause=1200&color=38BDF8&center=true&vCenter=true&width=700&lines=npx+%40sahan_chamod%2Fforgejs+new+my-app;forgejs+make%3Acontroller+Post;forgejs+ui%3Aadd+navbar+sidebar+button;forgejs+dev)](https://git.io/typing-svg)
+[![Typing SVG](https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=22&pause=1200&color=38BDF8&center=true&vCenter=true&width=700&lines=npx+%40sahan_chamod%2Fforgejs+new+my-app;forgejs+make%3Acontroller+Post;forgejs+ui%3Aadd+navbar+sidebar+button;forgejs+audit;forgejs+gh%3Aprotect+--dry-run;forgejs+dev)](https://git.io/typing-svg)
 
 <p>
   <a href="https://www.npmjs.com/package/@sahan_chamod/forgejs"><img src="https://img.shields.io/npm/v/@sahan_chamod/forgejs?style=for-the-badge&color=cb3837&logo=npm&label=npm" alt="npm version" /></a>
@@ -67,9 +67,21 @@ Or add it to a project directly: `npm install -D @sahan_chamod/forgejs`.
 | 🔒 **`forgejs gh:protect`** | One command to lock down the repo on GitHub — required PR reviews, required status checks, no force-pushes/deletions — via your own authenticated `gh` CLI. |
 | 🚀 **`forgejs dev`** | Runs the API and the web app together with prefixed, color-coded logs. |
 
+<div align="center">
+
+<img src="https://capsule-render.vercel.app/api?type=rect&color=0:0f172a,100:334155&height=6&animation=fadeIn" width="100%" alt="" />
+
+</div>
+
 <br/>
 
 ## 🧩 The 42 components
+
+<div align="center">
+
+[![Typing SVG](https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=18&pause=1000&color=F97316&center=true&vCenter=true&width=700&lines=forgejs+ui%3Aadd+navbar+sidebar+button;forgejs+ui%3Aadd+modal+confirmdialog+drawer;forgejs+ui%3Aadd+table+pagination+statcard;forgejs+ui%3Aadd+checkbox+switch+select+slider)](https://git.io/typing-svg)
+
+</div>
 
 <div align="center">
 
@@ -94,6 +106,12 @@ forgejs ui:add navbar sidebar button card modal
 forgejs ui:remove sidebar
 ```
 
+<div align="center">
+
+<img src="https://capsule-render.vercel.app/api?type=rect&color=0:334155,100:0f172a&height=6&animation=fadeIn" width="100%" alt="" />
+
+</div>
+
 <br/>
 
 ## 🗄️ Pick your database
@@ -110,9 +128,21 @@ forgejs new my-app --db none       # wire up your own later
 query-builder model for postgres/mysql/sqlite, a Mongoose schema+model for mongodb,
 or a plain stub for `none`.
 
+<div align="center">
+
+<img src="https://capsule-render.vercel.app/api?type=rect&color=0:0f172a,100:334155&height=6&animation=fadeIn" width="100%" alt="" />
+
+</div>
+
 <br/>
 
 ## 📋 Command reference & usage
+
+<div align="center">
+
+[![Typing SVG](https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=18&pause=1000&color=38BDF8&center=true&vCenter=true&width=700&lines=forgejs+make%3Acontroller+Post;forgejs+make%3Amodel+Post;forgejs+make%3Aroute+posts+--controller+Post;forgejs+make%3Atest+Post;forgejs+audit)](https://git.io/typing-svg)
+
+</div>
 
 Run `forgejs <command> --help` for any command's own help text. Every `make:*` and
 `new` name is sanitized (letters, digits, spaces, `-`, `_` only) - no path separators,
@@ -211,8 +241,8 @@ forgejs gh:protect --yes                  # requires PR review + passing CI/secu
 
 <div align="center">
 
-<img src="https://capsule-render.vercel.app/api?type=waving&color=0:334155,100:0f172a&height=120&section=footer" width="100%" alt="footer" />
+[![Typing SVG](https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=20&pause=1500&color=94A3B8&center=true&vCenter=true&width=600&lines=Made+for+building+full-stack+apps+fast.;MIT+licensed.+Star+it+if+it+saved+you+time+%E2%AD%90)](https://git.io/typing-svg)
 
-Made for building full-stack apps fast. **MIT licensed.**
+<img src="https://capsule-render.vercel.app/api?type=waving&color=0:334155,100:0f172a&height=120&section=footer&animation=fadeIn" width="100%" alt="footer" />
 
 </div>
