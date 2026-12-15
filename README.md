@@ -16,7 +16,7 @@
 <p>
   <img src="https://img.shields.io/badge/SQL-Postgres%20%7C%20MySQL%20%7C%20SQLite-4479A1?style=flat-square&logo=postgresql&logoColor=white" alt="SQL drivers" />
   <img src="https://img.shields.io/badge/NoSQL-MongoDB-47A248?style=flat-square&logo=mongodb&logoColor=white" alt="MongoDB driver" />
-  <img src="https://img.shields.io/badge/Components-42%20prebuilt-f97316?style=flat-square" alt="42 components" />
+  <img src="https://img.shields.io/badge/Components-43%20prebuilt-f97316?style=flat-square" alt="43 components" />
   <img src="https://img.shields.io/badge/License-MIT-22c55e?style=flat-square" alt="MIT License" />
 </p>
 <p>
@@ -25,7 +25,7 @@
 
 **An opinionated full-stack framework** — a Fastify API with a structured, convention-based
 folder layout, a React + Tailwind frontend, SQL or NoSQL out of the box, and a CLI that
-scaffolds all of it plus **42 prebuilt, mobile-responsive Tailwind components**.
+scaffolds all of it plus **43 prebuilt, mobile-responsive Tailwind components**.
 
 </div>
 
@@ -44,7 +44,9 @@ scaffolds all of it plus **42 prebuilt, mobile-responsive Tailwind components**.
 | ⚙️ **App-layer building blocks** | A BullMQ + Redis job queue (retries, backoff, dead-letter), in-process events/listeners, policies + a `Gate.authorize()`, a Redis-backed cache, mail (log/SMTP), and local file storage — each a few lines, not a new framework to learn. |
 | ⚡ **Code generators** | `make:controller`, `make:middleware`, `make:model`, `make:service`, `make:request`, `make:job`, `make:event`, `make:listener`, `make:policy`, `make:route` (auto-wires into `routes/index.ts`), `make:migration`, `make:seeder`. |
 | 🌱 **Database commands** | `db:migrate`, `db:rollback`, `db:seed`. |
-| 🎨 **42 prebuilt Tailwind components** | Mobile-responsive by default — install one at a time with `ui:add <name>`, remove with `ui:remove <name>`, browse with `ui:list`. |
+| 🎨 **43 prebuilt Tailwind components** | Mobile-responsive by default — install one at a time with `ui:add <name>`, remove with `ui:remove <name>`, browse with `ui:list`. |
+| 🔔 **Global toast notifications** | `ui:add toaster` installs a `<ToastProvider>` + `useToast()` hook — wrap your app once, then call `toast({ variant, title, description })` from anywhere. |
+| 🎭 **`forgejs ui:mui`** | Opt-in Material UI support — installs `@mui/material`, wires a `ThemeProvider` + `CssBaseline` into `main.tsx`, so you can use MUI components alongside or instead of the Tailwind ones. |
 | 🧪 **`make:test <name>`** | Generates a QA-friendly Feature test for a resource's CRUD routes — a checklist comment plus runnable happy-path/validation/404/auth stubs, so QA has a starting point instead of a blank file. |
 | 🩺 **`forgejs audit`** | A production-readiness scorecard for a scaffolded project — checks secrets, DB credentials, CORS, exposed Redis, `.env` hygiene, and dependency vulnerabilities (`npm audit --omit=dev --audit-level=high`), pass/warn/fail. |
 | 🔒 **`forgejs gh:protect`** | One command to lock down the repo on GitHub — required PR reviews, required status checks, no force-pushes/deletions — via your own authenticated `gh` CLI. |
@@ -90,7 +92,7 @@ forgejs dev
 
 <br/>
 
-## 🧩 The 42 components
+## 🧩 The 43 components
 
 <div align="center">
 
@@ -104,7 +106,7 @@ forgejs dev
 |:---:|:---:|:---:|:---:|:---:|:---:|
 | Navbar | Button | Card | Alert | Avatar | CopyButton |
 | Sidebar | Input | Modal | Badge | Table | Kbd |
-| Footer | Dropdown | Tabs | Toast | Pagination | |
+| Footer | Dropdown | Tabs | Toast / ToastProvider | Pagination | |
 | Breadcrumb | Checkbox | Accordion | Spinner / Tooltip | StatCard | |
 | Stepper | RadioGroup | Drawer | Progress | Rating | |
 | PageHeader | Switch | Popover | Skeleton | Timeline | |
@@ -116,7 +118,7 @@ forgejs dev
 </div>
 
 ```bash
-forgejs ui:list              # browse all 42
+forgejs ui:list              # browse all 43
 forgejs ui:add navbar sidebar button card modal
 forgejs ui:remove sidebar
 ```
@@ -176,7 +178,7 @@ packages/
     templates/
       project/         the scaffold forgejs new copies (apps/api + apps/web)
       db-drivers/      per-driver config/database.ts, knexfile.cjs, deps, env vars
-      components/      the 42 prebuilt Tailwind components + registry.json
+      components/      the 43 prebuilt Tailwind components + registry.json
       scripts/         helper scripts shipped with the CLI (seeder runner)
 ```
 
@@ -268,10 +270,19 @@ forgejs db:seed [name]          # run all seeders, or one by name
 ### UI components
 
 ```bash
-forgejs ui:list                           # browse all 42 prebuilt components
+forgejs ui:list                           # browse all 43 prebuilt components
 forgejs ui:add <names...>                 # install one or more - e.g.:
 forgejs ui:add navbar sidebar button card modal
 forgejs ui:remove <names...>              # remove previously installed components
+
+forgejs ui:add toaster                    # global toast notifications - then in main.tsx:
+                                           #   <ToastProvider><App /></ToastProvider>
+                                           # and anywhere else:
+                                           #   const { toast } = useToast();
+                                           #   toast({ variant: "success", title: "Saved" });
+
+forgejs ui:mui                            # opt in to Material UI - installs @mui/material,
+                                           # wires ThemeProvider + CssBaseline into main.tsx
 ```
 
 ### Security & GitHub

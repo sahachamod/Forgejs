@@ -29,6 +29,7 @@
   "alert": { "title": "Alert", "description": "Inline info/success/warning/error banner.", "file": "Alert.tsx", "category": "feedback" },
   "badge": { "title": "Badge", "description": "Small colored pill for status/labels.", "file": "Badge.tsx", "category": "feedback" },
   "toast": { "title": "Toast", "description": "Dismissible notification card with a color accent.", "file": "Toast.tsx", "category": "feedback" },
+  "toaster": { "title": "ToastProvider", "description": "Global toast notifications - wrap your app in <ToastProvider> once, then call toast({...}) from any component.", "file": "Toaster.tsx", "category": "feedback", "dependsOn": ["toast"] },
   "spinner": { "title": "Spinner", "description": "Animated loading indicator, 3 sizes.", "file": "Spinner.tsx", "category": "feedback" },
   "tooltip": { "title": "Tooltip", "description": "Hover tooltip, CSS-only, top or bottom placement.", "file": "Tooltip.tsx", "category": "feedback" },
   "progress": { "title": "Progress", "description": "Progress bar with optional label and percentage.", "file": "Progress.tsx", "category": "feedback" },

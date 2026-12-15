@@ -22,7 +22,7 @@
 
 **The `forgejs` CLI** — scaffolds a production-hardened Fastify API + React/Tailwind
 frontend, with SQL or NoSQL built in, auth (sessions, JWT, RBAC, SSO) wired up on
-request, and **42 prebuilt, mobile-responsive Tailwind components** ready to drop in.
+request, and **43 prebuilt, mobile-responsive Tailwind components** ready to drop in.
 
 </div>
 
@@ -61,7 +61,9 @@ Or add it to a project directly: `npm install -D @sahan_chamod/forgejs`.
 | 📈 **Observability, built in** | Prometheus metrics at `/metrics`, OpenTelemetry distributed tracing over OTLP, and Sentry-style error tracking — all inert until you point them at a collector/DSN, zero config to turn on. |
 | ⚙️ **App-layer building blocks** | A BullMQ + Redis job queue (retries, backoff, dead-letter), in-process events/listeners, policies + a `Gate.authorize()`, a Redis-backed cache, mail (log/SMTP), and local file storage — each a few lines, not a new framework to learn. |
 | ⚡ **Code generators** | `make:controller`, `make:middleware`, `make:model`, `make:service`, `make:request`, `make:job`, `make:event`, `make:listener`, `make:policy`, `make:route` (auto-wires into `routes/index.ts`), `make:migration`, `make:seeder`. |
-| 🎨 **42 prebuilt Tailwind components** | Mobile-responsive by default — install one at a time with `ui:add <name>`, remove with `ui:remove <name>`, browse with `ui:list`. |
+| 🎨 **43 prebuilt Tailwind components** | Mobile-responsive by default — install one at a time with `ui:add <name>`, remove with `ui:remove <name>`, browse with `ui:list`. |
+| 🔔 **Global toast notifications** | `ui:add toaster` installs a `<ToastProvider>` + `useToast()` hook — wrap your app once, then call `toast({ variant, title, description })` from anywhere. |
+| 🎭 **`forgejs ui:mui`** | Opt-in Material UI support — installs `@mui/material`, wires a `ThemeProvider` + `CssBaseline` into `main.tsx`, so you can use MUI components alongside or instead of the Tailwind ones. |
 | 🧪 **`make:test <name>`** | Generates a QA-friendly Feature test for a resource's CRUD routes — a checklist comment plus runnable happy-path/validation/404/auth stubs. |
 | 🩺 **`forgejs audit`** | A production-readiness scorecard — secrets, DB credentials, CORS, exposed Redis, `.env` hygiene, and dependency vulnerabilities, pass/warn/fail. |
 | 🔒 **`forgejs gh:protect`** | One command to lock down the repo on GitHub — required PR reviews, required status checks, no force-pushes/deletions — via your own authenticated `gh` CLI. |
@@ -75,7 +77,7 @@ Or add it to a project directly: `npm install -D @sahan_chamod/forgejs`.
 
 <br/>
 
-## 🧩 The 42 components
+## 🧩 The 43 components
 
 <div align="center">
 
@@ -89,7 +91,7 @@ Or add it to a project directly: `npm install -D @sahan_chamod/forgejs`.
 |:---:|:---:|:---:|:---:|:---:|:---:|
 | Navbar | Button | Card | Alert | Avatar | CopyButton |
 | Sidebar | Input | Modal | Badge | Table | Kbd |
-| Footer | Dropdown | Tabs | Toast | Pagination | |
+| Footer | Dropdown | Tabs | Toast / ToastProvider | Pagination | |
 | Breadcrumb | Checkbox | Accordion | Spinner / Tooltip | StatCard | |
 | Stepper | RadioGroup | Drawer | Progress | Rating | |
 | PageHeader | Switch | Popover | Skeleton | Timeline | |
@@ -101,7 +103,7 @@ Or add it to a project directly: `npm install -D @sahan_chamod/forgejs`.
 </div>
 
 ```bash
-forgejs ui:list              # browse all 42
+forgejs ui:list              # browse all 43
 forgejs ui:add navbar sidebar button card modal
 forgejs ui:remove sidebar
 ```
@@ -205,10 +207,19 @@ forgejs db:seed [name]          # run all seeders, or one by name
 ### UI components
 
 ```bash
-forgejs ui:list                           # browse all 42 prebuilt components
+forgejs ui:list                           # browse all 43 prebuilt components
 forgejs ui:add <names...>                 # install one or more - e.g.:
 forgejs ui:add navbar sidebar button card modal
 forgejs ui:remove <names...>              # remove previously installed components
+
+forgejs ui:add toaster                    # global toast notifications - then in main.tsx:
+                                           #   <ToastProvider><App /></ToastProvider>
+                                           # and anywhere else:
+                                           #   const { toast } = useToast();
+                                           #   toast({ variant: "success", title: "Saved" });
+
+forgejs ui:mui                            # opt in to Material UI - installs @mui/material,
+                                           # wires ThemeProvider + CssBaseline into main.tsx
 ```
 
 ### Security & GitHub
