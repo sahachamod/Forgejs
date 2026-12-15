@@ -393,3 +393,95 @@ export default async function ${varName}Routes(fastify: FastifyInstance) {
 
   return { fileName: `${resource}.ts`, content, registerSnippet, importSnippet };
 }
+
+export function testTemplate(rawName: string): { fileName: string; content: string } {
+  const name = toPascalCase(rawName);
+  const resource = toKebabCase(name);
+
+  const content = `import { afterAll, beforeAll, describe, expect, it } from "vitest";
+import type { FastifyInstance } from "fastify";
+import { buildApp } from "../../src/app.js";
+
+/**
+ * QA test-case checklist for /api/${resource} - tick these off, or delete what
+ * doesn't apply. Each has a runnable stub below; fill in the TODOs with this
+ * resource's real request/response shape.
+ *
+ *  [ ] Happy path: list, fetch one, create, update, delete all succeed
+ *  [ ] Validation: creating/updating with bad input returns 400 with a clear message
+ *  [ ] Not found: fetching/updating/deleting an id that doesn't exist returns 404
+ *  [ ] Authorization: anonymous/unauthorized access is rejected (401/403) if this
+ *      resource should require it - delete this block if it's public
+ *  [ ] Side effects: whatever this resource is supposed to trigger (an email, an
+ *      event, a job, an audit log entry) actually happens on create/update/delete
+ */
+describe("/api/${resource}", () => {
+  let app: FastifyInstance;
+
+  beforeAll(async () => {
+    app = await buildApp();
+  });
+
+  afterAll(async () => {
+    await app.close();
+  });
+
+  describe("happy path", () => {
+    it("lists ${resource}", async () => {
+      const response = await app.inject({ method: "GET", url: "/api/${resource}" });
+      expect(response.statusCode).toBe(200);
+      // TODO: assert on response.json()'s actual shape
+    });
+
+    it("creates a ${toCamelCase(name)}", async () => {
+      const response = await app.inject({
+        method: "POST",
+        url: "/api/${resource}",
+        payload: {
+          // TODO: a valid payload for this resource
+        },
+      });
+      expect(response.statusCode).toBe(201);
+    });
+
+    it("fetches a single ${toCamelCase(name)} by id", async () => {
+      // TODO: create one first (or seed it), then:
+      // const response = await app.inject({ method: "GET", url: \`/api/${resource}/\${id}\` });
+      // expect(response.statusCode).toBe(200);
+    });
+
+    it("updates a ${toCamelCase(name)}", async () => {
+      // TODO: const response = await app.inject({ method: "PUT", url: \`/api/${resource}/\${id}\`, payload: { ... } });
+      // expect(response.statusCode).toBe(200);
+    });
+
+    it("deletes a ${toCamelCase(name)}", async () => {
+      // TODO: const response = await app.inject({ method: "DELETE", url: \`/api/${resource}/\${id}\` });
+      // expect(response.statusCode).toBe(204);
+    });
+  });
+
+  describe("validation", () => {
+    it("rejects creating with missing/invalid fields", async () => {
+      const response = await app.inject({ method: "POST", url: "/api/${resource}", payload: {} });
+      expect(response.statusCode).toBe(400);
+      expect(response.json().message).toBeDefined();
+    });
+  });
+
+  describe("not found", () => {
+    it("returns 404 for a ${toCamelCase(name)} that doesn't exist", async () => {
+      const response = await app.inject({ method: "GET", url: "/api/${resource}/does-not-exist" });
+      expect(response.statusCode).toBe(404);
+    });
+  });
+
+  describe("authorization", () => {
+    it.todo("rejects an anonymous request if this resource requires auth");
+    it.todo("rejects a request from a user without the right role/permission");
+  });
+});
+`;
+
+  return { fileName: `${name}.test.ts`, content };
+}

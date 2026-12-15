@@ -2,7 +2,7 @@ import fs from "fs-extra";
 import path from "node:path";
 import { Command } from "commander";
 import { log } from "../utils/logger.js";
-import { apiSrcDir, findProjectRoot, readProjectConfig } from "../utils/project.js";
+import { apiDir, apiSrcDir, findProjectRoot, readProjectConfig } from "../utils/project.js";
 import { assertSafeName, toPascalCase } from "../utils/strings.js";
 import type { DbDriver } from "../utils/database.js";
 import {
@@ -18,6 +18,7 @@ import {
   routeTemplate,
   seederTemplate,
   serviceTemplate,
+  testTemplate,
 } from "../generators/templates.js";
 
 async function patchRegistry(
@@ -163,6 +164,19 @@ export function registerMakeCommands(program: Command) {
       const root = findProjectRoot(process.cwd());
       const { fileName, content } = policyTemplate(name);
       await writeGeneratedFile(path.join(apiSrcDir(root), "app", "Policies", fileName), content);
+    });
+
+  program
+    .command("make:test <name>")
+    .description("Create a QA-friendly Feature test for a resource's CRUD routes in apps/api/tests/Feature (happy path, validation, 404s, auth)")
+    .action(async (name: string) => {
+      if (!requireSafeName(name)) return;
+      const root = findProjectRoot(process.cwd());
+      const { fileName, content } = testTemplate(name);
+      const created = await writeGeneratedFile(path.join(apiDir(root), "tests", "Feature", fileName), content);
+      if (created) {
+        log.info("Checklist and TODOs are in the file - fill in real payloads/ids, delete what doesn't apply.");
+      }
     });
 
   program

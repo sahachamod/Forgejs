@@ -22,7 +22,7 @@
 
 **The `forgejs` CLI** — scaffolds a production-hardened Fastify API + React/Tailwind
 frontend, with SQL or NoSQL built in, auth (sessions, JWT, RBAC, SSO) wired up on
-request, and **20 prebuilt, mobile-responsive Tailwind components** ready to drop in.
+request, and **42 prebuilt, mobile-responsive Tailwind components** ready to drop in.
 
 </div>
 
@@ -61,26 +61,35 @@ Or add it to a project directly: `npm install -D @sahan_chamod/forgejs`.
 | 📈 **Observability, built in** | Prometheus metrics at `/metrics`, OpenTelemetry distributed tracing over OTLP, and Sentry-style error tracking — all inert until you point them at a collector/DSN, zero config to turn on. |
 | ⚙️ **App-layer building blocks** | A BullMQ + Redis job queue (retries, backoff, dead-letter), in-process events/listeners, policies + a `Gate.authorize()`, a Redis-backed cache, mail (log/SMTP), and local file storage — each a few lines, not a new framework to learn. |
 | ⚡ **Code generators** | `make:controller`, `make:middleware`, `make:model`, `make:service`, `make:request`, `make:job`, `make:event`, `make:listener`, `make:policy`, `make:route` (auto-wires into `routes/index.ts`), `make:migration`, `make:seeder`. |
-| 🎨 **20 prebuilt Tailwind components** | Mobile-responsive by default — install one at a time with `ui:add <name>`, remove with `ui:remove <name>`, browse with `ui:list`. |
+| 🎨 **42 prebuilt Tailwind components** | Mobile-responsive by default — install one at a time with `ui:add <name>`, remove with `ui:remove <name>`, browse with `ui:list`. |
+| 🧪 **`make:test <name>`** | Generates a QA-friendly Feature test for a resource's CRUD routes — a checklist comment plus runnable happy-path/validation/404/auth stubs. |
+| 🩺 **`forgejs audit`** | A production-readiness scorecard — secrets, DB credentials, CORS, exposed Redis, `.env` hygiene, and dependency vulnerabilities, pass/warn/fail. |
+| 🔒 **`forgejs gh:protect`** | One command to lock down the repo on GitHub — required PR reviews, required status checks, no force-pushes/deletions — via your own authenticated `gh` CLI. |
 | 🚀 **`forgejs dev`** | Runs the API and the web app together with prefixed, color-coded logs. |
 
 <br/>
 
-## 🧩 The 20 components
+## 🧩 The 42 components
 
 <div align="center">
 
-| Layout | Forms | Surfaces | Feedback | Data display |
-|:---:|:---:|:---:|:---:|:---:|
-| Navbar | Button | Card | Alert | Avatar |
-| Sidebar | Input | Modal | Badge | Table |
-| Footer | Dropdown | Tabs | Toast | Pagination |
-| Breadcrumb | | Accordion | Spinner / Tooltip | StatCard |
+| Layout | Forms | Surfaces | Feedback | Data display | Utility |
+|:---:|:---:|:---:|:---:|:---:|:---:|
+| Navbar | Button | Card | Alert | Avatar | CopyButton |
+| Sidebar | Input | Modal | Badge | Table | Kbd |
+| Footer | Dropdown | Tabs | Toast | Pagination | |
+| Breadcrumb | Checkbox | Accordion | Spinner / Tooltip | StatCard | |
+| Stepper | RadioGroup | Drawer | Progress | Rating | |
+| PageHeader | Switch | Popover | Skeleton | Timeline | |
+| Divider | Textarea | ConfirmDialog | EmptyState | DescriptionList | |
+| | Select | | | Chip | |
+| | Slider | | | | |
+| | SearchInput | | | | |
 
 </div>
 
 ```bash
-forgejs ui:list              # browse all 20
+forgejs ui:list              # browse all 42
 forgejs ui:add navbar sidebar button card modal
 forgejs ui:remove sidebar
 ```
@@ -142,6 +151,8 @@ forgejs make:route <name> [-c, --controller <Name>]  # a resourceful route, auto
 forgejs make:route posts --controller Post
 forgejs make:migration <name>                         # a Knex migration (SQL drivers only)
 forgejs make:seeder <Name>                            # a seeder
+forgejs make:test <Name>                              # a QA-friendly Feature test (CRUD happy path, validation, 404s, auth) - e.g.:
+forgejs make:test Post                                # -> apps/api/tests/Feature/Post.test.ts
 ```
 
 ### Auth & RBAC
@@ -164,10 +175,28 @@ forgejs db:seed [name]          # run all seeders, or one by name
 ### UI components
 
 ```bash
-forgejs ui:list                           # browse all 20 prebuilt components
+forgejs ui:list                           # browse all 42 prebuilt components
 forgejs ui:add <names...>                 # install one or more - e.g.:
 forgejs ui:add navbar sidebar button card modal
 forgejs ui:remove <names...>              # remove previously installed components
+```
+
+### Security & GitHub
+
+```bash
+forgejs audit                             # production-readiness scorecard: secrets, DB creds, CORS,
+                                           # exposed Redis, .env hygiene, dependency vulnerabilities
+
+forgejs gh:protect [options]              # lock down the repo on GitHub via your authenticated `gh` CLI
+  --branch <name>      defaults to the repo's default branch
+  --checks <names...>  required status checks (defaults to this project's own ci.yml jobs: api, web, security)
+  --reviews <count>    required approving reviews before merge (default: 1)
+  --dry-run            print what would be configured without changing anything
+  -y, --yes            skip the confirmation prompt
+
+forgejs gh:protect --dry-run              # preview first
+forgejs gh:protect --yes                  # requires PR review + passing CI/security checks before merge,
+                                           # blocks force-pushes and branch deletion
 ```
 
 <br/>

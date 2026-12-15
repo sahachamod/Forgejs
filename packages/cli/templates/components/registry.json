@@ -3,24 +3,47 @@
   "sidebar": { "title": "Sidebar", "description": "Vertical nav with grouped sections and active-state highlighting.", "file": "Sidebar.tsx", "category": "layout" },
   "footer": { "title": "Footer", "description": "Site footer with brand, link list, and a small note.", "file": "Footer.tsx", "category": "layout" },
   "breadcrumb": { "title": "Breadcrumb", "description": "Breadcrumb trail with linked ancestors and a current page.", "file": "Breadcrumb.tsx", "category": "layout" },
+  "stepper": { "title": "Stepper", "description": "Numbered multi-step progress indicator.", "file": "Stepper.tsx", "category": "layout" },
+  "pageheader": { "title": "PageHeader", "description": "Page title, description, breadcrumb, and action buttons row.", "file": "PageHeader.tsx", "category": "layout" },
+  "divider": { "title": "Divider", "description": "Horizontal/vertical rule, optionally with a centered label.", "file": "Divider.tsx", "category": "layout" },
 
   "button": { "title": "Button", "description": "Primary/secondary/outline/ghost/danger variants, 3 sizes.", "file": "Button.tsx", "category": "forms" },
   "input": { "title": "Input", "description": "Labeled text input with error and hint states.", "file": "Input.tsx", "category": "forms" },
   "dropdown": { "title": "Dropdown", "description": "Click-triggered dropdown menu that closes on outside click.", "file": "Dropdown.tsx", "category": "forms" },
+  "checkbox": { "title": "Checkbox", "description": "Labeled checkbox input.", "file": "Checkbox.tsx", "category": "forms" },
+  "radio": { "title": "RadioGroup", "description": "Labeled radio button group with controlled value.", "file": "Radio.tsx", "category": "forms" },
+  "switch": { "title": "Switch", "description": "Toggle switch with label, for boolean settings.", "file": "Switch.tsx", "category": "forms" },
+  "textarea": { "title": "Textarea", "description": "Multi-line text input with error state.", "file": "Textarea.tsx", "category": "forms" },
+  "select": { "title": "Select", "description": "Native select styled to match Input, with placeholder and error state.", "file": "Select.tsx", "category": "forms" },
+  "slider": { "title": "Slider", "description": "Labeled range input.", "file": "Slider.tsx", "category": "forms" },
+  "searchinput": { "title": "SearchInput", "description": "Search box with a leading icon and a clear button.", "file": "SearchInput.tsx", "category": "forms" },
 
   "card": { "title": "Card", "description": "Container with optional title and footer slots.", "file": "Card.tsx", "category": "surfaces" },
   "modal": { "title": "Modal", "description": "Centered dialog with overlay, header, and footer actions.", "file": "Modal.tsx", "category": "surfaces" },
   "tabs": { "title": "Tabs", "description": "Tabbed content switcher with internal state.", "file": "Tabs.tsx", "category": "surfaces" },
   "accordion": { "title": "Accordion", "description": "Expand/collapse panels, single or multi-open.", "file": "Accordion.tsx", "category": "surfaces" },
+  "drawer": { "title": "Drawer", "description": "Slide-in side panel with overlay, left or right.", "file": "Drawer.tsx", "category": "surfaces" },
+  "popover": { "title": "Popover", "description": "Click-triggered floating panel with arbitrary content.", "file": "Popover.tsx", "category": "surfaces" },
+  "confirmdialog": { "title": "ConfirmDialog", "description": "Confirm/cancel dialog built on Modal + Button.", "file": "ConfirmDialog.tsx", "category": "surfaces", "dependsOn": ["modal", "button"] },
 
   "alert": { "title": "Alert", "description": "Inline info/success/warning/error banner.", "file": "Alert.tsx", "category": "feedback" },
   "badge": { "title": "Badge", "description": "Small colored pill for status/labels.", "file": "Badge.tsx", "category": "feedback" },
   "toast": { "title": "Toast", "description": "Dismissible notification card with a color accent.", "file": "Toast.tsx", "category": "feedback" },
   "spinner": { "title": "Spinner", "description": "Animated loading indicator, 3 sizes.", "file": "Spinner.tsx", "category": "feedback" },
   "tooltip": { "title": "Tooltip", "description": "Hover tooltip, CSS-only, top or bottom placement.", "file": "Tooltip.tsx", "category": "feedback" },
+  "progress": { "title": "Progress", "description": "Progress bar with optional label and percentage.", "file": "Progress.tsx", "category": "feedback" },
+  "skeleton": { "title": "Skeleton", "description": "Pulsing placeholder block for loading states.", "file": "Skeleton.tsx", "category": "feedback" },
+  "emptystate": { "title": "EmptyState", "description": "Centered placeholder for empty lists/pages, with an optional action.", "file": "EmptyState.tsx", "category": "feedback" },
 
   "avatar": { "title": "Avatar", "description": "User avatar with image or initials fallback.", "file": "Avatar.tsx", "category": "data-display" },
   "table": { "title": "Table", "description": "Generic typed data table with custom cell rendering.", "file": "Table.tsx", "category": "data-display" },
   "pagination": { "title": "Pagination", "description": "Page number controls with prev/next and ellipsis.", "file": "Pagination.tsx", "category": "data-display" },
-  "statcard": { "title": "StatCard", "description": "Dashboard metric card with label, value, and trend delta.", "file": "StatCard.tsx", "category": "data-display" }
+  "statcard": { "title": "StatCard", "description": "Dashboard metric card with label, value, and trend delta.", "file": "StatCard.tsx", "category": "data-display" },
+  "rating": { "title": "Rating", "description": "Star rating, read-only or interactive.", "file": "Rating.tsx", "category": "data-display" },
+  "timeline": { "title": "Timeline", "description": "Vertical event timeline with title, description, and timestamp.", "file": "Timeline.tsx", "category": "data-display" },
+  "descriptionlist": { "title": "DescriptionList", "description": "Label/value rows for a detail view.", "file": "DescriptionList.tsx", "category": "data-display" },
+  "chip": { "title": "Chip", "description": "Removable tag/filter pill.", "file": "Chip.tsx", "category": "data-display" },
+
+  "copybutton": { "title": "CopyButton", "description": "Copies a value to the clipboard with brief inline feedback.", "file": "CopyButton.tsx", "category": "utility" },
+  "kbd": { "title": "Kbd", "description": "Styled keyboard-shortcut key.", "file": "Kbd.tsx", "category": "utility" }
 }
