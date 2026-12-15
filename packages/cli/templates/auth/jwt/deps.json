@@ -1,0 +1,6 @@
+{
+  "@fastify/cookie": "^11.1.5",
+  "@fastify/jwt": "^10.2.9",
+  "@fastify/csrf-protection": "^8.0.2",
+  "hash-wasm": "^4.13.0"
+}

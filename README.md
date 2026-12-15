@@ -19,6 +19,9 @@
   <img src="https://img.shields.io/badge/Components-20%20prebuilt-f97316?style=flat-square" alt="20 components" />
   <img src="https://img.shields.io/badge/License-MIT-22c55e?style=flat-square" alt="MIT License" />
 </p>
+<p>
+  <a href="https://www.npmjs.com/package/@sahan_chamod/forgejs"><img src="https://img.shields.io/npm/v/@sahan_chamod/forgejs?style=flat-square&color=cb3837&logo=npm&label=npm" alt="npm version" /></a>
+</p>
 
 **An opinionated full-stack framework** — a Fastify API with a structured, convention-based
 folder layout, a React + Tailwind frontend, SQL or NoSQL out of the box, and a CLI that
@@ -32,9 +35,12 @@ scaffolds all of it plus **20 prebuilt, mobile-responsive Tailwind components**.
 
 | | |
 |---|---|
-| 🏗️ **`forgejs new <app>`** | Scaffolds a Fastify API (`app/controllers`, `app/middleware`, `app/models`, `app/services`, `routes`, `database`) and a React + Vite + Tailwind frontend as one npm workspace. |
-| 🗄️ **SQL or NoSQL, chosen at setup** | PostgreSQL, MySQL, or SQLite via Knex — or MongoDB via Mongoose (`--db postgres\|mysql\|sqlite\|mongodb\|none`). `make:model` generates the right kind of model for whichever driver the project uses. |
-| ⚡ **Code generators** | `make:controller`, `make:middleware`, `make:model`, `make:service`, `make:route` (auto-wires into `routes/index.ts`), `make:migration`, `make:seeder`. |
+| 🏗️ **`forgejs new <app>`** | Scaffolds a Fastify API (`app/Http/Controllers`, `Middleware`, `Models`, `Services`, `Events`/`Listeners`, `Jobs`, `Policies`, `routes`, `database`) and a React + Vite + Tailwind frontend as one npm workspace. |
+| 🗄️ **SQL or NoSQL, chosen at setup** | PostgreSQL, MySQL, or SQLite via Knex — or MongoDB via Mongoose (`--db postgres\|mysql\|sqlite\|mongodb\|none`). `make:model` generates the right kind of model for whichever driver the project uses; SQL models get `hasMany`/`belongsTo`/`hasOne` relation helpers for free. |
+| 🔐 **Auth, built in** | `--auth session\|jwt`, argon2id password hashing, CSRF on every mutating auth route, and `make:auth-pages` for ready-made SignUp/SignIn screens. |
+| 🛡️ **Production hardening, by default** | Helmet security headers, rate limiting, schema validation, a unified error shape, OpenAPI docs at `/docs`, Vitest, Docker + CI — all wired in, no opt-in required. |
+| ⚙️ **App-layer building blocks** | A durable job queue, in-process events/listeners, policies + a `Gate.authorize()`, an in-memory cache, mail (log/SMTP), and local file storage — each a few lines, not a new framework to learn. |
+| ⚡ **Code generators** | `make:controller`, `make:middleware`, `make:model`, `make:service`, `make:request`, `make:job`, `make:event`, `make:listener`, `make:policy`, `make:route` (auto-wires into `routes/index.ts`), `make:migration`, `make:seeder`. |
 | 🌱 **Database commands** | `db:migrate`, `db:rollback`, `db:seed`. |
 | 🎨 **20 prebuilt Tailwind components** | Mobile-responsive by default — install one at a time with `ui:add <name>`, remove with `ui:remove <name>`, browse with `ui:list`. |
 | 🚀 **`forgejs dev`** | Runs the API and the web app together with prefixed, color-coded logs. |
@@ -45,7 +51,7 @@ scaffolds all of it plus **20 prebuilt, mobile-responsive Tailwind components**.
 ## 🎬 Quick start
 
 ```bash
-npx forgejs new my-app --db sqlite
+npx @sahan_chamod/forgejs new my-app --db sqlite --auth jwt
 cd my-app
 npm install
 forgejs dev
@@ -116,7 +122,7 @@ flowchart LR
 flowchart TB
     CLI["forgejs CLI"] -->|new| Project
     subgraph Project["Generated project (one npm workspace)"]
-        API["apps/api — Fastify\napp/controllers · middleware · models · services\nroutes · database"]
+        API["apps/api — Fastify\nHttp/Controllers · Middleware · Models · Services\nEvents/Listeners · Jobs · Policies\nroutes · database · storage"]
         WEB["apps/web — React + Vite + Tailwind\ncomponents/ui · pages · layouts"]
     end
     CLI -->|make:*| API
@@ -156,15 +162,22 @@ node bin/forgejs.js --help
 
 | Command | What it does |
 |---|---|
-| `new <app>` | Scaffold a new app (`--db`, `--no-install`) |
+| `new <app>` | Scaffold a new app (`--db`, `--auth`, `--no-install`) |
 | `dev` | Run the API and web app together |
 | `make:controller <name>` | New controller |
 | `make:middleware <name>` | New middleware |
-| `make:model <name>` | New model (driver-aware) |
+| `make:model <name>` | New model (driver-aware, with relation helpers on SQL drivers) |
 | `make:service <name>` | New service |
+| `make:request <name>` | New route validation schema |
+| `make:job <name>` | New background job, registered with the queue |
+| `make:event <name>` | New domain event |
+| `make:listener <name> --on <Event>` | New listener, wired to an event |
+| `make:policy <name>` | New authorization policy |
 | `make:route <name>` | New resource route, auto-registered |
 | `make:migration <name>` | New Knex migration |
 | `make:seeder <name>` | New seeder |
+| `make:auth <session\|jwt>` | Add an auth strategy to an existing project |
+| `make:auth-pages` | Add SignUp/SignIn pages at `/sign-up` and `/sign-in` |
 | `db:migrate` / `db:rollback` | Run / undo migrations |
 | `db:seed [name]` | Run seeders |
 | `ui:list` / `ui:add <names...>` / `ui:remove <names...>` | Browse / install / remove components |

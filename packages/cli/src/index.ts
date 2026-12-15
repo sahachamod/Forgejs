@@ -7,17 +7,19 @@ import { registerUiCommands } from "./commands/ui.js";
 import { registerDbCommands } from "./commands/db.js";
 import { registerDevCommand } from "./commands/dev.js";
 import { registerInfoCommand } from "./commands/info.js";
+import { registerAuthCommand } from "./commands/auth.js";
 
 const program = new Command();
 
 program
   .name("forgejs")
-  .description(chalk.bold("ForgeJS") + " - Laravel-style structure, Fastify API, React + Tailwind UI, SQL or NoSQL")
+  .description(chalk.bold("ForgeJS") + " - organized full-stack structure, Fastify API, React + Tailwind UI, SQL or NoSQL")
   .version("0.1.0");
 
 registerNewCommand(program);
 registerDevCommand(program);
 registerMakeCommands(program);
+registerAuthCommand(program);
 registerDbCommands(program);
 registerUiCommands(program);
 registerInfoCommand(program);

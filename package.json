@@ -2,7 +2,7 @@
   "name": "forgejs-monorepo",
   "private": true,
   "version": "0.1.0",
-  "description": "ForgeJS - a Laravel-inspired full-stack framework on Fastify + React, with a CLI that scaffolds apps, generates API/middleware/components, and installs prebuilt Tailwind UI components.",
+  "description": "ForgeJS - an organized full-stack framework on Fastify + React, with a CLI that scaffolds apps, generates API/middleware/components, and installs prebuilt Tailwind UI components.",
   "workspaces": [
     "packages/*"
   ],

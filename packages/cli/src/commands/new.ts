@@ -7,6 +7,7 @@ import { projectTemplateDir, cwdPath } from "../utils/paths.js";
 import { toKebabCase } from "../utils/strings.js";
 import { run } from "../utils/exec.js";
 import { applyDbDriver, DB_DRIVERS, DB_DRIVER_LABELS, type DbDriver } from "../utils/database.js";
+import { applyAuthStrategy, AUTH_STRATEGIES, AUTH_STRATEGY_LABELS, type AuthStrategy } from "../utils/auth.js";
 
 const PLACEHOLDER = "__APP_NAME__";
 
@@ -35,10 +36,11 @@ async function walkAndReplace(dir: string, appName: string) {
 export function registerNewCommand(program: Command) {
   program
     .command("new <appName>")
-    .description("Scaffold a new ForgeJS app (Fastify API + React/Tailwind web, Laravel-style folders)")
+    .description("Scaffold a new ForgeJS app (Fastify API + React/Tailwind web, organized full-stack folders)")
     .option("--no-install", "Skip installing dependencies")
     .option("--db <driver>", `Database driver: ${DB_DRIVERS.join(", ")}`)
-    .action(async (appName: string, opts: { install: boolean; db?: string }) => {
+    .option("--auth <strategy>", `Auth strategy: ${AUTH_STRATEGIES.join(", ")}`)
+    .action(async (appName: string, opts: { install: boolean; db?: string; auth?: string }) => {
       const kebabName = toKebabCase(appName);
       const targetDir = cwdPath(kebabName);
 
@@ -72,6 +74,27 @@ export function registerNewCommand(program: Command) {
         driver = "none";
       }
 
+      let authStrategy: AuthStrategy;
+      if (opts.auth) {
+        if (!AUTH_STRATEGIES.includes(opts.auth as AuthStrategy)) {
+          log.error(`Unknown --auth "${opts.auth}". Choose one of: ${AUTH_STRATEGIES.join(", ")}`);
+          process.exitCode = 1;
+          return;
+        }
+        authStrategy = opts.auth as AuthStrategy;
+      } else if (process.stdin.isTTY) {
+        const answer = await prompts({
+          type: "select",
+          name: "strategy",
+          message: "Which auth strategy should this app use?",
+          choices: AUTH_STRATEGIES.map((s) => ({ title: AUTH_STRATEGY_LABELS[s], value: s })),
+          initial: 0,
+        });
+        authStrategy = (answer.strategy as AuthStrategy) ?? "none";
+      } else {
+        authStrategy = "none";
+      }
+
       log.title(`Forging ${kebabName}`);
       log.info(`Copying project template...`);
       await fs.copy(projectTemplateDir, targetDir);
@@ -80,11 +103,17 @@ export function registerNewCommand(program: Command) {
       log.info(`Wiring up database driver: ${DB_DRIVER_LABELS[driver]}`);
       await applyDbDriver(targetDir, kebabName, driver);
 
+      if (authStrategy !== "none") {
+        log.info(`Wiring up auth: ${AUTH_STRATEGY_LABELS[authStrategy]}`);
+        await applyAuthStrategy(targetDir, kebabName, authStrategy, driver);
+      }
+
       await fs.writeJSON(
         path.join(targetDir, "forgejs.config.json"),
         {
           name: kebabName,
           database: { driver },
+          auth: { strategy: authStrategy },
         },
         { spaces: 2 }
       );
@@ -93,6 +122,8 @@ export function registerNewCommand(program: Command) {
       const renameMap: [string, string][] = [
         ["gitignore", ".gitignore"],
         ["env.example", ".env.example"],
+        ["dockerignore", ".dockerignore"],
+        ["github", ".github"],
       ];
       for (const [from, to] of renameMap) {
         for (const dir of [targetDir, path.join(targetDir, "apps", "api"), path.join(targetDir, "apps", "web")]) {
@@ -122,5 +153,8 @@ export function registerNewCommand(program: Command) {
       console.log(`  cd ${kebabName}`);
       console.log(`  forgejs ui:add navbar sidebar     # pull in prebuilt Tailwind components`);
       console.log(`  forgejs dev                       # run the API (http://localhost:4000) + web (http://localhost:5173) together`);
+      if (authStrategy !== "none") {
+        console.log(`\n  Auth endpoints under /api/auth: csrf, register, login, ${authStrategy === "jwt" ? "refresh, " : ""}logout, me`);
+      }
     });
 }

@@ -6,3 +6,6 @@ build/
 *.log
 .DS_Store
 coverage/
+apps/api/storage/app/*
+!apps/api/storage/app/.gitkeep
+apps/api/storage/queue.jsonl

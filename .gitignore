@@ -2,6 +2,7 @@ node_modules/
 dist/
 build/
 .env
+.npmrc
 *.log
 .DS_Store
 coverage/

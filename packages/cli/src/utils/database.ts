@@ -59,4 +59,11 @@ export async function applyDbDriver(targetDir: string, appName: string, driver: 
       await fs.appendFile(envExamplePath, envSnippet);
     }
   }
+
+  // The base Model class (relation helpers) is Knex-specific - only SQL
+  // drivers get a config/database.ts that exports a `db` Knex instance.
+  if (isSqlDriver(driver)) {
+    const modelSrc = path.join(dbDriversDir, "_shared", "Model.ts");
+    await fs.copy(modelSrc, path.join(apiDir, "src", "app", "Models", "Model.ts"));
+  }
 }

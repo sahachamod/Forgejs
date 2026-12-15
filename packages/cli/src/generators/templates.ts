@@ -65,12 +65,130 @@ export async function ${fnName}(request: FastifyRequest, reply: FastifyReply) {
   return { fileName: `${toPascalCase(name)}Middleware.ts`, content };
 }
 
+export function jobTemplate(
+  rawName: string
+): { fileName: string; content: string; importSnippet: string; registerSnippet: string } {
+  const name = toPascalCase(rawName).replace(/Job$/, "");
+  const className = `${name}Job`;
+
+  const content = `import type { Job } from "./Job.js";
+
+interface ${name}Payload {
+  // TODO: shape this job's input
+}
+
+/**
+ * Registered in ./index.ts as "${className}" - dispatch with:
+ *   fastify.queue.dispatch("${className}", payload);
+ * Queued jobs are persisted to storage/queue.jsonl, so a crash or restart
+ * replays whatever didn't finish. Still single-process, in order, no
+ * retries/backoff - swap for BullMQ + Redis if you need more than that.
+ */
+export class ${className} implements Job<${name}Payload> {
+  async handle(payload: ${name}Payload) {
+    // TODO: implement ${name} job logic
+  }
+}
+`;
+
+  const importSnippet = `import { ${className} } from "./${className}.js";`;
+  const registerSnippet = `  ${className}: new ${className}(),`;
+
+  return { fileName: `${className}.ts`, content, importSnippet, registerSnippet };
+}
+
+export function eventTemplate(rawName: string): { fileName: string; content: string; className: string } {
+  const name = toPascalCase(rawName);
+
+  const content = `import type { AppEvent } from "./Event.js";
+
+export class ${name} implements AppEvent {
+  static readonly eventName = "${name}";
+  readonly name = ${name}.eventName;
+
+  constructor(
+    // TODO: shape this event's payload, e.g.
+    // public readonly user: { id: string; email: string }
+  ) {}
+}
+`;
+
+  return { fileName: `${name}.ts`, content, className: name };
+}
+
+export function listenerTemplate(
+  rawName: string,
+  eventClassName: string
+): { fileName: string; content: string; importSnippet: string; registerSnippet: string } {
+  const name = `${toPascalCase(rawName).replace(/Listener$/, "")}Listener`;
+
+  const content = `import type { Listener } from "./Listener.js";
+import type { ${eventClassName} } from "../Events/${eventClassName}.js";
+
+export class ${name} implements Listener<${eventClassName}> {
+  async handle(event: ${eventClassName}) {
+    // TODO: implement ${name} logic
+  }
+}
+`;
+
+  const importSnippet = `import { ${eventClassName} } from "../Events/${eventClassName}.js";\nimport { ${name} } from "./${name}.js";`;
+  const registerSnippet = `  fastify.events.on(${eventClassName}.eventName, (event: ${eventClassName}) => new ${name}().handle(event));`;
+
+  return { fileName: `${name}.ts`, content, importSnippet, registerSnippet };
+}
+
+export function policyTemplate(rawName: string): { fileName: string; content: string } {
+  const name = `${toPascalCase(rawName).replace(/Policy$/, "")}Policy`;
+
+  const content = `import type { AuthUser } from "../../types/contracts.js";
+
+/**
+ * Plain static methods - call \`${name}.someRule(actor, target)\` and pass the
+ * result to \`authorize()\` from Services/Gate.ts, which throws a 403 if it's false.
+ */
+export class ${name} {
+  static view(actor: AuthUser, target: AuthUser): boolean {
+    return actor.id === target.id;
+  }
+}
+`;
+
+  return { fileName: `${name}.ts`, content };
+}
+
+export function requestTemplate(rawName: string): { fileName: string; content: string } {
+  const name = toPascalCase(rawName).replace(/Request$/, "");
+  const constName = `${name}Request`;
+
+  const content = `/**
+ * Fastify route schema - attach it to a route and the body is validated
+ * before your handler runs, and it shows up in the generated OpenAPI docs:
+ *
+ *   import { ${constName} } from "../app/Http/Requests/${constName}.js";
+ *   fastify.post("/path", { schema: ${constName} }, handler);
+ */
+export const ${constName} = {
+  body: {
+    type: "object",
+    required: [],
+    properties: {
+      // name: { type: "string" },
+    },
+  },
+} as const;
+`;
+
+  return { fileName: `${constName}.ts`, content };
+}
+
 export function modelTemplate(rawName: string, driver: DbDriver = "none"): { fileName: string; content: string } {
   const name = toPascalCase(rawName);
   const table = toTableName(name);
 
   if (isSqlDriver(driver)) {
     const content = `import { db } from "../../config/database.js";
+import { Model } from "./Model.js";
 
 export interface ${name}Attributes {
   id: number;
@@ -82,8 +200,14 @@ export interface ${name}Attributes {
 /**
  * SQL model backed by Knex. Columns come from the "${table}" table -
  * create it with \`forgejs make:migration create_${table}_table\`.
+ *
+ * Relations come from the base Model class - e.g. if some other model
+ * (say Post) has a "${toCamelCase(name)}Id" column pointing back here:
+ *   static posts(id: number) {
+ *     return ${name}.hasMany(Post, "${toCamelCase(name)}Id", id);
+ *   }
  */
-export class ${name} {
+export class ${name} extends Model {
   static table = "${table}";
 
   static query() {
@@ -254,7 +378,7 @@ export function routeTemplate(
   const ctrlVar = toCamelCase(ctrlClass);
 
   const content = `import type { FastifyInstance } from "fastify";
-import ${ctrlVar} from "../app/controllers/${ctrlClass}.js";
+import ${ctrlVar} from "../app/Http/Controllers/Api/V1/${ctrlClass}.js";
 
 export default async function ${varName}Routes(fastify: FastifyInstance) {
   fastify.get("/${resource}", ${ctrlVar}.index.bind(${ctrlVar}));

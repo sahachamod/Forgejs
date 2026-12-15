@@ -2,7 +2,7 @@
   "name": "__APP_NAME__",
   "version": "0.1.0",
   "private": true,
-  "description": "Built with ForgeJS - Laravel-style structure, Fastify API, React + Tailwind UI.",
+  "description": "Built with ForgeJS - Fastify API, React + Tailwind UI.",
   "workspaces": [
     "apps/*"
   ],

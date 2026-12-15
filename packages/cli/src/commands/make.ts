@@ -3,16 +3,35 @@ import path from "node:path";
 import { Command } from "commander";
 import { log } from "../utils/logger.js";
 import { apiSrcDir, findProjectRoot, readProjectConfig } from "../utils/project.js";
+import { toPascalCase } from "../utils/strings.js";
 import type { DbDriver } from "../utils/database.js";
 import {
   controllerTemplate,
+  eventTemplate,
+  jobTemplate,
+  listenerTemplate,
   middlewareTemplate,
   migrationTemplate,
   modelTemplate,
+  policyTemplate,
+  requestTemplate,
   routeTemplate,
   seederTemplate,
   serviceTemplate,
 } from "../generators/templates.js";
+
+async function patchRegistry(
+  indexPath: string,
+  importMarker: string,
+  registerMarker: string,
+  importSnippet: string,
+  registerSnippet: string
+) {
+  let content = await fs.readFile(indexPath, "utf8");
+  if (content.includes(importSnippet)) return;
+  content = content.replace(importMarker, `${importSnippet}\n${importMarker}`).replace(registerMarker, `${registerSnippet}\n${registerMarker}`);
+  await fs.writeFile(indexPath, content, "utf8");
+}
 
 async function writeGeneratedFile(fullPath: string, content: string) {
   if (await fs.pathExists(fullPath)) {
@@ -29,31 +48,101 @@ async function writeGeneratedFile(fullPath: string, content: string) {
 export function registerMakeCommands(program: Command) {
   program
     .command("make:controller <name>")
-    .description("Create a new controller in apps/api/src/app/controllers")
+    .description("Create a new controller in apps/api/src/app/Http/Controllers/Api/V1")
     .action(async (name: string) => {
       const root = findProjectRoot(process.cwd());
       const { fileName, content } = controllerTemplate(name);
-      await writeGeneratedFile(path.join(apiSrcDir(root), "app", "controllers", fileName), content);
+      await writeGeneratedFile(
+        path.join(apiSrcDir(root), "app", "Http", "Controllers", "Api", "V1", fileName),
+        content
+      );
     });
 
   program
     .command("make:middleware <name>")
-    .description("Create a new middleware in apps/api/src/app/middleware")
+    .description("Create a new middleware in apps/api/src/app/Http/Middleware")
     .action(async (name: string) => {
       const root = findProjectRoot(process.cwd());
       const { fileName, content } = middlewareTemplate(name);
-      await writeGeneratedFile(path.join(apiSrcDir(root), "app", "middleware", fileName), content);
+      await writeGeneratedFile(path.join(apiSrcDir(root), "app", "Http", "Middleware", fileName), content);
     });
 
   program
     .command("make:model <name>")
-    .description("Create a new model in apps/api/src/app/models (SQL via Knex, or MongoDB via Mongoose)")
+    .description("Create a new model in apps/api/src/app/Models (SQL via Knex, or MongoDB via Mongoose)")
     .action(async (name: string) => {
       const root = findProjectRoot(process.cwd());
       const config = await readProjectConfig(root);
       const driver = config.database.driver as DbDriver;
       const { fileName, content } = modelTemplate(name, driver);
-      await writeGeneratedFile(path.join(apiSrcDir(root), "app", "models", fileName), content);
+      await writeGeneratedFile(path.join(apiSrcDir(root), "app", "Models", fileName), content);
+    });
+
+  program
+    .command("make:request <name>")
+    .description("Create a route validation schema in apps/api/src/app/Http/Requests")
+    .action(async (name: string) => {
+      const root = findProjectRoot(process.cwd());
+      const { fileName, content } = requestTemplate(name);
+      await writeGeneratedFile(path.join(apiSrcDir(root), "app", "Http", "Requests", fileName), content);
+    });
+
+  program
+    .command("make:job <name>")
+    .description("Create a background job in apps/api/src/app/Jobs and register it with the queue")
+    .action(async (name: string) => {
+      const root = findProjectRoot(process.cwd());
+      const { fileName, content, importSnippet, registerSnippet } = jobTemplate(name);
+      const jobsDir = path.join(apiSrcDir(root), "app", "Jobs");
+      const created = await writeGeneratedFile(path.join(jobsDir, fileName), content);
+      if (!created) return;
+      await patchRegistry(
+        path.join(jobsDir, "index.ts"),
+        "// forgejs:job-imports",
+        "  // forgejs:job-registry",
+        importSnippet,
+        registerSnippet
+      );
+      log.success("Registered job in apps/api/src/app/Jobs/index.ts");
+    });
+
+  program
+    .command("make:event <name>")
+    .description("Create an event in apps/api/src/app/Events")
+    .action(async (name: string) => {
+      const root = findProjectRoot(process.cwd());
+      const { fileName, content } = eventTemplate(name);
+      await writeGeneratedFile(path.join(apiSrcDir(root), "app", "Events", fileName), content);
+    });
+
+  program
+    .command("make:listener <name>")
+    .description("Create a listener in apps/api/src/app/Listeners and wire it to an event")
+    .requiredOption("-e, --on <event>", "Name of the Event class to listen for (must already exist)")
+    .action(async (name: string, opts: { on: string }) => {
+      const root = findProjectRoot(process.cwd());
+      const eventClassName = toPascalCase(opts.on);
+      const { fileName, content, importSnippet, registerSnippet } = listenerTemplate(name, eventClassName);
+      const listenersDir = path.join(apiSrcDir(root), "app", "Listeners");
+      const created = await writeGeneratedFile(path.join(listenersDir, fileName), content);
+      if (!created) return;
+      await patchRegistry(
+        path.join(listenersDir, "index.ts"),
+        "// forgejs:listener-imports",
+        "  // forgejs:listener-registry",
+        importSnippet,
+        registerSnippet
+      );
+      log.success("Wired listener in apps/api/src/app/Listeners/index.ts");
+    });
+
+  program
+    .command("make:policy <name>")
+    .description("Create a policy in apps/api/src/app/Policies")
+    .action(async (name: string) => {
+      const root = findProjectRoot(process.cwd());
+      const { fileName, content } = policyTemplate(name);
+      await writeGeneratedFile(path.join(apiSrcDir(root), "app", "Policies", fileName), content);
     });
 
   program
@@ -80,11 +169,11 @@ export function registerMakeCommands(program: Command) {
 
   program
     .command("make:service <name>")
-    .description("Create a new service in apps/api/src/app/services")
+    .description("Create a new service in apps/api/src/app/Services")
     .action(async (name: string) => {
       const root = findProjectRoot(process.cwd());
       const { fileName, content } = serviceTemplate(name);
-      await writeGeneratedFile(path.join(apiSrcDir(root), "app", "services", fileName), content);
+      await writeGeneratedFile(path.join(apiSrcDir(root), "app", "Services", fileName), content);
     });
 
   program

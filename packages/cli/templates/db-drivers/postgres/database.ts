@@ -2,7 +2,7 @@ import KnexBuilder, { type Knex } from "knex";
 
 /**
  * SQL driver: PostgreSQL via Knex. The same `db` query builder is reused
- * by every model in src/app/models (see `forgejs make:model`).
+ * by every model in src/app/Models (see `forgejs make:model`).
  */
 export const db: Knex = KnexBuilder({
   client: "pg",

@@ -1,7 +1,7 @@
 import mongoose from "mongoose";
 
 /**
- * NoSQL driver: MongoDB via Mongoose. Every model in src/app/models
+ * NoSQL driver: MongoDB via Mongoose. Every model in src/app/Models
  * (see `forgejs make:model`) defines its own Schema and calls
  * mongoose.model(...) using this shared connection.
  */

@@ -32,6 +32,7 @@ export function webSrcDir(projectRoot: string): string {
 export type ForgeConfig = {
   name: string;
   database: { driver: string };
+  auth?: { strategy: string };
 };
 
 export async function readProjectConfig(projectRoot: string): Promise<ForgeConfig> {

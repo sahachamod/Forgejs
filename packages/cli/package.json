@@ -1,6 +1,6 @@
 {
-  "name": "forgejs",
-  "version": "0.1.0",
+  "name": "@sahan_chamod/forgejs",
+  "version": "0.2.0",
   "description": "ForgeJS CLI - scaffold Fastify+React apps, generate controllers/middleware/models, and install prebuilt Tailwind UI components.",
   "bin": {
     "forgejs": "bin/forgejs.js"

@@ -3,7 +3,7 @@ import KnexBuilder, { type Knex } from "knex";
 /**
  * SQL driver: SQLite via Knex. Zero external server required - great for
  * local dev and small deployments. The same `db` query builder is reused
- * by every model in src/app/models (see `forgejs make:model`).
+ * by every model in src/app/Models (see `forgejs make:model`).
  */
 export const db: Knex = KnexBuilder({
   client: "better-sqlite3",

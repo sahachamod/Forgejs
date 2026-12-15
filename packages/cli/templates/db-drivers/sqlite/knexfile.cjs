@@ -1,3 +1,5 @@
+require("dotenv/config");
+
 module.exports = {
   client: "better-sqlite3",
   connection: {

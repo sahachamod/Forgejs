@@ -1,0 +1,76 @@
+import type { FastifyRequest, FastifyReply } from "fastify";
+import { hashPassword, verifyPassword } from "../../../Services/PasswordHasher.js";
+import { createUser, findUserByEmail, findUserById } from "../../../Models/User.js";
+import { UserRegistered } from "../../../Events/UserRegistered.js";
+import { UserPolicy } from "../../../Policies/UserPolicy.js";
+import { authorize } from "../../../Services/Gate.js";
+
+interface Credentials {
+  email: string;
+  password: string;
+  name?: string;
+}
+
+function publicUser(user: { id: string; email: string; name?: string }) {
+  return { id: user.id, email: user.email, name: user.name };
+}
+
+export class AuthController {
+  /** GET /api/auth/csrf - call this first; send the token back as the x-csrf-token header on register/login/logout. */
+  async csrfToken(_request: FastifyRequest, reply: FastifyReply) {
+    return reply.send({ csrfToken: reply.generateCsrf() });
+  }
+
+  async register(request: FastifyRequest, reply: FastifyReply) {
+    // email/password presence and shape are enforced by RegisterRequest's route schema.
+    const { email, password, name } = request.body as Credentials;
+
+    const existing = await findUserByEmail(email);
+    if (existing) {
+      return reply.code(409).send({ message: "Email is already in use" });
+    }
+
+    const passwordHash = await hashPassword(password);
+    const user = await createUser({ email, name, passwordHash });
+    request.server.events.emit(new UserRegistered(publicUser(user)));
+
+    request.session.set("userId", user.id);
+    await request.session.save();
+
+    return reply.code(201).send({ data: publicUser(user) });
+  }
+
+  async login(request: FastifyRequest, reply: FastifyReply) {
+    const { email, password } = request.body as Credentials;
+    const user = await findUserByEmail(email);
+
+    if (!user || !(await verifyPassword(password, user.passwordHash))) {
+      return reply.code(401).send({ message: "Invalid email or password" });
+    }
+
+    request.session.set("userId", user.id);
+    await request.session.save();
+
+    return reply.send({ data: publicUser(user) });
+  }
+
+  async logout(request: FastifyRequest, reply: FastifyReply) {
+    await request.session.destroy();
+    return reply.code(204).send();
+  }
+
+  async me(request: FastifyRequest, reply: FastifyReply) {
+    const userId = request.session.get("userId");
+    const user = userId ? await findUserById(userId) : undefined;
+    if (!user) {
+      return reply.code(401).send({ message: "Unauthorized" });
+    }
+    // Always true here (you can only ever fetch your own /me) - it's the wiring
+    // that matters: a route over someone else's resource would call this same
+    // way and actually get refused when actor.id !== target.id.
+    authorize(UserPolicy.view(publicUser(user), publicUser(user)));
+    return reply.send({ data: publicUser(user) });
+  }
+}
+
+export default new AuthController();

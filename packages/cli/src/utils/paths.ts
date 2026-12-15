@@ -18,7 +18,7 @@ function findPackageRoot(startDir: string): string {
     if (fs.existsSync(pkgJsonPath)) {
       try {
         const pkg = JSON.parse(fs.readFileSync(pkgJsonPath, "utf8"));
-        if (pkg.name === "forgejs") return dir;
+        if (pkg.bin && Object.prototype.hasOwnProperty.call(pkg.bin, "forgejs")) return dir;
       } catch {
         // ignore malformed package.json and keep walking up
       }
@@ -37,6 +37,7 @@ export const projectTemplateDir = path.join(templatesRoot, "project");
 export const componentsTemplateDir = path.join(templatesRoot, "components");
 export const componentsRegistryFile = path.join(componentsTemplateDir, "registry.json");
 export const dbDriversDir = path.join(templatesRoot, "db-drivers");
+export const authTemplatesDir = path.join(templatesRoot, "auth");
 export const scriptsDir = path.join(templatesRoot, "scripts");
 
 export function cwdPath(...segments: string[]): string {
