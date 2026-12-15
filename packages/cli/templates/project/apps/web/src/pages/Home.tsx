@@ -1,6 +1,14 @@
 import type { ReactNode } from "react";
+import { Link } from "react-router-dom";
+import { Logo } from "../components/Logo";
 
-const LINKS: { title: string; description: string; href: string; icon: ReactNode }[] = [
+type CardLink = {
+  title: string;
+  description: string;
+  icon: ReactNode;
+} & ({ to: string; href?: never } | { href: string; to?: never });
+
+const LINKS: CardLink[] = [
   {
     title: "Documentation",
     description: "The ForgeJS README - commands, components, and how everything is wired.",
@@ -13,8 +21,8 @@ const LINKS: { title: string; description: string; href: string; icon: ReactNode
   },
   {
     title: "API docs",
-    description: "Auto-generated OpenAPI docs for every route, served at /docs in development.",
-    href: "/docs",
+    description: "Live, auto-generated OpenAPI docs for every route your controllers define.",
+    to: "/reference",
     icon: (
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" className="h-6 w-6">
         <path d="M8.5 7 4 12l4.5 5M15.5 7 20 12l-4.5 5M13.5 4.5l-3 15" strokeLinecap="round" strokeLinejoin="round" />
@@ -23,8 +31,8 @@ const LINKS: { title: string; description: string; href: string; icon: ReactNode
   },
   {
     title: "UI components",
-    description: "Run `forgejs ui:list` to browse 54 prebuilt, mobile-responsive Tailwind components.",
-    href: "https://github.com/sahachamod/Forgejs#-the-54-components",
+    description: "Browse all 54 prebuilt, mobile-responsive Tailwind components and what's installed here.",
+    to: "/components",
     icon: (
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" className="h-6 w-6">
         <rect x="4" y="4" width="7" height="7" rx="1.5" />
@@ -46,6 +54,16 @@ const LINKS: { title: string; description: string; href: string; icon: ReactNode
   },
 ];
 
+function CardBody({ link }: { link: CardLink }) {
+  return (
+    <>
+      <div className="text-slate-400 transition-colors group-hover:text-slate-700">{link.icon}</div>
+      <h2 className="mt-3 font-semibold text-slate-900">{link.title}</h2>
+      <p className="mt-1 text-sm text-slate-500">{link.description}</p>
+    </>
+  );
+}
+
 export default function Home() {
   return (
     <div className="min-h-screen bg-white">
@@ -61,9 +79,7 @@ export default function Home() {
       </header>
 
       <div className="mx-auto flex max-w-4xl flex-col items-center px-6 pb-20 pt-10 text-center">
-        <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-slate-900 text-xl font-bold text-white">
-          {"__APP_NAME__".charAt(0).toUpperCase()}
-        </div>
+        <Logo />
 
         <h1 className="mt-6 text-3xl font-bold tracking-tight text-slate-900">__APP_NAME__</h1>
         <p className="mt-2 text-slate-500">
@@ -71,19 +87,23 @@ export default function Home() {
         </p>
 
         <div className="mt-14 grid w-full grid-cols-1 gap-4 text-left sm:grid-cols-2">
-          {LINKS.map((link) => (
-            <a
-              key={link.title}
-              href={link.href}
-              target={link.href.startsWith("http") ? "_blank" : undefined}
-              rel={link.href.startsWith("http") ? "noreferrer" : undefined}
-              className="group rounded-xl border border-slate-200 p-5 transition-colors hover:border-slate-300 hover:bg-slate-50"
-            >
-              <div className="text-slate-400 transition-colors group-hover:text-slate-700">{link.icon}</div>
-              <h2 className="mt-3 font-semibold text-slate-900">{link.title}</h2>
-              <p className="mt-1 text-sm text-slate-500">{link.description}</p>
-            </a>
-          ))}
+          {LINKS.map((link) =>
+            link.to ? (
+              <Link key={link.title} to={link.to} className="group rounded-xl border border-slate-200 p-5 transition-colors hover:border-slate-300 hover:bg-slate-50">
+                <CardBody link={link} />
+              </Link>
+            ) : (
+              <a
+                key={link.title}
+                href={link.href}
+                target="_blank"
+                rel="noreferrer"
+                className="group rounded-xl border border-slate-200 p-5 transition-colors hover:border-slate-300 hover:bg-slate-50"
+              >
+                <CardBody link={link} />
+              </a>
+            )
+          )}
         </div>
 
         <p className="mt-16 text-xs text-slate-400">ForgeJS - Fastify API + React/Tailwind, scaffolded in seconds.</p>
