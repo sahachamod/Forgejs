@@ -103,31 +103,72 @@ or a plain stub for `none`.
 
 <br/>
 
-## 📋 Command reference
+## 📋 Command reference & usage
 
-| Command | What it does |
-|---|---|
-| `new <app>` | Scaffold a new app (`--db`, `--auth`, `--no-install`) |
-| `dev` | Run the API and web app together |
-| `make:controller <name>` | New controller |
-| `make:middleware <name>` | New middleware |
-| `make:model <name>` | New model (driver-aware, with relation helpers on SQL drivers) |
-| `make:service <name>` | New service |
-| `make:request <name>` | New route validation schema |
-| `make:job <name>` | New background job, registered with the queue |
-| `make:event <name>` | New domain event |
-| `make:listener <name> --on <Event>` | New listener, wired to an event |
-| `make:policy <name>` | New authorization policy |
-| `make:route <name>` | New resource route, auto-registered |
-| `make:migration <name>` | New Knex migration |
-| `make:seeder <name>` | New seeder |
-| `make:auth <session\|jwt>` | Add an auth strategy to an existing project |
-| `make:auth-pages` | Add SignUp/SignIn pages at `/sign-up` and `/sign-in` |
-| `user:role <email> <role>` | Grant an RBAC role to a user |
-| `db:migrate` / `db:rollback` | Run / undo migrations |
-| `db:seed [name]` | Run seeders |
-| `ui:list` / `ui:add <names...>` / `ui:remove <names...>` | Browse / install / remove components |
-| `info` | Show project config and installed components |
+Run `forgejs <command> --help` for any command's own help text. Every `make:*` and
+`new` name is sanitized (letters, digits, spaces, `-`, `_` only) - no path separators,
+quotes, or shell/code metacharacters.
+
+### Scaffolding
+
+```bash
+forgejs new <app-name> [options]
+  --db <driver>      postgres | mysql | sqlite | mongodb | none   (prompted if omitted)
+  --auth <strategy>  none | session | jwt                         (prompted if omitted)
+  --no-install       skip npm install
+
+forgejs new my-app --db postgres --auth jwt
+forgejs new my-app --db sqlite --auth session
+forgejs new my-app --db none --no-install     # wire up a DB yourself later
+
+forgejs dev    # run the API (:4000) and web app (:5173) together, color-coded logs
+forgejs info   # show this project's DB driver, auth strategy, and installed UI components
+```
+
+### Code generators
+
+```bash
+forgejs make:controller <Name>                       # apps/api/src/app/Http/Controllers/Api/V1
+forgejs make:middleware <Name>                        # apps/api/src/app/Http/Middleware
+forgejs make:model <Name>                             # Knex model (SQL) or Mongoose schema (MongoDB)
+forgejs make:service <Name>                           # apps/api/src/app/Services
+forgejs make:request <Name>                           # a route validation schema (ajv)
+forgejs make:job <Name>                               # a background job, auto-registered with the queue
+forgejs make:event <Name>                             # a domain event
+forgejs make:listener <Name> -e, --on <Event>         # wired to an event - e.g.:
+forgejs make:listener SendOrderEmail --on OrderPlaced
+forgejs make:policy <Name>                            # an authorization policy
+forgejs make:route <name> [-c, --controller <Name>]  # a resourceful route, auto-registered - e.g.:
+forgejs make:route posts --controller Post
+forgejs make:migration <name>                         # a Knex migration (SQL drivers only)
+forgejs make:seeder <Name>                            # a seeder
+```
+
+### Auth & RBAC
+
+```bash
+forgejs make:auth <session|jwt>              # add/replace the auth strategy on an existing project
+forgejs make:auth-pages                      # SignUp/SignIn pages at /sign-up and /sign-in
+forgejs user:role <email> <role>             # grant an RBAC role - e.g.:
+forgejs user:role jane@example.com admin
+```
+
+### Database
+
+```bash
+forgejs db:migrate              # run pending Knex migrations (SQL drivers)
+forgejs db:rollback             # roll back the last migration batch
+forgejs db:seed [name]          # run all seeders, or one by name
+```
+
+### UI components
+
+```bash
+forgejs ui:list                           # browse all 20 prebuilt components
+forgejs ui:add <names...>                 # install one or more - e.g.:
+forgejs ui:add navbar sidebar button card modal
+forgejs ui:remove <names...>              # remove previously installed components
+```
 
 <br/>
 
