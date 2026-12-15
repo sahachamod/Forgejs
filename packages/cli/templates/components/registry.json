@@ -46,5 +46,17 @@
   "chip": { "title": "Chip", "description": "Removable tag/filter pill.", "file": "Chip.tsx", "category": "data-display" },
 
   "copybutton": { "title": "CopyButton", "description": "Copies a value to the clipboard with brief inline feedback.", "file": "CopyButton.tsx", "category": "utility" },
-  "kbd": { "title": "Kbd", "description": "Styled keyboard-shortcut key.", "file": "Kbd.tsx", "category": "utility" }
+  "kbd": { "title": "Kbd", "description": "Styled keyboard-shortcut key.", "file": "Kbd.tsx", "category": "utility" },
+
+  "barchart": { "title": "BarChart", "description": "Vertical bar chart - one bar per data point, auto-scaled to the tallest.", "file": "BarChart.tsx", "category": "charts" },
+  "horizontalbarchart": { "title": "HorizontalBarChart", "description": "Horizontal bar chart - good for rankings and leaderboards.", "file": "HorizontalBarChart.tsx", "category": "charts" },
+  "linechart": { "title": "LineChart", "description": "Single-series line chart with an optional gradient-filled area.", "file": "LineChart.tsx", "category": "charts" },
+  "multilinechart": { "title": "MultiLineChart", "description": "Line chart comparing several series on the same axes, with a legend.", "file": "MultiLineChart.tsx", "category": "charts" },
+  "areachart": { "title": "AreaChart", "description": "Stacked area chart - each series sits on top of the running total of the ones before it.", "file": "AreaChart.tsx", "category": "charts" },
+  "donutchart": { "title": "DonutChart", "description": "Donut chart with a center hole, plus a label/value legend.", "file": "DonutChart.tsx", "category": "charts" },
+  "piechart": { "title": "PieChart", "description": "Pie chart with a label/percentage legend.", "file": "PieChart.tsx", "category": "charts" },
+  "sparkline": { "title": "Sparkline", "description": "Tiny axis-free trend line - drop it inline next to a StatCard's value.", "file": "Sparkline.tsx", "category": "charts" },
+  "progressring": { "title": "ProgressRing", "description": "Circular gauge for a single 0..max value - % complete, score, usage.", "file": "ProgressRing.tsx", "category": "charts" },
+  "radarchart": { "title": "RadarChart", "description": "Polygon (\"spider\") chart comparing one series across several axes.", "file": "RadarChart.tsx", "category": "charts" },
+  "heatmap": { "title": "Heatmap", "description": "Grid of cells shaded by value - an activity calendar or correlation matrix.", "file": "Heatmap.tsx", "category": "charts" }
 }

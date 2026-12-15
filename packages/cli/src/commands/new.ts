@@ -14,14 +14,17 @@ const PLACEHOLDER = "__APP_NAME__";
 async function replacePlaceholdersInFile(filePath: string, appName: string) {
   const ext = path.extname(filePath);
   const textExts = new Set([".json", ".ts", ".tsx", ".js", ".jsx", ".html", ".md", ".css", ".env", ".yml", ".yaml"]);
-  if (!textExts.has(ext) && path.basename(filePath) !== ".env.example") return;
+  // "env.example" is still its dotfile-safe on-disk name at this point in the
+  // flow - it isn't renamed to ".env.example" until after this walk runs.
+  const basename = path.basename(filePath);
+  if (!textExts.has(ext) && basename !== ".env.example" && basename !== "env.example") return;
   const content = await fs.readFile(filePath, "utf8");
   if (content.includes(PLACEHOLDER)) {
     await fs.writeFile(filePath, content.split(PLACEHOLDER).join(appName), "utf8");
   }
 }
 
-async function walkAndReplace(dir: string, appName: string) {
+export async function walkAndReplace(dir: string, appName: string) {
   const entries = await fs.readdir(dir, { withFileTypes: true });
   for (const entry of entries) {
     const full = path.join(dir, entry.name);

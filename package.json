@@ -8,7 +8,9 @@
   ],
   "scripts": {
     "build": "npm run build -w packages/cli",
-    "cli": "node packages/cli/bin/forgejs.js"
+    "cli": "node packages/cli/bin/forgejs.js",
+    "test": "npm test -w packages/cli",
+    "test:integration": "npm run test:integration -w packages/cli"
   },
   "license": "MIT",
   "allowScripts": {

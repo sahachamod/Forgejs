@@ -16,7 +16,7 @@
 <p>
   <img src="https://img.shields.io/badge/SQL-Postgres%20%7C%20MySQL%20%7C%20SQLite-4479A1?style=flat-square&logo=postgresql&logoColor=white" alt="SQL drivers" />
   <img src="https://img.shields.io/badge/NoSQL-MongoDB-47A248?style=flat-square&logo=mongodb&logoColor=white" alt="MongoDB driver" />
-  <img src="https://img.shields.io/badge/Components-43%20prebuilt-f97316?style=flat-square" alt="43 components" />
+  <img src="https://img.shields.io/badge/Components-54%20prebuilt-f97316?style=flat-square" alt="54 components" />
   <img src="https://img.shields.io/badge/License-MIT-22c55e?style=flat-square" alt="MIT License" />
 </p>
 <p>
@@ -25,7 +25,7 @@
 
 **An opinionated full-stack framework** — a Fastify API with a structured, convention-based
 folder layout, a React + Tailwind frontend, SQL or NoSQL out of the box, and a CLI that
-scaffolds all of it plus **43 prebuilt, mobile-responsive Tailwind components**.
+scaffolds all of it plus **54 prebuilt, mobile-responsive Tailwind components**.
 
 </div>
 
@@ -44,12 +44,14 @@ scaffolds all of it plus **43 prebuilt, mobile-responsive Tailwind components**.
 | ⚙️ **App-layer building blocks** | A BullMQ + Redis job queue (retries, backoff, dead-letter), in-process events/listeners, policies + a `Gate.authorize()`, a Redis-backed cache, mail (log/SMTP), and local file storage — each a few lines, not a new framework to learn. |
 | ⚡ **Code generators** | `make:controller`, `make:middleware`, `make:model`, `make:service`, `make:request`, `make:job`, `make:event`, `make:listener`, `make:policy`, `make:route` (auto-wires into `routes/index.ts`), `make:migration`, `make:seeder`. |
 | 🌱 **Database commands** | `db:migrate`, `db:rollback`, `db:seed`. |
-| 🎨 **43 prebuilt Tailwind components** | Mobile-responsive by default — install one at a time with `ui:add <name>`, remove with `ui:remove <name>`, browse with `ui:list`. |
+| 🎨 **54 prebuilt Tailwind components** | Mobile-responsive by default, including 11 dependency-free SVG/CSS chart components (bar, line, area, donut, pie, radar, heatmap, sparkline, and more) — install one at a time with `ui:add <name>`, remove with `ui:remove <name>`, browse with `ui:list`. |
+| 🧱 **`forgejs new --api-only`** | Scaffolds just the backend - no `apps/web`, no frontend build/CI job - for a project that's an API with no UI of its own. |
 | 🔔 **Global toast notifications** | `ui:add toaster` installs a `<ToastProvider>` + `useToast()` hook — wrap your app once, then call `toast({ variant, title, description })` from anywhere. |
 | 🎭 **`forgejs ui:mui`** | Opt-in Material UI support — installs `@mui/material`, wires a `ThemeProvider` + `CssBaseline` into `main.tsx`, so you can use MUI components alongside or instead of the Tailwind ones. |
 | 🧪 **`make:test <name>`** | Generates a QA-friendly Feature test for a resource's CRUD routes — a checklist comment plus runnable happy-path/validation/404/auth stubs, so QA has a starting point instead of a blank file. |
 | 🩺 **`forgejs audit`** | A production-readiness scorecard for a scaffolded project — checks secrets, DB credentials, CORS, exposed Redis, `.env` hygiene, and dependency vulnerabilities (`npm audit --omit=dev --audit-level=high`), pass/warn/fail. |
 | 🔒 **`forgejs gh:protect`** | One command to lock down the repo on GitHub — required PR reviews, required status checks, no force-pushes/deletions — via your own authenticated `gh` CLI. |
+| ✅ **The CLI is tested, not just hand-verified** | Unit tests cover the template-patching logic (`applyAuthStrategy`, `applyDbDriver`, `stripWebApp`, `assertSafeName`, the generators) and CI scaffolds a real project for every `--db`/`--auth` combination, installs it, type-checks it, and boots it against real Postgres/MySQL/MongoDB service containers. |
 | 🚀 **`forgejs dev`** | Runs the API and the web app together with prefixed, color-coded logs. |
 | 🔍 **`forgejs info`** | Shows a project's configured driver and installed components. |
 
@@ -92,7 +94,7 @@ forgejs dev
 
 <br/>
 
-## 🧩 The 43 components
+## 🧩 The 54 components
 
 <div align="center">
 
@@ -102,23 +104,24 @@ forgejs dev
 
 <div align="center">
 
-| Layout | Forms | Surfaces | Feedback | Data display | Utility |
-|:---:|:---:|:---:|:---:|:---:|:---:|
-| Navbar | Button | Card | Alert | Avatar | CopyButton |
-| Sidebar | Input | Modal | Badge | Table | Kbd |
-| Footer | Dropdown | Tabs | Toast / ToastProvider | Pagination | |
-| Breadcrumb | Checkbox | Accordion | Spinner / Tooltip | StatCard | |
-| Stepper | RadioGroup | Drawer | Progress | Rating | |
-| PageHeader | Switch | Popover | Skeleton | Timeline | |
-| Divider | Textarea | ConfirmDialog | EmptyState | DescriptionList | |
-| | Select | | | Chip | |
-| | Slider | | | | |
-| | SearchInput | | | | |
+| Layout | Forms | Surfaces | Feedback | Data display | Utility | Charts |
+|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
+| Navbar | Button | Card | Alert | Avatar | CopyButton | BarChart |
+| Sidebar | Input | Modal | Badge | Table | Kbd | HorizontalBarChart |
+| Footer | Dropdown | Tabs | Toast / ToastProvider | Pagination | | LineChart |
+| Breadcrumb | Checkbox | Accordion | Spinner / Tooltip | StatCard | | MultiLineChart |
+| Stepper | RadioGroup | Drawer | Progress | Rating | | AreaChart |
+| PageHeader | Switch | Popover | Skeleton | Timeline | | DonutChart |
+| Divider | Textarea | ConfirmDialog | EmptyState | DescriptionList | | PieChart |
+| | Select | | | Chip | | Sparkline |
+| | Slider | | | | | ProgressRing |
+| | SearchInput | | | | | RadarChart |
+| | | | | | | Heatmap |
 
 </div>
 
 ```bash
-forgejs ui:list              # browse all 43
+forgejs ui:list              # browse all 54
 forgejs ui:add navbar sidebar button card modal
 forgejs ui:remove sidebar
 ```
@@ -178,7 +181,7 @@ packages/
     templates/
       project/         the scaffold forgejs new copies (apps/api + apps/web)
       db-drivers/      per-driver config/database.ts, knexfile.cjs, deps, env vars
-      components/      the 43 prebuilt Tailwind components + registry.json
+      components/      the 54 prebuilt Tailwind components + registry.json
       scripts/         helper scripts shipped with the CLI (seeder runner)
 ```
 
@@ -191,7 +194,12 @@ cd packages/cli
 npm install
 npm run build        # tsup -> dist/index.js
 node bin/forgejs.js --help
+
+npm test                  # unit tests: database.ts/auth.ts/new.ts's template-patching logic, generators, assertSafeName
+npm run test:integration  # scaffolds a real project per --db/--auth combo, installs, type-checks, boots it
 ```
+
+CI (`.github/workflows/cli-tests.yml`, this repo's own - not the one scaffolded projects get) runs both on every push: the integration job is a 5 x 3 matrix over every `--db`/`--auth` combination, each in its own job with real Postgres/MySQL/MongoDB service containers where the driver needs one.
 
 <div align="center">
 
@@ -273,7 +281,7 @@ forgejs db:seed [name]          # run all seeders, or one by name
 ### UI components
 
 ```bash
-forgejs ui:list                           # browse all 43 prebuilt components
+forgejs ui:list                           # browse all 54 prebuilt components
 forgejs ui:add <names...>                 # install one or more - e.g.:
 forgejs ui:add navbar sidebar button card modal
 forgejs ui:remove <names...>              # remove previously installed components
