@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import { Link } from "react-router-dom";
 import { Logo } from "../components/Logo";
+import { COMPONENTS_MANIFEST } from "@/lib/components-manifest";
 
 type CardLink = {
   title: string;
@@ -31,7 +32,7 @@ const LINKS: CardLink[] = [
   },
   {
     title: "UI components",
-    description: "Browse all 54 prebuilt, mobile-responsive Tailwind components and what's installed here.",
+    description: `Browse all ${COMPONENTS_MANIFEST.length} prebuilt, mobile-responsive Tailwind components with live visual previews.`,
     to: "/components",
     icon: (
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" className="h-6 w-6">

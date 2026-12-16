@@ -22,7 +22,7 @@
 
 **The `forgejs` CLI** — scaffolds a production-hardened Fastify API + React/Tailwind
 frontend, with SQL or NoSQL built in, auth (sessions, JWT, RBAC, SSO) wired up on
-request, and **54 prebuilt, mobile-responsive Tailwind components** ready to drop in.
+request, and **106 prebuilt, mobile-responsive Tailwind components** ready to drop in with a live visual gallery.
 
 </div>
 
@@ -61,7 +61,7 @@ Or add it to a project directly: `npm install -D @sahan_chamod/forgejs`.
 | 📈 **Observability, built in** | Prometheus metrics at `/metrics`, OpenTelemetry distributed tracing over OTLP, and Sentry-style error tracking — all inert until you point them at a collector/DSN, zero config to turn on. |
 | ⚙️ **App-layer building blocks** | A BullMQ + Redis job queue (retries, backoff, dead-letter), in-process events/listeners, policies + a `Gate.authorize()`, a Redis-backed cache, mail (log/SMTP), and local file storage — each a few lines, not a new framework to learn. |
 | ⚡ **Code generators** | `make:controller`, `make:middleware`, `make:model`, `make:service`, `make:request`, `make:job`, `make:event`, `make:listener`, `make:policy`, `make:route` (auto-wires into `routes/index.ts`), `make:migration`, `make:seeder`. |
-| 🎨 **54 prebuilt Tailwind components** | Mobile-responsive by default, including 11 dependency-free SVG/CSS chart components (bar, line, area, donut, pie, radar, heatmap, sparkline, and more) — install one at a time with `ui:add <name>`, remove with `ui:remove <name>`, browse with `ui:list`. |
+| 🎨 **106 prebuilt Tailwind components** | Mobile-responsive by default across 7 categories (layout, forms, surfaces, feedback, data-display, utility, charts) — including 11 dependency-free SVG/CSS chart components. Install with `ui:add <name>`, browse with `ui:list`, or explore the **visual gallery** at `/components` with live previews. |
 | 🧱 **`forgejs new --api-only`** | Scaffolds just the backend - no `apps/web`, no frontend build/CI job - for a project that's an API with no UI of its own. |
 | 🔔 **Global toast notifications** | `ui:add toaster` installs a `<ToastProvider>` + `useToast()` hook — wrap your app once, then call `toast({ variant, title, description })` from anywhere. |
 | 🎭 **`forgejs ui:mui`** | Opt-in Material UI support — installs `@mui/material`, wires a `ThemeProvider` + `CssBaseline` into `main.tsx`, so you can use MUI components alongside or instead of the Tailwind ones. |
@@ -79,34 +79,49 @@ Or add it to a project directly: `npm install -D @sahan_chamod/forgejs`.
 
 <br/>
 
-## 🧩 The 54 components
+## 🧩 The 106 components
 
 <div align="center">
 
-[![Typing SVG](https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=18&pause=1000&color=F97316&center=true&vCenter=true&width=700&lines=forgejs+ui%3Aadd+navbar+sidebar+button;forgejs+ui%3Aadd+modal+confirmdialog+drawer;forgejs+ui%3Aadd+table+pagination+statcard;forgejs+ui%3Aadd+checkbox+switch+select+slider)](https://git.io/typing-svg)
+[![Typing SVG](https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=18&pause=1000&color=F97316&center=true&vCenter=true&width=700&lines=forgejs+ui%3Aadd+navbar+sidebar+button;forgejs+ui%3Aadd+modal+commandpalette+drawer;forgejs+ui%3Aadd+table+calendar+pricingcard;forgejs+ui%3Aadd+datepicker+combobox+tagsinput)](https://git.io/typing-svg)
 
 </div>
 
+Every scaffolded project ships with a **visual component gallery** at `/components` — a searchable, categorized page with live previews of all 106 components, source-code viewer, and one-click install commands.
+
 <div align="center">
 
-| Layout | Forms | Surfaces | Feedback | Data display | Utility | Charts |
+| Layout (15) | Forms (21) | Surfaces (11) | Feedback (15) | Data Display (24) | Utility (9) | Charts (11) |
 |:---:|:---:|:---:|:---:|:---:|:---:|:---:|
 | Navbar | Button | Card | Alert | Avatar | CopyButton | BarChart |
-| Sidebar | Input | Modal | Badge | Table | Kbd | HorizontalBarChart |
-| Footer | Dropdown | Tabs | Toast / ToastProvider | Pagination | | LineChart |
-| Breadcrumb | Checkbox | Accordion | Spinner / Tooltip | StatCard | | MultiLineChart |
-| Stepper | RadioGroup | Drawer | Progress | Rating | | AreaChart |
-| PageHeader | Switch | Popover | Skeleton | Timeline | | DonutChart |
-| Divider | Textarea | ConfirmDialog | EmptyState | DescriptionList | | PieChart |
-| | Select | | | Chip | | Sparkline |
-| | Slider | | | | | ProgressRing |
-| | SearchInput | | | | | RadarChart |
-| | | | | | | Heatmap |
+| Sidebar | Input | Modal | Badge | AvatarGroup | Kbd | HorizontalBarChart |
+| Footer | Dropdown | Tabs | Toast / Toaster | Table | CodeBlock | LineChart |
+| Breadcrumb | Checkbox | Accordion | Spinner | Pagination | Truncate | MultiLineChart |
+| Stepper | RadioGroup | Drawer | Tooltip | StatCard | Highlight | AreaChart |
+| PageHeader | Switch | Popover | Progress | Rating | ScrollToTop | DonutChart |
+| Divider | Textarea | ConfirmDialog | Skeleton | Timeline | ThemeSwitcher | PieChart |
+| Container | Select | Sheet | EmptyState | DescriptionList | VisuallyHidden | Sparkline |
+| Stack | Slider | CommandPalette | Banner | Chip | StepperForm | ProgressRing |
+| AspectRatio | SearchInput | ContextMenu | Callout | TreeView | | RadarChart |
+| ScrollArea | PasswordInput | HoverCard | Countdown | Calendar | | Heatmap |
+| Collapsible | FileDropzone | | LoadingOverlay | List | | |
+| Resizable | NumberInput | | InlineAlert | PricingCard | | |
+| BottomNav | PinInput | | NotificationItem | TestimonialCard | | |
+| MegaMenu | TagsInput | | | FeatureCard | | |
+| | ToggleGroup | | | UserCard | | |
+| | Combobox | | | MetricBar | | |
+| | FormField | | | ActivityFeed | | |
+| | FileButton | | | FileList | | |
+| | ColorSwatch | | | SortableHeader | | |
+| | DatePicker | | | KanbanColumn | | |
+| | | | | Stat | | |
+| | | | | ComparisonTable | | |
+| | | | | Marquee | | |
 
 </div>
 
 ```bash
-forgejs ui:list              # browse all 54
+forgejs ui:list              # browse all 106
 forgejs ui:add navbar sidebar button card modal
 forgejs ui:remove sidebar
 ```
@@ -213,7 +228,7 @@ forgejs db:seed [name]          # run all seeders, or one by name
 ### UI components
 
 ```bash
-forgejs ui:list                           # browse all 54 prebuilt components
+forgejs ui:list                           # browse all 106 prebuilt components
 forgejs ui:add <names...>                 # install one or more - e.g.:
 forgejs ui:add navbar sidebar button card modal
 forgejs ui:remove <names...>              # remove previously installed components
