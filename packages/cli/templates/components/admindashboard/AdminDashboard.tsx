@@ -90,30 +90,36 @@ function LineAreaChart({ data, labels }: { data: number[]; labels: string[] }) {
   const area = `${line} L${W},${H} L0,${H} Z`;
   const yTicks = [0, 25, 50, 75, 100];
   return (
-    <div className="relative h-[220px] mt-3">
-      <svg viewBox={`-6 -2 ${W + 10} ${H + 14}`} preserveAspectRatio="none" className="absolute inset-0 h-full w-full">
-        <defs>
-          <linearGradient id="adm-areaG" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stopColor="#3b82f6" stopOpacity="0.12" />
-            <stop offset="100%" stopColor="#3b82f6" stopOpacity="0.01" />
-          </linearGradient>
-        </defs>
-        {yTicks.map((t) => {
-          const y = H - (t / 100) * H;
-          return (
-            <g key={t}>
-              <line x1="0" y1={y} x2={W} y2={y} stroke="#e2e8f0" strokeWidth="0.25" />
-              <text x="-3" y={y + 1} textAnchor="end" className="text-[3px]" fill="#94a3b8">{t}%</text>
-            </g>
-          );
-        })}
-        <path d={area} fill="url(#adm-areaG)" />
-        <path d={line} fill="none" stroke="#3b82f6" strokeWidth="0.8" strokeLinecap="round" strokeLinejoin="round" />
-        {pts.map((p, i) => <circle key={i} cx={p[0]} cy={p[1]} r="0.8" fill="#3b82f6" />)}
-        {labels.map((l, i) => (
-          <text key={i} x={i / (labels.length - 1) * W} y={H + 6} textAnchor="middle" className="text-[2.8px]" fill="#94a3b8">{l}</text>
+    <div className="mt-3">
+      <div className="flex">
+        <div className="flex flex-col justify-between pr-2 shrink-0 h-[220px]">
+          {yTicks.slice().reverse().map((t) => (
+            <span key={t} className="text-[11px] text-slate-400 text-right w-8 leading-none">{t}%</span>
+          ))}
+        </div>
+        <div className="flex-1 relative h-[220px]">
+          <svg viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="none" className="absolute inset-0 h-full w-full">
+            <defs>
+              <linearGradient id="adm-areaG" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stopColor="#3b82f6" stopOpacity="0.12" />
+                <stop offset="100%" stopColor="#3b82f6" stopOpacity="0.01" />
+              </linearGradient>
+            </defs>
+            {yTicks.map((t) => {
+              const y = H - (t / 100) * H;
+              return <line key={t} x1="0" y1={y} x2={W} y2={y} stroke="#e2e8f0" strokeWidth="0.25" />;
+            })}
+            <path d={area} fill="url(#adm-areaG)" />
+            <path d={line} fill="none" stroke="#3b82f6" strokeWidth="0.8" strokeLinecap="round" strokeLinejoin="round" />
+            {pts.map((p, i) => <circle key={i} cx={p[0]} cy={p[1]} r="0.8" fill="#3b82f6" />)}
+          </svg>
+        </div>
+      </div>
+      <div className="flex justify-between pl-10 mt-2">
+        {labels.map((l) => (
+          <span key={l} className="text-[11px] text-slate-400">{l}</span>
         ))}
-      </svg>
+      </div>
     </div>
   );
 }
@@ -152,31 +158,39 @@ function GroupedBarChart({ groups }: { groups: { label: string; a: number; b: nu
   const yTicks = [0, 10, 20, 30];
   const gw = W / groups.length;
   return (
-    <div className="relative h-[200px] mt-3">
-      <svg viewBox={`-8 -2 ${W + 12} ${H + 12}`} preserveAspectRatio="none" className="absolute inset-0 h-full w-full">
-        {yTicks.map((t) => {
-          const y = H - (t / 30) * H;
-          return (
-            <g key={t}>
-              <line x1="0" y1={y} x2={W} y2={y} stroke="#e2e8f0" strokeWidth="0.2" />
-              <text x="-2" y={y + 1} textAnchor="end" className="text-[2.8px]" fill="#94a3b8">${t}k</text>
-            </g>
-          );
-        })}
-        {groups.map((g, i) => {
-          const x = i * gw + gw * 0.2;
-          const bw = gw * 0.25;
-          const hA = (g.a / max) * H;
-          const hB = (g.b / max) * H;
-          return (
-            <g key={i}>
-              <rect x={x} y={H - hA} width={bw} height={hA} rx="1" fill="#3b82f6" />
-              <rect x={x + bw + 1} y={H - hB} width={bw} height={hB} rx="1" fill="#93c5fd" />
-              <text x={x + bw} y={H + 5} textAnchor="middle" className="text-[2.5px]" fill="#94a3b8">{g.label}</text>
-            </g>
-          );
-        })}
-      </svg>
+    <div className="mt-3">
+      <div className="flex">
+        <div className="flex flex-col justify-between pr-2 shrink-0 h-[200px]">
+          {yTicks.slice().reverse().map((t) => (
+            <span key={t} className="text-[11px] text-slate-400 text-right w-8 leading-none">${t}k</span>
+          ))}
+        </div>
+        <div className="flex-1 relative h-[200px]">
+          <svg viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="none" className="absolute inset-0 h-full w-full">
+            {yTicks.map((t) => {
+              const y = H - (t / 30) * H;
+              return <line key={t} x1="0" y1={y} x2={W} y2={y} stroke="#e2e8f0" strokeWidth="0.2" />;
+            })}
+            {groups.map((g, i) => {
+              const x = i * gw + gw * 0.2;
+              const bw = gw * 0.25;
+              const hA = (g.a / max) * H;
+              const hB = (g.b / max) * H;
+              return (
+                <g key={i}>
+                  <rect x={x} y={H - hA} width={bw} height={hA} rx="1" fill="#3b82f6" />
+                  <rect x={x + bw + 1} y={H - hB} width={bw} height={hB} rx="1" fill="#93c5fd" />
+                </g>
+              );
+            })}
+          </svg>
+        </div>
+      </div>
+      <div className="flex justify-between pl-10 mt-2">
+        {groups.map((g) => (
+          <span key={g.label} className="text-[11px] text-slate-400">{g.label}</span>
+        ))}
+      </div>
     </div>
   );
 }
