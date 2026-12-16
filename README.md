@@ -1,116 +1,57 @@
 <div align="center">
 
-<img src="https://capsule-render.vercel.app/api?type=waving&color=0:0f172a,100:334155&height=220&section=header&text=ForgeJS&fontSize=70&fontColor=ffffff&animation=fadeIn&fontAlignY=38&desc=Fastify%20%2B%20React%20%2B%20Tailwind%2C%20scaffolded%20in%20seconds&descAlignY=58&descSize=18" width="100%" alt="ForgeJS banner" />
+<img src="https://capsule-render.vercel.app/api?type=waving&color=0:0f172a,50:1e3a5f,100:334155&height=250&section=header&text=ForgeJS&fontSize=80&fontColor=ffffff&animation=twinkling&fontAlignY=35&desc=The%20Full-Stack%20TypeScript%20Framework&descAlignY=55&descSize=20&descColor=94a3b8" width="100%" alt="ForgeJS banner" />
 
 <br/>
 
-[![Typing SVG](https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=22&pause=1200&color=38BDF8&center=true&vCenter=true&width=700&lines=forgejs+new+my-app+--db+sqlite;forgejs+make%3Acontroller+Post;forgejs+ui%3Aadd+navbar+sidebar+button;forgejs+audit;forgejs+gh%3Aprotect+--dry-run;forgejs+dev)](https://git.io/typing-svg)
+[![Typing SVG](https://readme-typing-svg.demolab.com?font=Fira+Code&weight=700&size=24&duration=3000&pause=1000&color=38BDF8&center=true&vCenter=true&multiline=true&repeat=true&width=750&height=70&lines=%E2%9A%A1+Scaffold+a+full-stack+app+in+10+seconds;%F0%9F%8E%A8+116+UI+Components+%2B+103+3D+Components;%F0%9F%9B%A1%EF%B8%8F+Production-hardened+from+day+one)](https://git.io/typing-svg)
+
+<br/>
 
 <p>
-  <img src="https://img.shields.io/badge/API-Fastify-black?style=for-the-badge&logo=fastify&logoColor=white" alt="Fastify" />
-  <img src="https://img.shields.io/badge/Frontend-React-20232a?style=for-the-badge&logo=react&logoColor=61DAFB" alt="React" />
-  <img src="https://img.shields.io/badge/Styling-TailwindCSS-0f172a?style=for-the-badge&logo=tailwindcss&logoColor=38BDF8" alt="Tailwind" />
-  <img src="https://img.shields.io/badge/Language-TypeScript-3178c6?style=for-the-badge&logo=typescript&logoColor=white" alt="TypeScript" />
-  <img src="https://img.shields.io/badge/3D-Three.js-000000?style=for-the-badge&logo=threedotjs&logoColor=white" alt="Three.js" />
+  <a href="https://www.npmjs.com/package/@sahan_chamod/forgejs"><img src="https://img.shields.io/npm/v/@sahan_chamod/forgejs?style=for-the-badge&color=cb3837&logo=npm&logoColor=white&label=npm" alt="npm version" /></a>
+  <img src="https://img.shields.io/badge/License-MIT-22c55e?style=for-the-badge" alt="MIT License" />
+  <img src="https://img.shields.io/badge/Node.js-18%2B-339933?style=for-the-badge&logo=node.js&logoColor=white" alt="Node 18+" />
+  <img src="https://img.shields.io/badge/PRs-Welcome-brightgreen?style=for-the-badge" alt="PRs welcome" />
 </p>
 
 <p>
-  <img src="https://img.shields.io/badge/SQL-Postgres%20%7C%20MySQL%20%7C%20SQLite-4479A1?style=flat-square&logo=postgresql&logoColor=white" alt="SQL drivers" />
-  <img src="https://img.shields.io/badge/NoSQL-MongoDB-47A248?style=flat-square&logo=mongodb&logoColor=white" alt="MongoDB driver" />
-  <img src="https://img.shields.io/badge/UI%20Components-116%20prebuilt-f97316?style=flat-square" alt="116 components" />
-  <img src="https://img.shields.io/badge/3D%20Components-103%20ThreeUI-a855f7?style=flat-square" alt="103 3D components" />
-  <img src="https://img.shields.io/badge/License-MIT-22c55e?style=flat-square" alt="MIT License" />
-</p>
-<p>
-  <a href="https://www.npmjs.com/package/@sahan_chamod/forgejs"><img src="https://img.shields.io/npm/v/@sahan_chamod/forgejs?style=flat-square&color=cb3837&logo=npm&label=npm" alt="npm version" /></a>
+  <img src="https://img.shields.io/badge/API-Fastify-black?style=flat-square&logo=fastify&logoColor=white" alt="Fastify" />
+  <img src="https://img.shields.io/badge/Frontend-React_18-20232a?style=flat-square&logo=react&logoColor=61DAFB" alt="React" />
+  <img src="https://img.shields.io/badge/Styling-TailwindCSS-0f172a?style=flat-square&logo=tailwindcss&logoColor=38BDF8" alt="Tailwind" />
+  <img src="https://img.shields.io/badge/Language-TypeScript-3178c6?style=flat-square&logo=typescript&logoColor=white" alt="TypeScript" />
+  <img src="https://img.shields.io/badge/3D-Three.js-000000?style=flat-square&logo=threedotjs&logoColor=white" alt="Three.js" />
+  <img src="https://img.shields.io/badge/DB-Postgres%20%7C%20MySQL%20%7C%20SQLite%20%7C%20MongoDB-4479A1?style=flat-square&logo=postgresql&logoColor=white" alt="Databases" />
 </p>
 
-**An opinionated full-stack framework** — a Fastify API with a structured, convention-based
-folder layout, a React + Tailwind frontend, SQL or NoSQL out of the box, **103 interactive 3D components** via ThreeUI,
-a **Visual Database Designer** with ERD, and a CLI that scaffolds all of it plus
-**116 prebuilt, mobile-responsive Tailwind components** with a live visual gallery.
-
-</div>
-
 <br/>
 
-## Table of contents
+<table>
+<tr>
+<td>
 
-- [What you get](#-what-you-get)
-- [Quick start](#-quick-start)
-- [The 116 UI components](#-the-116-ui-components)
-- [103 3D components (ThreeUI)](#-103-3d-components-threeui)
-- [Visual Database Designer](#-visual-database-designer)
-- [Built-in documentation](#-built-in-documentation)
-- [Pick your database](#-pick-your-database)
-- [Architecture](#-architecture)
-- [Build a resource, start to finish](#-build-a-resource-start-to-finish)
-- [Environment variables](#-environment-variables)
-- [Project structure](#-project-structure)
-- [Developing the CLI](#-developing-the-cli)
-- [Command reference & usage](#-command-reference--usage)
-- [FAQ / Troubleshooting](#-faq--troubleshooting)
-
-<br/>
-
-## What you get
-
-| | |
-|---|---|
-| **`forgejs new <app>`** | Scaffolds a Fastify API (`app/Http/Controllers`, `Middleware`, `Models`, `Services`, `Events`/`Listeners`, `Jobs`, `Policies`, `routes`, `database`) and a React + Vite + Tailwind frontend as one npm workspace - also runs `git init` and wires a Husky pre-commit hook (typecheck + tests) by default. |
-| **SQL or NoSQL, chosen at setup** | PostgreSQL, MySQL, or SQLite via Knex — or MongoDB via Mongoose (`--db postgres\|mysql\|sqlite\|mongodb\|none`). `make:model` generates the right kind of model for whichever driver the project uses; SQL models get `hasMany`/`belongsTo`/`hasOne` relation helpers for free. |
-| **Auth, built in** | `--auth session\|jwt`, argon2id password hashing (timing-safe, enumeration-resistant login), CSRF on every mutating auth route, RBAC (`requireRole`/`requirePermission`, granted via `forgejs user:role`), audit logging on every sensitive action, refresh-token revocation on logout, SSO via OIDC (Authorization Code + PKCE, "Continue with SSO"), and `make:auth-pages` for ready-made SignUp/SignIn screens. |
-| **Production hardening, by default** | Helmet security headers, rate limiting, schema validation, a unified error shape, an allowlisted CORS origin (required, not defaulted, in production), OpenAPI docs at `/docs` (off by default in production), sanitized CLI inputs, path-traversal-safe storage, Redis-backed sessions (scale past one instance), Vitest, Docker + CI — all wired in, no opt-in required. |
-| **Supply-chain attestation** | CI fails the build on a high/critical vulnerability in a production dependency, generates a CycloneDX SBOM on every run, CodeQL static analysis on push/PR/weekly, and Dependabot for npm + GitHub Actions — all wired into every scaffolded project's `.github/`. |
-| **Observability, built in** | Prometheus metrics at `/metrics`, OpenTelemetry distributed tracing over OTLP, and Sentry-style error tracking — all inert until you point them at a collector/DSN, zero config to turn on. |
-| **App-layer building blocks** | A BullMQ + Redis job queue (retries, backoff, dead-letter), in-process events/listeners, policies + a `Gate.authorize()`, a Redis-backed cache, mail (log/SMTP), and local file storage — each a few lines, not a new framework to learn. |
-| **Code generators** | `make:controller`, `make:middleware`, `make:model`, `make:service`, `make:request`, `make:job`, `make:event`, `make:listener`, `make:policy`, `make:route` (auto-wires into `routes/index.ts`), `make:migration`, `make:seeder`. |
-| **Database commands** | `db:migrate`, `db:rollback`, `db:seed`. |
-| **116 prebuilt Tailwind components** | Mobile-responsive by default, across 8 categories (layout, forms, surfaces, feedback, data-display, utility, charts, pages) — including 11 dependency-free SVG/CSS chart components and 10 ready-made page templates. Install with `ui:add <name>`, remove with `ui:remove <name>`, browse with `ui:list`, or explore the **visual gallery** at `/components` with live previews of every component. |
-| **103 interactive 3D components** | Every scaffolded project includes [ThreeUI](https://threeui.com) — 103 Three.js components (backgrounds, buttons, effects, CTAs, typography, scenes) with a live 3D gallery at `/3d`. Lazy-loaded with IntersectionObserver so only visible components use GPU. |
-| **Visual Database Designer** | A browser-based ERD tool at `/dev/database` — create tables visually, import SQL, define relations (one-to-one, one-to-many, many-to-many), and export SQL. Orthogonal relation lines with color-coded legend. |
-| **Built-in docs page** | Every project ships with a full documentation page at `/docs` — framework guides, API reference, component catalog, and dev tools — styled like Laravel's docs with sidebar navigation. |
-| **10 page templates** | Pre-built pages: SignIn, SignUp, Forgot Password, Landing Page, Admin Dashboard, Super Admin Dashboard, Search Dashboard, User Profile, Navbar Dark, Dashboard Sidebar. |
-| **Visual component gallery** | Every scaffolded project ships with a `/components` page — a searchable, categorized gallery with **live visual previews** of all 116 components, installed-status badges, source-code viewer, and one-click install commands. |
-| **`forgejs new --api-only`** | Scaffolds just the backend - no `apps/web`, no frontend build/CI job - for a project that's an API with no UI of its own. |
-| **Global toast notifications** | `ui:add toaster` installs a `<ToastProvider>` + `useToast()` hook — wrap your app once, then call `toast({ variant, title, description })` from anywhere. |
-| **`forgejs ui:mui`** | Opt-in Material UI support — installs `@mui/material`, wires a `ThemeProvider` + `CssBaseline` into `main.tsx`, so you can use MUI components alongside or instead of the Tailwind ones. |
-| **`make:test <name>`** | Generates a QA-friendly Feature test for a resource's CRUD routes — a checklist comment plus runnable happy-path/validation/404/auth stubs, so QA has a starting point instead of a blank file. |
-| **`forgejs audit`** | A production-readiness scorecard for a scaffolded project — checks secrets, DB credentials, CORS, exposed Redis, `.env` hygiene, and dependency vulnerabilities (`npm audit --omit=dev --audit-level=high`), pass/warn/fail. |
-| **`forgejs gh:protect`** | One command to lock down the repo on GitHub — required PR reviews, required status checks, no force-pushes/deletions — via your own authenticated `gh` CLI. |
-| **The CLI is tested, not just hand-verified** | Unit tests cover the template-patching logic (`applyAuthStrategy`, `applyDbDriver`, `stripWebApp`, `assertSafeName`, the generators) and CI scaffolds a real project for every `--db`/`--auth` combination, installs it, type-checks it, and boots it against real Postgres/MySQL/MongoDB service containers. |
-| **`forgejs dev`** | Runs the API and the web app together with prefixed, color-coded logs. |
-| **`forgejs info`** | Shows a project's configured driver and installed components. |
-| **Windows support** | Works on Windows, macOS, and Linux. Install globally with `npm install -g @sahan_chamod/forgejs` and run `forgejs` directly — or use `npx @sahan_chamod/forgejs`. |
-
-<div align="center">
-
-<img src="https://capsule-render.vercel.app/api?type=rect&color=0:0f172a,100:334155&height=6&animation=fadeIn" width="100%" alt="" />
-
-</div>
-
-<br/>
-
-## Quick start
-
-```bash
-# Install globally (works on Windows, macOS, Linux)
-npm install -g @sahan_chamod/forgejs
-
-# Create a new project
-forgejs new my-app --db sqlite --auth jwt
-cd my-app
-npm install
-forgejs dev
+```
+  116 UI Components     103 3D Components     29 CLI Commands
+  10 Page Templates     Visual DB Designer    Production Ready
 ```
 
-Or use npx without installing:
+</td>
+</tr>
+</table>
+
+</div>
+
+<br/>
+
+<div align="center">
+<img src="https://capsule-render.vercel.app/api?type=rect&color=0:0f172a,100:334155&height=2" width="100%" />
+</div>
+
+## Quick Start
 
 ```bash
 npx @sahan_chamod/forgejs new my-app --db sqlite --auth jwt
-cd my-app
-npm install
-forgejs dev
+cd my-app && npm install && forgejs dev
 ```
 
 <div align="center">
@@ -118,553 +59,629 @@ forgejs dev
 <tr><td>
 
 ```
- Project files created in ./my-app
-  Fastify API      http://localhost:4000
-  React + Tailwind http://localhost:5173
+ Fastify API       http://localhost:4000
+ React + Tailwind  http://localhost:5173
+ Swagger Docs      http://localhost:4000/docs
+ Component Gallery http://localhost:5173/components
+ DB Designer       http://localhost:5173/dev/database
+ Documentation     http://localhost:5173/docs
 ```
 
 </td></tr>
 </table>
 </div>
 
-Once running, explore the built-in pages:
+<div align="center">
+<img src="https://capsule-render.vercel.app/api?type=rect&color=0:334155,100:0f172a&height=2" width="100%" />
+</div>
 
-| Page | URL | Description |
-|---|---|---|
-| Home | `http://localhost:5173/` | Project dashboard with quick links |
-| Documentation | `http://localhost:5173/docs` | Full framework guide with sidebar nav |
-| Component Gallery | `http://localhost:5173/components` | Live previews of all 116 UI components |
-| 3D Components | `http://localhost:5173/3d` | Interactive gallery of 103 ThreeUI 3D components |
-| Database Designer | `http://localhost:5173/dev/database` | Visual ERD tool with SQL import/export |
-| API Docs | `http://localhost:4000/docs` | Swagger/OpenAPI auto-generated docs |
+<br/>
+
+## Why ForgeJS?
 
 <div align="center">
 
-<img src="https://capsule-render.vercel.app/api?type=rect&color=0:0f172a,100:334155&height=6&animation=fadeIn" width="100%" alt="" />
+| | Feature | Description |
+|:---:|---|---|
+| **1** | One command, full stack | `forgejs new` scaffolds API + frontend + database + auth + CI/CD in seconds |
+| **2** | Laravel-style architecture | Controllers, Models, Services, Middleware, Events, Jobs, Policies |
+| **3** | 116 UI components | Mobile-responsive Tailwind components with live visual gallery |
+| **4** | 103 3D components | Interactive Three.js scenes, backgrounds, buttons, effects (opt-in) |
+| **5** | Visual DB Designer | Browser-based ERD tool with SQL import/export at `/dev/database` |
+| **6** | 29 CLI commands | Generators for every layer of your app, not empty stubs |
+| **7** | 4 databases | PostgreSQL, MySQL, SQLite, MongoDB — chosen at scaffold time |
+| **8** | Auth built in | JWT or session, RBAC, SSO/OIDC, audit logging, argon2id hashing |
+| **9** | Production hardened | Helmet, rate limiting, CORS, CSRF, schema validation, Docker, CI/CD |
+| **10** | Windows + macOS + Linux | Works everywhere with global install or npx |
 
 </div>
 
 <br/>
 
-## The 116 UI components
-
 <div align="center">
-
-[![Typing SVG](https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=18&pause=1000&color=F97316&center=true&vCenter=true&width=700&lines=forgejs+ui%3Aadd+navbar+sidebar+button;forgejs+ui%3Aadd+modal+commandpalette+drawer;forgejs+ui%3Aadd+table+calendar+pricingcard;forgejs+ui%3Aadd+datepicker+combobox+tagsinput)](https://git.io/typing-svg)
-
+<img src="https://capsule-render.vercel.app/api?type=rect&color=0:0f172a,100:334155&height=2" width="100%" />
 </div>
 
-Every scaffolded project ships with a **visual component gallery** at `/components` — a searchable, categorized page with live previews of all 116 components, source-code viewer, and one-click install commands.
-
-<div align="center">
-
-| Layout (15) | Forms (21) | Surfaces (11) | Feedback (15) | Data Display (24) | Utility (9) | Charts (11) | Pages (10) |
-|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
-| Navbar | Button | Card | Alert | Avatar | CopyButton | BarChart | SignIn |
-| Sidebar | Input | Modal | Badge | AvatarGroup | Kbd | HorizontalBarChart | SignUp |
-| Footer | Dropdown | Tabs | Toast / Toaster | Table | CodeBlock | LineChart | ForgotPassword |
-| Breadcrumb | Checkbox | Accordion | Spinner | Pagination | Truncate | MultiLineChart | Landing |
-| Stepper | RadioGroup | Drawer | Tooltip | StatCard | Highlight | AreaChart | AdminDashboard |
-| PageHeader | Switch | Popover | Progress | Rating | ScrollToTop | DonutChart | SuperAdminDashboard |
-| Divider | Textarea | ConfirmDialog | Skeleton | Timeline | ThemeSwitcher | PieChart | SearchDashboard |
-| Container | Select | Sheet | EmptyState | DescriptionList | VisuallyHidden | Sparkline | UserProfile |
-| Stack | Slider | CommandPalette | Banner | Chip | StepperForm | ProgressRing | NavbarDark |
-| AspectRatio | SearchInput | ContextMenu | Callout | TreeView | | RadarChart | DashboardSidebar |
-| ScrollArea | PasswordInput | HoverCard | Countdown | Calendar | | Heatmap | |
-| Collapsible | FileDropzone | | LoadingOverlay | List | | | |
-| Resizable | NumberInput | | InlineAlert | PricingCard | | | |
-| BottomNav | PinInput | | NotificationItem | TestimonialCard | | | |
-| MegaMenu | TagsInput | | | FeatureCard | | | |
-| | ToggleGroup | | | UserCard | | | |
-| | Combobox | | | MetricBar | | | |
-| | FormField | | | ActivityFeed | | | |
-| | FileButton | | | FileList | | | |
-| | ColorSwatch | | | SortableHeader | | | |
-| | DatePicker | | | KanbanColumn | | | |
-| | | | | Stat | | | |
-| | | | | ComparisonTable | | | |
-| | | | | Marquee | | | |
-
-</div>
+## Installation
 
 ```bash
-forgejs ui:list              # browse all 116
-forgejs ui:add navbar sidebar button card modal
-forgejs ui:add signin landing admindashboard   # page templates too
-forgejs ui:remove sidebar
+# Global install (recommended)
+npm install -g @sahan_chamod/forgejs
+forgejs new my-app
+
+# Or use npx (no install needed)
+npx @sahan_chamod/forgejs new my-app
 ```
 
 <div align="center">
 
-<img src="https://capsule-render.vercel.app/api?type=rect&color=0:334155,100:0f172a&height=6&animation=fadeIn" width="100%" alt="" />
+[![Typing SVG](https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=16&pause=800&color=22C55E&center=true&vCenter=true&width=600&lines=npm+install+-g+%40sahan_chamod%2Fforgejs;forgejs+new+my-app+--db+postgres+--auth+jwt;cd+my-app+%26%26+forgejs+dev;%E2%9C%93+API+running+on+http%3A%2F%2Flocalhost%3A4000;%E2%9C%93+Web+running+on+http%3A%2F%2Flocalhost%3A5173)](https://git.io/typing-svg)
 
 </div>
 
 <br/>
 
-## 103 3D components (ThreeUI)
+<div align="center">
+<img src="https://capsule-render.vercel.app/api?type=rect&color=0:334155,100:0f172a&height=2" width="100%" />
+</div>
 
-Every scaffolded project includes **[ThreeUI](https://threeui.com)** — 103 interactive Three.js components ready to use. Browse them at `/3d` in any scaffolded project with live 3D previews.
+## Complete Command Reference (29 Commands)
 
-**Categories:**
-- **Backgrounds (25)** — Animated WebGL backgrounds: halftones, constellations, warp fields, dot matrices, CRT effects, ribbons, liquid forms, and more
-- **Buttons (17)** — 3D-rendered buttons with shaders, skeuomorphic toggles, circle/rectangle variants
-- **Effects (16)** — Visual effects: portals, lasers, structure flows, predictive arcs, typography vortexes
-- **CTAs (9)** — Call-to-action sections with 3D elements, newsletter footers, editorial intros
-- **Typography (8)** — 3D text animations, kinetic typography, text collections
-- **Scenes (28)** — Full 3D scenes: bookshelves, temples, globe collections, galleries, element displays
+<div align="center">
 
-**Performance optimized:** Cards use `IntersectionObserver` — 3D components mount only when visible on screen and unmount when scrolled away, keeping GPU usage minimal (4-8 active WebGL contexts at a time instead of 103).
+[![Typing SVG](https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=18&duration=2500&pause=800&color=38BDF8&center=true&vCenter=true&width=700&lines=forgejs+new+my-app+--db+sqlite;forgejs+make%3Acontroller+Post;forgejs+make%3Amodel+User;forgejs+ui%3Aadd+navbar+sidebar+button;forgejs+ui%3A3d;forgejs+audit;forgejs+dev)](https://git.io/typing-svg)
+
+</div>
+
+### Project
+
+```bash
+forgejs new <app-name> [options]           # Scaffold a new full-stack project
+  --db <driver>                            #   postgres | mysql | sqlite | mongodb | none
+  --auth <strategy>                        #   none | session | jwt
+  --api-only                               #   Backend only, no apps/web
+  --no-install                             #   Skip npm install
+
+forgejs dev                                # Run API + web together with hot reload
+forgejs info                               # Show project config (DB, auth, components)
+```
+
+**Usage:**
+```bash
+forgejs new my-app --db postgres --auth jwt
+forgejs new my-app --db sqlite --auth session
+forgejs new my-app --db mongodb --auth jwt
+forgejs new my-app --db none --no-install
+forgejs new my-api --db postgres --api-only
+```
+
+### Code Generators (15 commands)
+
+```bash
+forgejs make:controller <Name>             # CRUD controller (index/show/store/update/destroy)
+forgejs make:model <Name>                  # Knex model (SQL) or Mongoose schema (MongoDB)
+forgejs make:middleware <Name>             # Fastify preHandler middleware
+forgejs make:service <Name>               # Business logic service class
+forgejs make:request <Name>               # Input validation schema (ajv)
+forgejs make:job <Name>                    # Background job (BullMQ + Redis)
+forgejs make:event <Name>                  # Domain event definition
+forgejs make:listener <Name> --on <Event>  # Event listener wired to an event
+forgejs make:policy <Name>                 # Authorization policy (canView/canUpdate/canDelete)
+forgejs make:route <name> -c <Controller>  # Route file, auto-registered in routes/index.ts
+forgejs make:migration <name>              # Knex migration (SQL drivers only)
+forgejs make:seeder <Name>                 # Database seeder
+forgejs make:test <Name>                   # Feature test with CRUD stubs + auth placeholders
+forgejs make:auth <session|jwt>            # Add/replace auth strategy on existing project
+forgejs make:auth-pages                    # Generate SignUp/SignIn React pages
+```
+
+**Usage:**
+```bash
+forgejs make:controller Post
+forgejs make:model Post
+forgejs make:migration create_posts_table
+forgejs make:route posts --controller Post
+forgejs make:request CreatePost
+forgejs make:test Post
+forgejs make:service Payment
+forgejs make:job SendWelcomeEmail
+forgejs make:event OrderPlaced
+forgejs make:listener NotifySubscribers --on OrderPlaced
+forgejs make:policy Post
+forgejs make:middleware RateLimit
+forgejs make:seeder UserSeeder
+forgejs make:auth jwt
+forgejs make:auth-pages
+```
+
+### Database (3 commands)
+
+```bash
+forgejs db:migrate                         # Run all pending Knex migrations
+forgejs db:rollback                        # Roll back the last migration batch
+forgejs db:seed [name]                     # Run all seeders, or one by name
+```
+
+**Usage:**
+```bash
+forgejs db:migrate
+forgejs db:rollback
+forgejs db:seed
+forgejs db:seed UserSeeder
+```
+
+### RBAC (1 command)
+
+```bash
+forgejs user:role <email> <role>           # Grant an RBAC role to a user
+```
+
+**Usage:**
+```bash
+forgejs user:role jane@example.com admin
+forgejs user:role john@example.com editor
+forgejs user:role support@company.com moderator
+```
+
+### UI Components (5 commands)
+
+```bash
+forgejs ui:list                            # Browse all 116 components with descriptions
+forgejs ui:add <names...>                  # Install one or more components
+forgejs ui:remove <names...>              # Remove installed components
+forgejs ui:mui                             # Add Material UI (ThemeProvider + CssBaseline)
+forgejs ui:3d                              # Install 103 ThreeUI 3D components + gallery
+```
+
+**Usage:**
+```bash
+forgejs ui:list
+
+# Layout & navigation
+forgejs ui:add navbar sidebar footer breadcrumb bottomnav megamenu
+
+# Forms & inputs
+forgejs ui:add button input select datepicker combobox tagsinput slider
+
+# Surfaces & overlays
+forgejs ui:add card modal tabs drawer sheet commandpalette accordion
+
+# Feedback & status
+forgejs ui:add toast alert badge spinner progress skeleton banner
+
+# Data display
+forgejs ui:add table avatar calendar kanbancolumn pricingcard timeline
+
+# Charts (dependency-free SVG/CSS)
+forgejs ui:add barchart linechart areachart donutchart piechart heatmap sparkline
+
+# Page templates
+forgejs ui:add signin signup forgotpassword landing
+forgejs ui:add admindashboard superadmindashboard searchdashboard
+forgejs ui:add userprofile navbardark dashboardsidebar
+
+# Remove components
+forgejs ui:remove sidebar modal
+
+# Material UI support
+forgejs ui:mui
+
+# 103 Three.js 3D components
+forgejs ui:3d
+```
+
+### Security & GitHub (2 commands)
+
+```bash
+forgejs audit                              # Production-readiness scorecard
+forgejs gh:protect [options]               # GitHub branch protection
+  --branch <name>                          #   Target branch (default: repo default)
+  --checks <names...>                      #   Required status checks
+  --reviews <count>                        #   Required PR reviews (default: 1)
+  --dry-run                                #   Preview without applying
+  -y, --yes                                #   Skip confirmation prompt
+```
+
+**Usage:**
+```bash
+forgejs audit
+forgejs gh:protect --dry-run
+forgejs gh:protect --yes
+forgejs gh:protect --branch develop --reviews 2
+```
+
+<br/>
+
+<div align="center">
+<img src="https://capsule-render.vercel.app/api?type=rect&color=0:0f172a,100:334155&height=2" width="100%" />
+</div>
+
+## The 116 UI Components
+
+<div align="center">
+
+[![Typing SVG](https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=16&duration=2000&pause=600&color=F97316&center=true&vCenter=true&width=700&lines=forgejs+ui%3Aadd+navbar+sidebar+button+card;forgejs+ui%3Aadd+modal+commandpalette+drawer;forgejs+ui%3Aadd+table+calendar+pricingcard;forgejs+ui%3Aadd+signin+landing+admindashboard;forgejs+ui%3Aadd+barchart+linechart+heatmap)](https://git.io/typing-svg)
+
+</div>
+
+Every scaffolded project ships with a **visual component gallery** at `/components` with live previews, source-code viewer, and one-click install commands.
+
+| Category | Count | Components |
+|:---|:---:|:---|
+| **Layout** | 15 | Navbar, Sidebar, Footer, Breadcrumb, Stepper, PageHeader, Divider, Container, Stack, AspectRatio, ScrollArea, Collapsible, Resizable, BottomNav, MegaMenu |
+| **Forms** | 21 | Button, Input, Dropdown, Checkbox, RadioGroup, Switch, Textarea, Select, Slider, SearchInput, PasswordInput, FileDropzone, NumberInput, PinInput, TagsInput, ToggleGroup, Combobox, FormField, FileButton, ColorSwatch, DatePicker |
+| **Surfaces** | 11 | Card, Modal, Tabs, Accordion, Drawer, Popover, ConfirmDialog, Sheet, CommandPalette, ContextMenu, HoverCard |
+| **Feedback** | 15 | Alert, Badge, Toast/Toaster, Spinner, Tooltip, Progress, Skeleton, EmptyState, Banner, Callout, Countdown, LoadingOverlay, InlineAlert, NotificationItem |
+| **Data Display** | 24 | Avatar, AvatarGroup, Table, Pagination, StatCard, Rating, Timeline, DescriptionList, Chip, TreeView, Calendar, List, PricingCard, TestimonialCard, FeatureCard, UserCard, MetricBar, ActivityFeed, FileList, SortableHeader, KanbanColumn, Stat, ComparisonTable, Marquee |
+| **Utility** | 9 | CopyButton, Kbd, CodeBlock, Truncate, Highlight, ScrollToTop, ThemeSwitcher, VisuallyHidden, StepperForm |
+| **Charts** | 11 | BarChart, HorizontalBarChart, LineChart, MultiLineChart, AreaChart, DonutChart, PieChart, Sparkline, ProgressRing, RadarChart, Heatmap |
+| **Pages** | 10 | SignIn, SignUp, ForgotPassword, Landing, AdminDashboard, SuperAdminDashboard, SearchDashboard, UserProfile, NavbarDark, DashboardSidebar |
+
+<br/>
+
+<div align="center">
+<img src="https://capsule-render.vercel.app/api?type=rect&color=0:334155,100:0f172a&height=2" width="100%" />
+</div>
+
+## 103 3D Components (ThreeUI)
+
+<div align="center">
+
+[![Typing SVG](https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=16&pause=1000&color=A855F7&center=true&vCenter=true&width=600&lines=forgejs+ui%3A3d;%E2%9C%93+103+Three.js+components+installed;%E2%9C%93+%2F3d+gallery+page+ready;%E2%9C%93+GPU-optimized+with+IntersectionObserver)](https://git.io/typing-svg)
+
+</div>
+
+Install **103 interactive Three.js components** with one command. Opt-in, not default — keeps your scaffold lightweight.
+
+```bash
+forgejs ui:3d
+```
+
+| Category | Count | Examples |
+|:---|:---:|:---|
+| **Backgrounds** | 25 | ConstellationField, WarpField, DotMatrix, CRT, LiquidForm, Ribbons |
+| **Buttons** | 17 | ShaderButtons, CircleButtons, RectangleButtons, SkeuomorphicToggle |
+| **Effects** | 16 | PortalField, LaserCollection, StructureFlow, TypographyVortex |
+| **CTAs** | 9 | LumenCta, EditorialIntro, NewsletterFooter |
+| **Typography** | 8 | TextAnimationCollection, 3D kinetic text effects |
+| **Scenes** | 28 | BookshelfScene, TempleNight, GlobeCollection, Gallery |
 
 ```tsx
 import { ConstellationField } from "@designcodeio/threeui/components/ConstellationField";
-import { BookshelfScene } from "@designcodeio/threeui/components/BookshelfScene";
-import { ShaderButtons } from "@designcodeio/threeui/components/ShaderButtons";
 
-function MyPage() {
+function Hero() {
   return (
-    <div style={{ width: "100%", height: "400px" }}>
+    <div style={{ width: "100%", height: "100vh" }}>
       <ConstellationField />
     </div>
   );
 }
 ```
 
-<div align="center">
-
-<img src="https://capsule-render.vercel.app/api?type=rect&color=0:334155,100:0f172a&height=6&animation=fadeIn" width="100%" alt="" />
-
-</div>
-
 <br/>
+
+<div align="center">
+<img src="https://capsule-render.vercel.app/api?type=rect&color=0:0f172a,100:334155&height=2" width="100%" />
+</div>
 
 ## Visual Database Designer
 
-Every scaffolded project includes a **Visual Database Designer** at `/dev/database` — a browser-based ERD tool for designing your database schema.
+Every project includes a **browser-based ERD tool** at `/dev/database`:
 
-**Features:**
-- **Three tabs**: Add Table (visual form), SQL Editor (paste/write SQL), ERD (entity-relationship diagram)
-- **SQL import**: Paste `CREATE TABLE` statements and tables are created automatically
-- **SQL export**: Export your schema as SQL ready for migrations
-- **Visual table editing**: Add/edit columns, set types, mark primary keys, nullable, unique, defaults
-- **Relation management**: Create one-to-one, one-to-many, and many-to-many relationships
-- **Auto-layout ERD**: Tables arranged in a grid with orthogonal relation lines
-- **Drag-and-drop**: Move tables around the ERD canvas
-- **Color-coded relations**: Indigo for one-to-one, sky blue for one-to-many, purple for many-to-many
-- **Scroll and zoom**: Navigate large schemas with smooth scrolling
-
-<div align="center">
-
-<img src="https://capsule-render.vercel.app/api?type=rect&color=0:334155,100:0f172a&height=6&animation=fadeIn" width="100%" alt="" />
-
-</div>
+- **Add Table** — Create tables visually (column names, types, PK, nullable, unique, defaults)
+- **SQL Editor** — Paste `CREATE TABLE` SQL and tables auto-generate
+- **ERD View** — Drag-and-drop entity-relationship diagram with orthogonal lines
+- **Relations** — One-to-one (indigo), one-to-many (sky blue), many-to-many (purple)
+- **Export SQL** — Export your schema as migration-ready SQL
 
 <br/>
 
-## Built-in documentation
-
-Every scaffolded project ships with a **full documentation page** at `/docs` — styled with sidebar navigation, covering:
-
-- **Getting Started** — Installation, project structure, configuration
-- **Routing** — Route definitions, middleware, grouping, API versioning
-- **Controllers** — CRUD patterns, request handling, response formats
-- **Models** — Knex/Mongoose models, relations, query builders
-- **Database** — Migrations, seeders, factories, raw queries
-- **Authentication** — Session/JWT setup, guards, RBAC, SSO
-- **Middleware** — Built-in middleware, custom middleware, ordering
-- **Services** — Mail, cache, storage, queue, events
-- **UI Components** — Component catalog with install commands
-- **Dev Tools** — Database Designer, API docs, component gallery
-
 <div align="center">
-
-<img src="https://capsule-render.vercel.app/api?type=rect&color=0:0f172a,100:334155&height=6&animation=fadeIn" width="100%" alt="" />
-
+<img src="https://capsule-render.vercel.app/api?type=rect&color=0:334155,100:0f172a&height=2" width="100%" />
 </div>
 
-<br/>
-
-## Pick your database
+## Pick Your Database
 
 ```bash
-forgejs new my-app --db postgres   # SQL, via Knex
-forgejs new my-app --db mysql      # SQL, via Knex
-forgejs new my-app --db sqlite     # SQL, via Knex — zero external server
-forgejs new my-app --db mongodb    # NoSQL, via Mongoose
-forgejs new my-app --db none       # wire up your own later
+forgejs new my-app --db postgres   # SQL via Knex
+forgejs new my-app --db mysql      # SQL via Knex
+forgejs new my-app --db sqlite     # SQL via Knex (zero external server)
+forgejs new my-app --db mongodb    # NoSQL via Mongoose
+forgejs new my-app --db none       # Wire up your own later
 ```
-
-`make:model <Name>` always generates the right shape for the chosen driver:
 
 ```mermaid
 flowchart LR
     A["forgejs make:model Post"] --> B{Project driver?}
     B -- postgres / mysql / sqlite --> C["Knex query-builder model"]
     B -- mongodb --> D["Mongoose schema + model"]
-    B -- none --> E["Plain stub, wire up later"]
+    B -- none --> E["Plain stub"]
 ```
 
 <br/>
+
+<div align="center">
+<img src="https://capsule-render.vercel.app/api?type=rect&color=0:0f172a,100:334155&height=2" width="100%" />
+</div>
 
 ## Architecture
 
 ```mermaid
 flowchart TB
-    CLI["forgejs CLI"] -->|new| Project
-    subgraph Project["Generated project (one npm workspace)"]
-        API["apps/api — Fastify\nHttp/Controllers · Middleware · Models · Services\nEvents/Listeners · Jobs · Policies\nroutes · database · storage"]
-        WEB["apps/web — React + Vite + Tailwind\ncomponents/ui · pages · layouts\n103 ThreeUI 3D components\nVisual Database Designer"]
+    CLI["forgejs CLI (29 commands)"] -->|new| Project
+    subgraph Project["Generated project (npm workspace)"]
+        API["apps/api — Fastify<br/>Controllers, Middleware, Models<br/>Services, Events, Jobs, Policies<br/>Routes, Database, Storage"]
+        WEB["apps/web — React + Vite + Tailwind<br/>116 UI Components, 10 Page Templates<br/>Visual DB Designer, Documentation<br/>103 3D Components (opt-in)"]
     end
-    CLI -->|make:*| API
-    CLI -->|ui:add / ui:remove| WEB
+    CLI -->|"make:*"| API
+    CLI -->|"ui:add / ui:3d"| WEB
     API <-->|"/api/*"| WEB
 ```
 
 <br/>
 
-## Build a resource, start to finish
+<div align="center">
+<img src="https://capsule-render.vercel.app/api?type=rect&color=0:334155,100:0f172a&height=2" width="100%" />
+</div>
 
-A worked example - scaffolding a blog, then adding a `Post` resource end to end: model,
-controller, route, test, migration, and a real request against it.
+## What's Included
+
+<details>
+<summary><b>Authentication & Security</b></summary>
+
+- JWT or session-based auth (chosen at setup)
+- Argon2id password hashing (timing-safe, enumeration-resistant)
+- CSRF protection on every mutating route
+- RBAC with `requireRole` / `requirePermission`
+- Audit logging on sensitive actions
+- Refresh-token revocation on logout
+- SSO via OIDC (Authorization Code + PKCE)
+- Helmet security headers
+- Rate limiting
+- Allowlisted CORS origin (required in production)
+- Schema validation on all inputs
+
+</details>
+
+<details>
+<summary><b>Supply-Chain & CI/CD</b></summary>
+
+- CI fails on high/critical vulnerability in production deps
+- CycloneDX SBOM on every CI run
+- CodeQL static analysis (push/PR/weekly)
+- Dependabot for npm + GitHub Actions
+- Husky pre-commit hooks (typecheck + tests)
+- Docker + Docker Compose included
+- GitHub Actions workflows pre-configured
+
+</details>
+
+<details>
+<summary><b>Observability</b></summary>
+
+- Prometheus metrics at `/metrics`
+- OpenTelemetry distributed tracing (OTLP)
+- Sentry-style error tracking
+- All inert until configured (zero-config to enable)
+
+</details>
+
+<details>
+<summary><b>App-Layer Building Blocks</b></summary>
+
+- BullMQ + Redis job queue (retries, backoff, dead-letter)
+- In-process event/listener system
+- Authorization policies with `Gate.authorize()`
+- Redis-backed cache
+- Mail service (log driver for dev, SMTP for production)
+- Local file storage (path-traversal-safe)
+
+</details>
+
+<details>
+<summary><b>Built-in Pages</b></summary>
+
+| Page | URL | Description |
+|---|---|---|
+| Home | `/` | Project dashboard with quick links |
+| Documentation | `/docs` | Full framework guide (Laravel-style sidebar) |
+| Component Gallery | `/components` | Live previews of all 116 UI components |
+| Database Designer | `/dev/database` | Visual ERD with SQL editor |
+| API Docs | `:4000/docs` | Auto-generated Swagger/OpenAPI |
+| 3D Gallery | `/3d` | 103 ThreeUI components (after `ui:3d`) |
+
+</details>
+
+<br/>
+
+<div align="center">
+<img src="https://capsule-render.vercel.app/api?type=rect&color=0:0f172a,100:334155&height=2" width="100%" />
+</div>
+
+## Build a Resource (Full Walkthrough)
+
+<div align="center">
+
+[![Typing SVG](https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=15&duration=2000&pause=500&color=22C55E&center=true&vCenter=true&width=600&lines=forgejs+make%3Amodel+Post;forgejs+make%3Amigration+create_posts_table;forgejs+make%3Acontroller+Post;forgejs+make%3Aroute+posts+--controller+Post;forgejs+make%3Atest+Post;forgejs+db%3Amigrate;forgejs+dev)](https://git.io/typing-svg)
+
+</div>
 
 ```bash
 npx @sahan_chamod/forgejs new blog --db sqlite --auth jwt
-cd blog
-npm install
+cd blog && npm install
 
-forgejs make:model Post                    # apps/api/src/app/Models/Post.ts (Knex query-builder model)
-forgejs make:migration posts               # apps/api/src/database/migrations/<ts>_posts.cjs, table "posts"
-forgejs make:controller Post               # apps/api/src/app/Http/Controllers/Api/V1/PostController.ts
-forgejs make:route posts --controller Post # apps/api/src/routes/posts.ts, auto-registered in routes/index.ts
-forgejs make:test Post                     # apps/api/tests/Feature/Post.test.ts
-```
+forgejs make:model Post                     # Knex query-builder model
+forgejs make:migration create_posts_table   # Timestamped migration file
+forgejs make:controller Post                # Full CRUD controller
+forgejs make:route posts --controller Post  # Auto-registered route
+forgejs make:request CreatePost             # Validation schema
+forgejs make:test Post                      # Feature test with stubs
 
-`make:controller` generates a real, runnable CRUD skeleton - not an empty stub - with the
-right HTTP shape already in place, so `forgejs dev` and the generated test both work
-immediately, before you've written a single line of your own:
+forgejs db:migrate                          # Apply the migration
+forgejs dev                                 # Start API + web
 
-```ts
-export class PostController {
-  async index(request, reply) { return reply.send({ data: [] }); }               // GET  /api/posts
-  async show(request, reply)  { return reply.send({ data: { id } }); }           // GET  /api/posts/:id
-  async store(request, reply) { return reply.code(201).send({ data: request.body }); } // POST /api/posts
-  async update(request, reply){ return reply.send({ data: { id, ...body } }); }  // PUT  /api/posts/:id
-  async destroy(request, reply){ return reply.code(204).send(); }                // DELETE /api/posts/:id
-}
-```
-
-`make:route` always registers under the `/api` prefix. Fill in the migration's columns,
-write the matching fields on the model, replace each controller method's body with real
-`Post` queries, run the migration, then hit it:
-
-```bash
-forgejs db:migrate
-forgejs dev
-
+# Test it immediately:
 curl -X POST http://localhost:4000/api/posts \
   -H "Content-Type: application/json" \
-  -d '{"title": "Hello", "body": "First post"}'
-# -> 201 {"data":{"title":"Hello","body":"First post"}}
-
-curl http://localhost:4000/api/posts
-# -> 200 {"data":[]}   (until the controller is wired to the model's real query)
+  -d '{"title":"Hello","body":"First post"}'
+# -> 201 Created
 ```
-
-`forgejs make:test Post` already generated `apps/api/tests/Feature/Post.test.ts` with a
-QA checklist and runnable stubs for this exact flow - happy path, validation, 404s, and
-two `it.todo()` auth placeholders - so there's a test file to fill in, not a blank page.
-Husky's pre-commit hook (wired in automatically by `forgejs new`) runs `apps/api`'s test
-suite and type-checks before every commit, so a broken `Post` controller never reaches
-`git push` in the first place.
 
 <br/>
 
-## Environment variables
+<div align="center">
+<img src="https://capsule-render.vercel.app/api?type=rect&color=0:334155,100:0f172a&height=2" width="100%" />
+</div>
 
-Every variable below lives in `apps/api/.env.example` once its feature is wired in -
-`forgejs new` only writes the block for what you actually chose (`--db`, `--auth`); copy
-it to `.env` and fill in real values before deploying. `forgejs audit` checks the
-security-relevant ones (secrets still on their default, missing `CORS_ORIGIN`, an exposed
-Redis port) against exactly this list.
-
-| Variable | Default | Notes |
-|---|---|---|
-| `PORT` | `4000` | |
-| `HOST` | `0.0.0.0` | |
-| `NODE_ENV` | `development` | Set to `production` to flip every production-only gate below. |
-| `CORS_ORIGIN` | *(unset)* | Comma-separated allowed origins. **Required in production** - `cors.ts` throws on boot without it. |
-| `REDIS_URL` | `redis://localhost:6379` | Backs the job queue, the cache, and (once enabled) the session store. |
-| `MAIL_DRIVER` | `log` | `log` prints to stdout (redacted in production); `smtp` sends for real. |
-| `MAIL_FROM` / `SMTP_HOST` / `SMTP_PORT` / `SMTP_SECURE` / `SMTP_USER` / `SMTP_PASS` | — | Only read when `MAIL_DRIVER=smtp`. |
-| `SENTRY_DSN` | *(unset)* | Error tracking - inert until set, zero config otherwise. |
-| `OTEL_EXPORTER_OTLP_ENDPOINT` / `OTEL_SERVICE_NAME` | *(unset)* / `<app>-api` | Point the endpoint at an OTLP collector (Jaeger, Tempo, Honeycomb, ...) to enable tracing. |
-| `API_DOCS_ENABLED` | `false` | Set `true` to keep Swagger UI reachable at `/docs` in production. |
-
-**Database** (one block, chosen by `--db` at scaffold time):
-
-| Driver | Variables | Default |
-|---|---|---|
-| `postgres` | `DATABASE_URL` or `DB_HOST`/`DB_PORT`/`DB_USER`/`DB_PASSWORD`/`DB_NAME` | `postgres://postgres:postgres@localhost:5432/<app>` |
-| `mysql` | same shape as postgres | `mysql://root:@localhost:3306/<app>` |
-| `sqlite` | `DATABASE_URL` (a file path) | `./<app>.sqlite3` |
-| `mongodb` | `MONGODB_URI` | `mongodb://localhost:27017/<app>` |
-
-**Auth** (one block, chosen by `--auth`):
-
-| Strategy | Variables | Notes |
-|---|---|---|
-| `session` | `SESSION_SECRET`, `SESSION_MAX_AGE_MS` | `SESSION_SECRET` ships with an insecure dev default - `forgejs audit` fails if it's still set in production. |
-| `jwt` | `JWT_SECRET`, `JWT_ACCESS_TOKEN_TTL`, `JWT_REFRESH_TOKEN_TTL`, `JWT_REFRESH_COOKIE_NAME`, `JWT_REFRESH_COOKIE_MAX_AGE_SEC` | Same dev-default rule applies to `JWT_SECRET`. |
-| both | `OIDC_ISSUER_URL`, `OIDC_CLIENT_ID`, `OIDC_CLIENT_SECRET`, `OIDC_REDIRECT_URI`, `OIDC_SCOPES`, `FRONTEND_URL` | SSO - leave `OIDC_ISSUER_URL` unset to disable "Continue with SSO" entirely. |
-
-<br/>
-
-## Project structure
-
-The CLI's own repo:
-
-```
-packages/
-  cli/
-    src/               CLI source (TypeScript)
-    templates/
-      project/         the scaffold forgejs new copies (apps/api + apps/web)
-      db-drivers/      per-driver config/database.ts, knexfile.cjs, deps, env vars
-      components/      the 116 prebuilt Tailwind components + registry.json
-      scripts/         helper scripts shipped with the CLI (seeder runner)
-    tests/
-      unit/            template-patching logic, generators, assertSafeName
-      integration/     scaffold -> install -> type-check -> boot, per --db/--auth combo
-```
-
-What `forgejs new my-app --db postgres --auth jwt` actually writes:
+## Project Structure
 
 ```
 my-app/
-├── .git/                              # forgejs new runs git init for you
-├── .github/
-│   ├── dependabot.yml                 # npm + GitHub Actions, weekly
-│   └── workflows/
-│       ├── ci.yml                     # api/web build+test, dependency audit, SBOM
-│       └── codeql.yml                 # static analysis, push/PR/weekly
-├── .husky/
-│   └── pre-commit                     # typecheck + test before every commit
+├── .github/                    # CI/CD, Dependabot, CodeQL
+├── .husky/                     # Pre-commit hooks
 ├── apps/
-│   ├── api/                           # Fastify
-│   │   ├── .env.example
-│   │   ├── knexfile.cjs               # SQL drivers only
-│   │   ├── src/
-│   │   │   ├── app/
-│   │   │   │   ├── Actions/           # one-off use-case classes
-│   │   │   │   ├── DTOs/              # request/response shape types
-│   │   │   │   ├── Enums/             # shared enums/unions
-│   │   │   │   ├── Events/            # domain events (make:event)
-│   │   │   │   ├── Http/
-│   │   │   │   │   ├── Controllers/
-│   │   │   │   │   │   ├── Api/V1/    # make:controller output
-│   │   │   │   │   │   └── Auth/      # AuthController.ts (if --auth)
-│   │   │   │   │   ├── Middleware/     # Auth/Rbac/Logger
-│   │   │   │   │   ├── Requests/      # ajv validation schemas
-│   │   │   │   │   └── Resources/     # response transformers
-│   │   │   │   ├── Interfaces/        # shared contracts
-│   │   │   │   ├── Jobs/              # BullMQ jobs (make:job)
-│   │   │   │   ├── Listeners/         # event listeners (make:listener)
-│   │   │   │   ├── Models/            # Knex or Mongoose (make:model)
-│   │   │   │   ├── Notifications/     # mail/SMS/push classes
-│   │   │   │   ├── Observers/         # model lifecycle hooks
-│   │   │   │   ├── Policies/          # authorization policies
-│   │   │   │   ├── Repositories/      # data-access layer
-│   │   │   │   ├── Rules/             # reusable validators
-│   │   │   │   └── Services/          # Gate, Mailer, Storage, etc.
-│   │   │   ├── config/                # app, auth, database, oidc, rbac
-│   │   │   ├── database/
-│   │   │   │   ├── migrations/        # make:migration (SQL)
-│   │   │   │   ├── seeders/           # make:seeder
-│   │   │   │   └── factories/
-│   │   │   ├── observability/         # Sentry, OpenTelemetry
-│   │   │   ├── plugins/               # cors, security, errorHandler, queue, cache, docs, metrics, events, auth, storage
-│   │   │   ├── routes/                # health, auth, oidc, index.ts
-│   │   │   ├── types/
-│   │   │   ├── app.ts                 # builds Fastify instance
-│   │   │   └── server.ts              # connects DB, starts listening
-│   │   ├── storage/app/               # local file storage
-│   │   └── tests/
-│   │       ├── Feature/               # make:test output
-│   │       └── Unit/
-│   └── web/                           # React + Vite + Tailwind
-│       ├── public/
-│       ├── src/
-│       │   ├── components/ui/         # ui:add output lands here
-│       │   ├── hooks/                 # useApi.ts
-│       │   ├── layouts/               # MainLayout.tsx
-│       │   ├── lib/                   # cn() helper; auth-client.ts
-│       │   ├── pages/
-│       │   │   ├── Home.tsx           # Project dashboard
-│       │   │   ├── Docs.tsx           # Full documentation page
-│       │   │   ├── ThreeUI.tsx        # 3D components gallery
-│       │   │   ├── DatabaseDesigner.tsx # Visual ERD tool
-│       │   │   └── NotFound.tsx
-│       │   ├── App.tsx                # routes
-│       │   └── main.tsx
-│       ├── index.html
-│       └── vite.config.ts / tailwind.config.js
-├── docker/
-├── docs/
-├── scripts/
-├── compose.yaml                       # Postgres/MySQL/MongoDB/Redis
-├── Dockerfile                         # multi-stage
-├── forgejs.config.json                # { name, database, auth }
-├── .gitignore / .dockerignore
-├── package.json                       # npm workspaces root
-└── README.md                          # project-specific getting-started
+│   ├── api/                    # Fastify backend
+│   │   └── src/
+│   │       ├── app/
+│   │       │   ├── Http/
+│   │       │   │   ├── Controllers/   # make:controller
+│   │       │   │   ├── Middleware/     # make:middleware
+│   │       │   │   └── Requests/      # make:request
+│   │       │   ├── Models/            # make:model
+│   │       │   ├── Services/          # make:service
+│   │       │   ├── Events/            # make:event
+│   │       │   ├── Listeners/         # make:listener
+│   │       │   ├── Jobs/              # make:job
+│   │       │   └── Policies/          # make:policy
+│   │       ├── config/                # App, DB, auth config
+│   │       ├── database/              # Migrations, seeders
+│   │       ├── plugins/               # Fastify plugins
+│   │       ├── routes/                # make:route
+│   │       └── observability/         # Metrics, tracing
+│   └── web/                    # React + Vite + Tailwind
+│       └── src/
+│           ├── components/ui/         # ui:add output
+│           ├── pages/                 # Home, Docs, Components, DB Designer
+│           ├── hooks/                 # Custom hooks
+│           └── layouts/               # Page layouts
+├── compose.yaml                # Docker Compose for DB
+├── Dockerfile                  # Production container
+└── forgejs.config.json         # CLI configuration
 ```
 
 <br/>
 
-## Developing the CLI
+<div align="center">
+<img src="https://capsule-render.vercel.app/api?type=rect&color=0:0f172a,100:334155&height=2" width="100%" />
+</div>
 
-```bash
-cd packages/cli
-npm install
-npm run build        # tsup -> dist/index.js
-node bin/forgejs.cjs --help
+## Environment Variables
 
-npm test                  # unit tests
-npm run test:integration  # scaffolds a real project per --db/--auth combo
-```
+<details>
+<summary><b>Core</b></summary>
 
-CI (`.github/workflows/cli-tests.yml`) runs both on every push: the integration job is a 5 x 3 matrix over every `--db`/`--auth` combination, each in its own job with real Postgres/MySQL/MongoDB service containers where the driver needs one.
+| Variable | Default | Notes |
+|---|---|---|
+| `PORT` | `4000` | API server port |
+| `HOST` | `0.0.0.0` | API server host |
+| `NODE_ENV` | `development` | `production` enables all security gates |
+| `CORS_ORIGIN` | *(unset)* | **Required in production** |
+| `REDIS_URL` | `redis://localhost:6379` | Queue, cache, sessions |
+
+</details>
+
+<details>
+<summary><b>Database</b></summary>
+
+| Driver | Variable | Default |
+|---|---|---|
+| postgres | `DATABASE_URL` | `postgres://postgres:postgres@localhost:5432/<app>` |
+| mysql | `DATABASE_URL` | `mysql://root:@localhost:3306/<app>` |
+| sqlite | `DATABASE_URL` | `./<app>.sqlite3` |
+| mongodb | `MONGODB_URI` | `mongodb://localhost:27017/<app>` |
+
+</details>
+
+<details>
+<summary><b>Auth</b></summary>
+
+| Strategy | Variables |
+|---|---|
+| session | `SESSION_SECRET`, `SESSION_MAX_AGE_MS` |
+| jwt | `JWT_SECRET`, `JWT_ACCESS_TOKEN_TTL`, `JWT_REFRESH_TOKEN_TTL` |
+| SSO | `OIDC_ISSUER_URL`, `OIDC_CLIENT_ID`, `OIDC_CLIENT_SECRET` |
+
+</details>
+
+<details>
+<summary><b>Observability</b></summary>
+
+| Variable | Notes |
+|---|---|
+| `SENTRY_DSN` | Error tracking (inert until set) |
+| `OTEL_EXPORTER_OTLP_ENDPOINT` | Distributed tracing endpoint |
+| `API_DOCS_ENABLED` | Keep Swagger in production |
+
+</details>
+
+<br/>
 
 <div align="center">
+<img src="https://capsule-render.vercel.app/api?type=rect&color=0:334155,100:0f172a&height=2" width="100%" />
+</div>
 
-<img src="https://capsule-render.vercel.app/api?type=rect&color=0:0f172a,100:334155&height=6&animation=fadeIn" width="100%" alt="" />
+## FAQ
 
+<details>
+<summary><b><code>forgejs</code> command not found on Windows</b></summary>
+
+Update to the latest version: `npm install -g @sahan_chamod/forgejs@latest`. Or use `npx @sahan_chamod/forgejs` which always works.
+</details>
+
+<details>
+<summary><b>Some 3D components show "Preview unavailable"</b></summary>
+
+Some ThreeUI components are iframe-based and need runtime assets. Canvas-based components render live previews. All 103 work when imported into your pages.
+</details>
+
+<details>
+<summary><b>Can I rename <code>apps/api</code> or <code>apps/web</code>?</b></summary>
+
+The CLI generators and path aliases assume the default layout. Renaming is unsupported.
+</details>
+
+<details>
+<summary><b>Does <code>forgejs new</code> overwrite existing directories?</b></summary>
+
+No. It refuses and exits non-zero if the target directory exists.
+</details>
+
+<details>
+<summary><b><code>forgejs dev</code> only starts the API</b></summary>
+
+The project was scaffolded with `--api-only`. Run `forgejs info` to check.
+</details>
+
+<br/>
+
+<div align="center">
+<img src="https://capsule-render.vercel.app/api?type=rect&color=0:0f172a,100:334155&height=2" width="100%" />
 </div>
 
 <br/>
 
-## Command reference & usage
-
 <div align="center">
 
-[![Typing SVG](https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=18&pause=1000&color=38BDF8&center=true&vCenter=true&width=700&lines=forgejs+make%3Acontroller+Post;forgejs+make%3Amodel+Post;forgejs+make%3Aroute+posts+--controller+Post;forgejs+make%3Atest+Post;forgejs+audit)](https://git.io/typing-svg)
-
-</div>
-
-Run `forgejs <command> --help` for any command's own help text. Every `make:*` and
-`new` name is sanitized (letters, digits, spaces, `-`, `_` only) - no path separators,
-quotes, or shell/code metacharacters.
-
-### Scaffolding
-
-```bash
-forgejs new <app-name> [options]
-  --db <driver>      postgres | mysql | sqlite | mongodb | none   (prompted if omitted)
-  --auth <strategy>  none | session | jwt                         (prompted if omitted)
-  --api-only         scaffold only the backend API - no apps/web
-  --no-install       skip npm install
-
-forgejs new my-app --db postgres --auth jwt
-forgejs new my-app --db sqlite --auth session
-forgejs new my-app --db none --no-install
-forgejs new my-api --db postgres --auth jwt --api-only
-
-forgejs dev    # runs API (:4000) and web (:5173) together, color-coded logs
-forgejs info   # show DB driver, auth strategy, installed UI components
-```
-
-### Code generators
-
-```bash
-forgejs make:controller <Name>                       # apps/api/src/app/Http/Controllers/Api/V1
-forgejs make:middleware <Name>                        # apps/api/src/app/Http/Middleware
-forgejs make:model <Name>                             # Knex model (SQL) or Mongoose schema (MongoDB)
-forgejs make:service <Name>                           # apps/api/src/app/Services
-forgejs make:request <Name>                           # a route validation schema (ajv)
-forgejs make:job <Name>                               # a background job
-forgejs make:event <Name>                             # a domain event
-forgejs make:listener <Name> -e, --on <Event>         # wired to an event
-forgejs make:policy <Name>                            # an authorization policy
-forgejs make:route <name> [-c, --controller <Name>]  # auto-registered route
-forgejs make:migration <name>                         # a Knex migration (SQL only)
-forgejs make:seeder <Name>                            # a seeder
-forgejs make:test <Name>                              # QA-friendly Feature test
-```
-
-### Auth & RBAC
-
-```bash
-forgejs make:auth <session|jwt>              # add/replace auth strategy
-forgejs make:auth-pages                      # SignUp/SignIn pages
-forgejs user:role <email> <role>             # grant an RBAC role
-```
-
-### Database
-
-```bash
-forgejs db:migrate              # run pending Knex migrations (SQL)
-forgejs db:rollback             # roll back the last batch
-forgejs db:seed [name]          # run all seeders, or one by name
-```
-
-### UI components
-
-```bash
-forgejs ui:list                           # browse all 116 prebuilt components
-forgejs ui:add <names...>                 # install one or more
-forgejs ui:add navbar sidebar button card modal
-forgejs ui:add signin signup landing admindashboard   # page templates
-forgejs ui:remove <names...>              # remove installed components
-
-forgejs ui:add toaster                    # global toast notifications
-forgejs ui:mui                            # opt in to Material UI
-```
-
-### Security & GitHub
-
-```bash
-forgejs audit                             # production-readiness scorecard
-forgejs gh:protect [options]              # lock down the repo on GitHub
-  --branch <name>      defaults to repo's default branch
-  --checks <names...>  required status checks
-  --reviews <count>    required approving reviews (default: 1)
-  --dry-run            preview without changing anything
-  -y, --yes            skip confirmation prompt
-```
+[![Typing SVG](https://readme-typing-svg.demolab.com?font=Fira+Code&weight=700&size=22&duration=4000&pause=2000&color=94A3B8&center=true&vCenter=true&width=700&lines=Built+for+shipping+full-stack+apps+fast.;116+components.+103+3D+scenes.+29+commands.;MIT+licensed.+Star+it+if+it+saved+you+time+%E2%AD%90)](https://git.io/typing-svg)
 
 <br/>
 
-## FAQ / Troubleshooting
+<a href="https://www.npmjs.com/package/@sahan_chamod/forgejs">
+  <img src="https://img.shields.io/badge/Get_Started-npm_install-cb3837?style=for-the-badge&logo=npm&logoColor=white" alt="Get Started" />
+</a>
 
-**`forgejs` command not found on Windows after `npm install -g`.** Make sure you're using the latest version — older versions used an ESM bin entry that some Windows setups couldn't resolve. Update with `npm install -g @sahan_chamod/forgejs@latest`. Alternatively, use `npx @sahan_chamod/forgejs` which always works.
+<br/><br/>
 
-**`npm install` warns about blocked install scripts.** Some dependencies (native
-addons like `better-sqlite3`, or `esbuild`) run a postinstall script to fetch/compile a
-binary. If your environment restricts install scripts, that binary never gets built -
-run `npm install-scripts ls` to see what's blocked and approve what you actually need.
-
-**`forgejs dev` only starts the API, no web server.** Either this project was scaffolded
-with `--api-only` (expected - there's no `apps/web` to start), or `apps/web` was deleted
-some other way. `forgejs info` shows whether a project has a web app.
-
-**A scaffolded project's `.env.example` still has insecure defaults.** That's intentional
-for local dev - `forgejs audit` checks for and fails on these. Set real values in `.env`
-before deploying.
-
-**Some 3D components show "Preview unavailable" on the `/3d` page.** Some ThreeUI components are iframe-based and require runtime assets that aren't bundled by Vite. Canvas-based components (backgrounds, buttons, effects) render live previews directly. All 103 components work when imported into your own pages.
-
-**Can I rename `apps/api` or `apps/web`?** The CLI's generators and path aliases assume
-the default layout. Renaming is unsupported.
-
-**Does `forgejs new` overwrite an existing directory?** No - it refuses and exits
-non-zero if the target directory already exists.
-
-<br/>
-
-<div align="center">
-
-[![Typing SVG](https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=20&pause=1500&color=94A3B8&center=true&vCenter=true&width=600&lines=Made+for+building+full-stack+apps+fast.;MIT+licensed.+Star+it+if+it+saved+you+time+%E2%AD%90)](https://git.io/typing-svg)
-
-<img src="https://capsule-render.vercel.app/api?type=waving&color=0:334155,100:0f172a&height=120&section=footer&animation=fadeIn" width="100%" alt="footer" />
+<img src="https://capsule-render.vercel.app/api?type=waving&color=0:334155,50:1e3a5f,100:0f172a&height=150&section=footer&animation=twinkling" width="100%" alt="footer" />
 
 </div>

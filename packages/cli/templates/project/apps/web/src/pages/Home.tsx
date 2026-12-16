@@ -119,15 +119,6 @@ export default function Home() {
                 <p className="text-xs text-slate-500">Visual ERD, generate migrations & models</p>
               </div>
             </Link>
-            <Link to="/3d" className="group flex items-center gap-3 rounded-xl border border-slate-200 px-4 py-3 transition-colors hover:border-slate-300 hover:bg-slate-50">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" className="h-5 w-5 text-slate-400 group-hover:text-slate-700">
-                <path d="M12 2L2 7l10 5 10-5-10-5Z" /><path d="M2 17l10 5 10-5" /><path d="M2 12l10 5 10-5" strokeLinecap="round" strokeLinejoin="round" />
-              </svg>
-              <div>
-                <p className="text-sm font-semibold text-slate-900">3D Components</p>
-                <p className="text-xs text-slate-500">103 interactive Three.js components by ThreeUI</p>
-              </div>
-            </Link>
           </div>
         </div>
 

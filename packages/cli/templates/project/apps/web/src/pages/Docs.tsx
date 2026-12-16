@@ -35,6 +35,9 @@ const SIDEBAR = [
     group: "Frontend",
     items: [
       { id: "ui-components", label: "UI Components" },
+      { id: "page-templates", label: "Page Templates" },
+      { id: "3d-components", label: "3D Components" },
+      { id: "database-designer", label: "Database Designer" },
     ],
   },
   {
@@ -209,7 +212,10 @@ export default function Docs() {
                   {[
                     "Fastify API with TypeScript",
                     "React + Tailwind CSS frontend",
-                    "106 prebuilt UI components",
+                    "116 prebuilt UI components",
+                    "103 ThreeUI 3D components (opt-in)",
+                    "Visual Database Designer with ERD",
+                    "10 ready-made page templates",
                     "PostgreSQL / MySQL / SQLite / MongoDB",
                     "JWT or session authentication",
                     "RBAC & authorization policies",
@@ -757,7 +763,7 @@ async update(req: FastifyRequest, reply: FastifyReply) {
             <section id="ui-components" className="mt-10 scroll-mt-14">
               <h2 className="text-2xl font-bold text-slate-900">UI Components</h2>
               <p className="mt-2 text-sm leading-relaxed text-slate-500">
-                ForgeJS includes <span className="font-semibold text-slate-700">106</span> prebuilt, mobile-responsive UI components built with React and Tailwind CSS. Every component is zero-dependency — no external UI library required. When you install a component, its source code is copied directly into your project at <Ic>apps/web/src/components/ui/</Ic>, so you own it completely and can customize every pixel.
+                ForgeJS includes <span className="font-semibold text-slate-700">116</span> prebuilt, mobile-responsive UI components built with React and Tailwind CSS across 8 categories. Every component is zero-dependency — no external UI library required. When you install a component, its source code is copied directly into your project at <Ic>apps/web/src/components/ui/</Ic>, so you own it completely and can customize every pixel.
               </p>
               <div className="mt-3 rounded-xl border border-slate-200 text-sm">
                 <table className="w-full text-left">
@@ -771,6 +777,7 @@ async update(req: FastifyRequest, reply: FastifyReply) {
                       ["Data Display", "24", "Table, Avatar, Timeline, Calendar, KanbanColumn, PricingCard, FileTree"],
                       ["Utility", "9", "CopyButton, Kbd, CodeBlock, ThemeSwitcher, StepperForm, ScrollArea"],
                       ["Charts", "11", "BarChart, LineChart, AreaChart, DonutChart, PieChart, Heatmap, Sparkline"],
+                      ["Pages", "10", "SignIn, SignUp, Landing, AdminDashboard, SuperAdminDashboard, UserProfile"],
                     ].map(([cat, count, examples]) => (
                       <tr key={cat}>
                         <td className="px-4 py-1.5 font-medium text-slate-700">{cat}</td>
@@ -783,9 +790,123 @@ async update(req: FastifyRequest, reply: FastifyReply) {
               </div>
               <CodeBlock>{`forgejs ui:add navbar sidebar button card modal toast table
 forgejs ui:remove sidebar
-forgejs ui:list                    # Browse all 106 components with descriptions`}</CodeBlock>
+forgejs ui:list                    # Browse all 116 components with descriptions`}</CodeBlock>
               <p className="mt-3 text-sm text-slate-500">
                 Visit the <Link to="/components" className="font-semibold text-slate-700 underline hover:text-slate-900">Component Gallery</Link> for live visual previews of every component with copy-paste install commands.
+              </p>
+            </section>
+
+            {/* ───── Page Templates ───── */}
+            <section id="page-templates" className="mt-10 scroll-mt-14">
+              <h2 className="text-2xl font-bold text-slate-900">Page Templates</h2>
+              <p className="mt-2 text-sm leading-relaxed text-slate-500">
+                ForgeJS includes <span className="font-semibold text-slate-700">10 ready-made page templates</span> — full-page layouts for common app screens. Each template is a complete, styled React component with responsive design that you can install and customize.
+              </p>
+              <div className="mt-3 rounded-xl border border-slate-200 text-sm">
+                <table className="w-full text-left">
+                  <thead className="bg-slate-50"><tr><th className="px-4 py-2 font-semibold text-slate-700">Template</th><th className="px-4 py-2 font-semibold text-slate-700">Description</th></tr></thead>
+                  <tbody className="divide-y divide-slate-100">
+                    {[
+                      ["signin", "Sign-in page with email/password form, social login buttons, remember me"],
+                      ["signup", "Registration page with name, email, password, confirm password fields"],
+                      ["forgotpassword", "Password reset request page with email input and instructions"],
+                      ["landing", "Marketing landing page with hero, features, pricing, and CTA sections"],
+                      ["admindashboard", "Admin panel with stats cards, charts, recent activity, and quick actions"],
+                      ["superadmindashboard", "Extended admin with user management, system health, and audit logs"],
+                      ["searchdashboard", "Search interface with filters, results list, and pagination"],
+                      ["userprofile", "User profile page with avatar, details, settings, and activity history"],
+                      ["navbardark", "Dark-themed navigation bar with logo, links, search, and user menu"],
+                      ["dashboardsidebar", "Collapsible sidebar with icons, nested menu, and active state"],
+                    ].map(([name, desc]) => (
+                      <tr key={name}><td className="px-4 py-1.5 font-mono text-xs text-slate-700">{name}</td><td className="px-4 py-1.5 text-slate-500">{desc}</td></tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+              <CodeBlock>{`forgejs ui:add signin signup landing admindashboard
+forgejs ui:add userprofile navbardark dashboardsidebar`}</CodeBlock>
+              <InfoBox type="tip">Page templates are installed the same way as UI components — with <Ic>forgejs ui:add</Ic>. They land in <Ic>apps/web/src/components/ui/</Ic> and you can move them to <Ic>pages/</Ic> and wire them into your router.</InfoBox>
+            </section>
+
+            {/* ───── 3D Components ───── */}
+            <section id="3d-components" className="mt-10 scroll-mt-14">
+              <h2 className="text-2xl font-bold text-slate-900">3D Components (ThreeUI)</h2>
+              <p className="mt-2 text-sm leading-relaxed text-slate-500">
+                ForgeJS supports <span className="font-semibold text-slate-700">103 interactive Three.js components</span> via <a href="https://threeui.com" target="_blank" rel="noreferrer" className="font-semibold text-slate-700 underline hover:text-slate-900">ThreeUI</a> — an opt-in library of WebGL backgrounds, 3D buttons, visual effects, animated typography, and full 3D scenes. Install with a single CLI command.
+              </p>
+              <CodeBlock>{`forgejs ui:3d`}</CodeBlock>
+              <p className="mt-3 text-sm text-slate-500">This command:</p>
+              <ul className="mt-1.5 ml-4 list-disc space-y-0.5 text-sm text-slate-500">
+                <li>Adds <Ic>@designcodeio/threeui</Ic> and <Ic>three</Ic> to your web app dependencies</li>
+                <li>Creates a <Ic>/3d</Ic> gallery page with live previews of all 103 components</li>
+                <li>Wires the route and styles into your app automatically</li>
+                <li>Runs <Ic>npm install</Ic> to fetch the packages</li>
+              </ul>
+              <h3 className="mt-4 text-sm font-semibold text-slate-900">Component categories</h3>
+              <div className="mt-2 rounded-xl border border-slate-200 text-sm">
+                <table className="w-full text-left">
+                  <thead className="bg-slate-50"><tr><th className="px-4 py-2 font-semibold text-slate-700">Category</th><th className="px-4 py-2 font-semibold text-slate-700">Count</th><th className="px-4 py-2 font-semibold text-slate-700">Examples</th></tr></thead>
+                  <tbody className="divide-y divide-slate-100">
+                    {[
+                      ["Backgrounds", "25", "ConstellationField, WarpField, DotMatrix, CRT, LiquidForm"],
+                      ["Buttons", "17", "ShaderButtons, CircleButtons, RectangleButtons, SkeuomorphicToggle"],
+                      ["Effects", "16", "PortalField, LaserCollection, StructureFlow, TypographyVortex"],
+                      ["CTAs", "9", "LumenCta, EditorialIntro, NewsletterFooter"],
+                      ["Typography", "8", "TextAnimationCollection, 3D kinetic text effects"],
+                      ["Scenes", "28", "BookshelfScene, TempleNight, GlobeCollection, Gallery"],
+                    ].map(([cat, count, examples]) => (
+                      <tr key={cat}><td className="px-4 py-1.5 font-medium text-slate-700">{cat}</td><td className="px-4 py-1.5 text-slate-500">{count}</td><td className="px-4 py-1.5 text-slate-500">{examples}</td></tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+              <h3 className="mt-4 text-sm font-semibold text-slate-900">Usage in your pages</h3>
+              <CodeBlock title="Using a 3D background">{`import { ConstellationField } from "@designcodeio/threeui/components/ConstellationField";
+
+function HeroSection() {
+  return (
+    <div className="relative h-screen">
+      <div className="absolute inset-0">
+        <ConstellationField />
+      </div>
+      <div className="relative z-10 flex items-center justify-center h-full">
+        <h1 className="text-5xl font-bold text-white">Welcome</h1>
+      </div>
+    </div>
+  );
+}`}</CodeBlock>
+              <InfoBox type="tip">The <Ic>/3d</Ic> gallery page uses IntersectionObserver to only mount components when visible on screen — keeping GPU usage minimal even with 103 components in the list.</InfoBox>
+            </section>
+
+            {/* ───── Database Designer ───── */}
+            <section id="database-designer" className="mt-10 scroll-mt-14">
+              <h2 className="text-2xl font-bold text-slate-900">Visual Database Designer</h2>
+              <p className="mt-2 text-sm leading-relaxed text-slate-500">
+                Every scaffolded project includes a <span className="font-semibold text-slate-700">Visual Database Designer</span> at <Ic>/dev/database</Ic> — a browser-based tool for designing your database schema visually without writing SQL by hand.
+              </p>
+              <h3 className="mt-4 text-sm font-semibold text-slate-900">Three tabs</h3>
+              <div className="mt-2 grid grid-cols-1 gap-3 sm:grid-cols-3">
+                <div className="rounded-xl border border-slate-200 p-4">
+                  <h4 className="font-semibold text-slate-900">Add Table</h4>
+                  <p className="mt-1.5 text-[13px] text-slate-500">Create tables visually. Set column names, types (VARCHAR, INT, TEXT, BOOLEAN, DATE, etc.), mark primary keys, nullable, unique, and default values.</p>
+                </div>
+                <div className="rounded-xl border border-slate-200 p-4">
+                  <h4 className="font-semibold text-slate-900">SQL Editor</h4>
+                  <p className="mt-1.5 text-[13px] text-slate-500">Paste <Ic>CREATE TABLE</Ic> SQL statements and tables are created automatically. Export your schema back to SQL for migrations.</p>
+                </div>
+                <div className="rounded-xl border border-slate-200 p-4">
+                  <h4 className="font-semibold text-slate-900">ERD</h4>
+                  <p className="mt-1.5 text-[13px] text-slate-500">Entity-relationship diagram with drag-and-drop tables, orthogonal relation lines, and a color-coded legend for relation types.</p>
+                </div>
+              </div>
+              <h3 className="mt-4 text-sm font-semibold text-slate-900">Relation types</h3>
+              <ul className="mt-1.5 ml-4 list-disc space-y-0.5 text-sm text-slate-500">
+                <li><span className="font-semibold text-indigo-600">One-to-One</span> — e.g. User has one Profile</li>
+                <li><span className="font-semibold text-sky-600">One-to-Many</span> — e.g. User has many Posts</li>
+                <li><span className="font-semibold text-purple-600">Many-to-Many</span> — e.g. Posts have many Tags</li>
+              </ul>
+              <p className="mt-3 text-sm text-slate-500">
+                Visit <Link to="/dev/database" className="font-semibold text-slate-700 underline hover:text-slate-900">/dev/database</Link> in your running app to start designing.
               </p>
             </section>
 
@@ -957,7 +1078,9 @@ REDIS_URL=redis://redis-host:6379`}</CodeBlock>
                   <tbody className="divide-y divide-slate-100">
                     <tr><td className="px-4 py-1.5 font-mono text-xs text-slate-700">forgejs ui:add &lt;names...&gt;</td><td className="px-4 py-1.5 text-slate-500">Install one or more UI components into your project</td></tr>
                     <tr><td className="px-4 py-1.5 font-mono text-xs text-slate-700">forgejs ui:remove &lt;names...&gt;</td><td className="px-4 py-1.5 text-slate-500">Remove installed UI components</td></tr>
-                    <tr><td className="px-4 py-1.5 font-mono text-xs text-slate-700">forgejs ui:list</td><td className="px-4 py-1.5 text-slate-500">List all 106 available components with descriptions</td></tr>
+                    <tr><td className="px-4 py-1.5 font-mono text-xs text-slate-700">forgejs ui:list</td><td className="px-4 py-1.5 text-slate-500">List all 116 available components with descriptions</td></tr>
+                    <tr><td className="px-4 py-1.5 font-mono text-xs text-slate-700">forgejs ui:3d</td><td className="px-4 py-1.5 text-slate-500">Install 103 ThreeUI 3D components + /3d gallery page</td></tr>
+                    <tr><td className="px-4 py-1.5 font-mono text-xs text-slate-700">forgejs ui:mui</td><td className="px-4 py-1.5 text-slate-500">Add Material UI support (ThemeProvider + CssBaseline)</td></tr>
                     <tr><td className="px-4 py-1.5 font-mono text-xs text-slate-700">forgejs audit</td><td className="px-4 py-1.5 text-slate-500">Run security and best-practice audit</td></tr>
                     <tr><td className="px-4 py-1.5 font-mono text-xs text-slate-700">forgejs gh:protect</td><td className="px-4 py-1.5 text-slate-500">Configure GitHub branch protection rules</td></tr>
                   </tbody>

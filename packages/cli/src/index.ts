@@ -14,6 +14,7 @@ import { registerAuthCommand } from "./commands/auth.js";
 import { registerAuditCommand } from "./commands/audit.js";
 import { registerGithubCommands } from "./commands/github.js";
 import { registerMuiCommand } from "./commands/mui.js";
+import { registerThreeUiCommand } from "./commands/threeui.js";
 
 const { version } = JSON.parse(fs.readFileSync(path.join(packageRoot, "package.json"), "utf8")) as { version: string };
 
@@ -34,6 +35,7 @@ registerInfoCommand(program);
 registerAuditCommand(program);
 registerGithubCommands(program);
 registerMuiCommand(program);
+registerThreeUiCommand(program);
 
 program.parseAsync(process.argv).catch((err) => {
   console.error(chalk.red("✗"), err instanceof Error ? err.message : err);
