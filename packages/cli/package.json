@@ -24,7 +24,7 @@
     "url": "https://github.com/sahachamod/Forgejs/issues"
   },
   "bin": {
-    "forgejs": "bin/forgejs.js"
+    "forgejs": "bin/forgejs.cjs"
   },
   "type": "module",
   "main": "dist/index.js",

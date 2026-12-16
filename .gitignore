@@ -6,3 +6,7 @@ build/
 *.log
 .DS_Store
 coverage/
+
+# Local test scaffolds
+packages/cli/forgejs/
+packages/cli/test-app/

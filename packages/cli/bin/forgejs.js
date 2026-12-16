@@ -1,2 +1,7 @@
 #!/usr/bin/env node
-import "../dist/index.js";
+
+async function main() {
+  await import("../dist/index.js");
+}
+
+main();

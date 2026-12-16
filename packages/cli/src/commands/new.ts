@@ -207,6 +207,21 @@ export function registerNewCommand(program: Command) {
         }
       }
 
+      // Create a working .env from .env.example so the app runs out of the box.
+      const envDirs = [targetDir, path.join(targetDir, "apps", "api"), path.join(targetDir, "apps", "web")];
+      let envCreated = false;
+      for (const dir of envDirs) {
+        const examplePath = path.join(dir, ".env.example");
+        const envPath = path.join(dir, ".env");
+        if (await fs.pathExists(examplePath)) {
+          await fs.copy(examplePath, envPath);
+          envCreated = true;
+        }
+      }
+      if (envCreated) {
+        log.success(".env created from .env.example (already gitignored — edit it with your real credentials before deploying).");
+      }
+
       const preCommitHook = path.join(targetDir, ".husky", "pre-commit");
       if (await fs.pathExists(preCommitHook)) {
         await fs.chmod(preCommitHook, 0o755);
