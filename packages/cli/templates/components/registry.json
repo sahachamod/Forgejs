@@ -118,14 +118,14 @@
   "visuallyhidden": { "title": "VisuallyHidden", "description": "Screen-reader-only text, hidden visually.", "file": "VisuallyHidden.tsx", "category": "utility" },
   "stepperform": { "title": "StepperForm", "description": "Multi-step form wizard with numbered progress and Back/Next.", "file": "StepperForm.tsx", "category": "utility" },
 
-  "signinpage": { "title": "SignInPage", "description": "Complete sign-in page with email/password, social login, forgot password link.", "file": "signin/SignInPage.tsx", "category": "pages" },
-  "signuppage": { "title": "SignUpPage", "description": "Full sign-up page with name, email, password, terms checkbox, and social auth.", "file": "signup/SignUpPage.tsx", "category": "pages" },
-  "forgotpasswordpage": { "title": "ForgotPasswordPage", "description": "Forgot password page with email form and success confirmation.", "file": "forgotpassword/ForgotPasswordPage.tsx", "category": "pages" },
-  "landingpage": { "title": "LandingPage", "description": "Complete landing page with hero, features grid, testimonials, pricing, and footer.", "file": "landing/LandingPage.tsx", "category": "pages" },
-  "admindashboard": { "title": "AdminDashboard", "description": "Admin dashboard with sidebar, stats cards, revenue chart, activity log, and users table.", "file": "admindashboard/AdminDashboard.tsx", "category": "pages" },
-  "superadmindashboard": { "title": "SuperAdminDashboard", "description": "Super admin dashboard with KPI cards, revenue trends, tenant management, and infrastructure monitoring.", "file": "superadmindashboard/SuperAdminDashboard.tsx", "category": "pages" },
-  "searchdashboard": { "title": "SearchDashboard", "description": "Search results page with filters, categories, list/grid view toggle, and sorting.", "file": "searchdashboard/SearchDashboard.tsx", "category": "pages" },
-  "userprofilepage": { "title": "UserProfilePage", "description": "User profile page with editable info, security settings, connected accounts, and notifications.", "file": "userprofile/UserProfilePage.tsx", "category": "pages" },
-  "navbardark": { "title": "NavbarDark", "description": "Dark-themed responsive navbar with logo, links, and mobile hamburger menu.", "file": "navbardark/NavbarDark.tsx", "category": "pages" },
-  "dashboardsidebar": { "title": "DashboardSidebar", "description": "Collapsible dashboard sidebar with nested menu, badges, user section, and expand/collapse.", "file": "dashboardsidebar/DashboardSidebar.tsx", "category": "pages" }
+  "signinpage": { "title": "SignInPage", "description": "Complete sign-in page with email/password, social login, forgot password link.", "file": "SignInPage.tsx", "category": "pages" },
+  "signuppage": { "title": "SignUpPage", "description": "Full sign-up page with name, email, password, terms checkbox, and social auth.", "file": "SignUpPage.tsx", "category": "pages" },
+  "forgotpasswordpage": { "title": "ForgotPasswordPage", "description": "Forgot password page with email form and success confirmation.", "file": "ForgotPasswordPage.tsx", "category": "pages" },
+  "landingpage": { "title": "LandingPage", "description": "Complete landing page with hero, features grid, testimonials, pricing, and footer.", "file": "LandingPage.tsx", "category": "pages" },
+  "admindashboard": { "title": "AdminDashboard", "description": "Admin dashboard with sidebar, stats cards, revenue chart, activity log, and users table.", "file": "AdminDashboard.tsx", "category": "pages" },
+  "superadmindashboard": { "title": "SuperAdminDashboard", "description": "Super admin dashboard with KPI cards, revenue trends, tenant management, and infrastructure monitoring.", "file": "SuperAdminDashboard.tsx", "category": "pages" },
+  "searchdashboard": { "title": "SearchDashboard", "description": "Search results page with filters, categories, list/grid view toggle, and sorting.", "file": "SearchDashboard.tsx", "category": "pages" },
+  "userprofilepage": { "title": "UserProfilePage", "description": "User profile page with editable info, security settings, connected accounts, and notifications.", "file": "UserProfilePage.tsx", "category": "pages" },
+  "navbardark": { "title": "NavbarDark", "description": "Dark-themed responsive navbar with logo, links, and mobile hamburger menu.", "file": "NavbarDark.tsx", "category": "pages" },
+  "dashboardsidebar": { "title": "DashboardSidebar", "description": "Collapsible dashboard sidebar with nested menu, badges, user section, and expand/collapse.", "file": "DashboardSidebar.tsx", "category": "pages" }
 }

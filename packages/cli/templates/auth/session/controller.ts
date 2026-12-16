@@ -92,6 +92,11 @@ export class AuthController {
    * except a redirect to the SPA.
    */
   async completeOidcLogin(user: { id: string }, request: FastifyRequest, reply: FastifyReply, redirectTo: string) {
+    const target = new URL(redirectTo);
+    const allowed = new Set((process.env.CORS_ORIGIN ?? "http://localhost:5173").split(",").map(o => new URL(o.trim()).origin));
+    if (!allowed.has(target.origin)) {
+      return reply.code(400).send({ message: "Redirect origin not in CORS_ORIGIN allowlist." });
+    }
     request.session.set("userId", user.id);
     await request.session.save();
     return reply.redirect(redirectTo);

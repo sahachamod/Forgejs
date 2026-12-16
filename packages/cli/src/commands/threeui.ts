@@ -90,7 +90,7 @@ export function registerThreeUiCommand(program: Command) {
       // 5. Run npm install
       log.info("Running npm install...");
       try {
-        await run("npm", ["install"], { cwd: root });
+        await run("npm", ["install"], root);
         log.success("Dependencies installed");
       } catch {
         log.warn("npm install failed — run it manually from your project root.");

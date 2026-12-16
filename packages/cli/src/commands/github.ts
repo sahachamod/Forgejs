@@ -65,6 +65,11 @@ export function registerGithubCommands(program: Command) {
       }
 
       const branch = opts.branch ?? repo.defaultBranch;
+      if (!/^[A-Za-z0-9._\/-]+$/.test(branch)) {
+        log.error(`Invalid branch name "${branch}" - only alphanumeric, ".", "_", "/" and "-" are allowed.`);
+        process.exitCode = 1;
+        return;
+      }
       const checks = opts.checks && opts.checks.length > 0 ? opts.checks : DEFAULT_CHECKS;
       const reviewCount = Number(opts.reviews) || 1;
 

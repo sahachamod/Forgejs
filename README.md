@@ -83,9 +83,9 @@ cd my-app && npm install && forgejs dev
 
 | | Feature | Description |
 |:---:|---|---|
-| **1** | One command, full stack | `forgejs new` scaffolds API + frontend + database + auth + CI/CD in seconds |
+| **1** | One command, full stack | `forgejs new` scaffolds API + frontend + database + auth + CI/CD + `.env` in seconds |
 | **2** | Laravel-style architecture | Controllers, Models, Services, Middleware, Events, Jobs, Policies |
-| **3** | 116 UI components | Mobile-responsive Tailwind components with live visual gallery |
+| **3** | 116 UI components | Mobile-responsive Tailwind components with live visual gallery and SaaS dashboards |
 | **4** | 103 3D components | Interactive Three.js scenes, backgrounds, buttons, effects (opt-in) |
 | **5** | Visual DB Designer | Browser-based ERD tool with SQL import/export at `/dev/database` |
 | **6** | 29 CLI commands | Generators for every layer of your app, not empty stubs |
@@ -227,7 +227,7 @@ forgejs user:role support@company.com moderator
 
 ```bash
 forgejs ui:list                            # Browse all 116 components with descriptions
-forgejs ui:add <names...>                  # Install one or more components
+forgejs ui:add <names...>                  # Install components (pages → src/pages/, UI → src/components/ui/)
 forgejs ui:remove <names...>              # Remove installed components
 forgejs ui:mui                             # Add Material UI (ThemeProvider + CssBaseline)
 forgejs ui:3d                              # Install 103 ThreeUI 3D components + gallery
@@ -255,10 +255,10 @@ forgejs ui:add table avatar calendar kanbancolumn pricingcard timeline
 # Charts (dependency-free SVG/CSS)
 forgejs ui:add barchart linechart areachart donutchart piechart heatmap sparkline
 
-# Page templates
-forgejs ui:add signin signup forgotpassword landing
+# Page templates (auto-installed to src/pages/)
+forgejs ui:add signinpage signuppage forgotpasswordpage landingpage
 forgejs ui:add admindashboard superadmindashboard searchdashboard
-forgejs ui:add userprofile navbardark dashboardsidebar
+forgejs ui:add userprofilepage navbardark dashboardsidebar
 
 # Remove components
 forgejs ui:remove sidebar modal
@@ -300,7 +300,7 @@ forgejs gh:protect --branch develop --reviews 2
 
 <div align="center">
 
-[![Typing SVG](https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=16&duration=2000&pause=600&color=F97316&center=true&vCenter=true&width=700&lines=forgejs+ui%3Aadd+navbar+sidebar+button+card;forgejs+ui%3Aadd+modal+commandpalette+drawer;forgejs+ui%3Aadd+table+calendar+pricingcard;forgejs+ui%3Aadd+signin+landing+admindashboard;forgejs+ui%3Aadd+barchart+linechart+heatmap)](https://git.io/typing-svg)
+[![Typing SVG](https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=16&duration=2000&pause=600&color=F97316&center=true&vCenter=true&width=700&lines=forgejs+ui%3Aadd+navbar+sidebar+button+card;forgejs+ui%3Aadd+modal+commandpalette+drawer;forgejs+ui%3Aadd+table+calendar+pricingcard;forgejs+ui%3Aadd+signinpage+landingpage+admindashboard;forgejs+ui%3Aadd+barchart+linechart+heatmap)](https://git.io/typing-svg)
 
 </div>
 

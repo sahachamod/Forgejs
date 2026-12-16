@@ -68,18 +68,22 @@ export function registerUiCommands(program: Command) {
         await ensureSharedUtil(webDir);
 
         const srcFile = path.join(componentsTemplateDir, key, entry.file);
-        const destDir = path.join(webSrcDir(root), "components", "ui");
+        const isPage = entry.category === "pages";
+        const destDir = isPage
+          ? path.join(webSrcDir(root), "pages")
+          : path.join(webSrcDir(root), "components", "ui");
+        const relDir = isPage ? "apps/web/src/pages" : "apps/web/src/components/ui";
         const destFile = path.join(destDir, entry.file);
 
         if (await fs.pathExists(destFile)) {
-          log.warn(`${entry.file} already exists in components/ui, skipping ${key}.`);
+          log.warn(`${entry.file} already exists in ${relDir}, skipping ${key}.`);
           continue;
         }
 
         await fs.ensureDir(destDir);
         await fs.copy(srcFile, destFile);
         installedAny = true;
-        log.success(`Installed ${chalk.bold(entry.title)} -> apps/web/src/components/ui/${entry.file}`);
+        log.success(`Installed ${chalk.bold(entry.title)} -> ${relDir}/${entry.file}`);
 
         if (entry.dependsOn?.length) {
           for (const dep of entry.dependsOn) {
@@ -95,7 +99,7 @@ export function registerUiCommands(program: Command) {
       }
 
       if (installedAny) {
-        console.log(`\nImport it with: ${chalk.green(`import { ... } from "@/components/ui/<Component>"`)}`);
+        console.log(`\nImport with: ${chalk.green(`import { ... } from "@/components/ui/<Component>"`)} or ${chalk.green(`"@/pages/<Page>"`)}`);
       }
     });
 
@@ -105,7 +109,6 @@ export function registerUiCommands(program: Command) {
     .action(async (names: string[]) => {
       const root = findProjectRoot(process.cwd());
       const registry = await loadRegistry();
-      const destDir = path.join(webSrcDir(root), "components", "ui");
 
       for (const rawName of names) {
         const key = rawName.toLowerCase();
@@ -114,13 +117,18 @@ export function registerUiCommands(program: Command) {
           log.error(`Unknown component "${rawName}". Run "forgejs ui:list" to see available components.`);
           continue;
         }
+        const isPage = entry.category === "pages";
+        const destDir = isPage
+          ? path.join(webSrcDir(root), "pages")
+          : path.join(webSrcDir(root), "components", "ui");
+        const relDir = isPage ? "apps/web/src/pages" : "apps/web/src/components/ui";
         const filePath = path.join(destDir, entry.file);
         if (!(await fs.pathExists(filePath))) {
           log.warn(`${entry.title} isn't installed, nothing to remove.`);
           continue;
         }
         await fs.remove(filePath);
-        log.success(`Removed ${entry.title} (apps/web/src/components/ui/${entry.file})`);
+        log.success(`Removed ${entry.title} (${relDir}/${entry.file})`);
       }
     });
 }

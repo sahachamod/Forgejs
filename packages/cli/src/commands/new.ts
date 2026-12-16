@@ -1,5 +1,6 @@
 import fs from "fs-extra";
 import path from "node:path";
+import { randomBytes } from "node:crypto";
 import prompts from "prompts";
 import { Command } from "commander";
 import { log } from "../utils/logger.js";
@@ -207,19 +208,26 @@ export function registerNewCommand(program: Command) {
         }
       }
 
-      // Create a working .env from .env.example so the app runs out of the box.
+      // Create a working .env from .env.example, replacing placeholder secrets
+      // with cryptographically random values so no two scaffolds share secrets.
       const envDirs = [targetDir, path.join(targetDir, "apps", "api"), path.join(targetDir, "apps", "web")];
       let envCreated = false;
+      const secretReplacements: [RegExp, () => string][] = [
+        [/forgejs-dev-jwt-secret-please-change-in-production/g, () => randomBytes(32).toString("hex")],
+        [/forgejs-dev-session-secret-please-change-in-production/g, () => randomBytes(32).toString("hex")],
+      ];
       for (const dir of envDirs) {
         const examplePath = path.join(dir, ".env.example");
         const envPath = path.join(dir, ".env");
         if (await fs.pathExists(examplePath)) {
-          await fs.copy(examplePath, envPath);
+          let content = await fs.readFile(examplePath, "utf8");
+          for (const [pattern, gen] of secretReplacements) content = content.replace(pattern, gen);
+          await fs.writeFile(envPath, content, "utf8");
           envCreated = true;
         }
       }
       if (envCreated) {
-        log.success(".env created from .env.example (already gitignored — edit it with your real credentials before deploying).");
+        log.success(".env created from .env.example with unique secrets (already gitignored).");
       }
 
       const preCommitHook = path.join(targetDir, ".husky", "pre-commit");

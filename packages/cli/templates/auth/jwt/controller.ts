@@ -71,6 +71,10 @@ export class AuthController {
   async completeOidcLogin(user: { id: string; email: string; name?: string; role: string }, reply: FastifyReply, redirectTo: string) {
     const accessToken = await this.signTokensAndSetRefreshCookie(user, reply);
     const target = new URL(redirectTo);
+    const allowed = new Set((process.env.CORS_ORIGIN ?? "http://localhost:5173").split(",").map(o => new URL(o.trim()).origin));
+    if (!allowed.has(target.origin)) {
+      return reply.code(400).send({ message: "Redirect origin not in CORS_ORIGIN allowlist." });
+    }
     target.hash = `access_token=${accessToken}`;
     return reply.redirect(target.href);
   }

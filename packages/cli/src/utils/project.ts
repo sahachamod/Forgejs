@@ -1,5 +1,6 @@
 import fs from "fs-extra";
 import path from "node:path";
+import { assertSafeName } from "./strings.js";
 
 export function findProjectRoot(startDir: string): string {
   let dir = startDir;
@@ -36,5 +37,7 @@ export type ForgeConfig = {
 };
 
 export async function readProjectConfig(projectRoot: string): Promise<ForgeConfig> {
-  return fs.readJSON(path.join(projectRoot, "forgejs.config.json"));
+  const config: ForgeConfig = await fs.readJSON(path.join(projectRoot, "forgejs.config.json"));
+  assertSafeName(config.name, "project name in forgejs.config.json");
+  return config;
 }

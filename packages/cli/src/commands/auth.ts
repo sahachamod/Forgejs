@@ -8,7 +8,10 @@ import { applyAuthStrategy, AUTH_STRATEGIES, AUTH_STRATEGY_LABELS, type AuthStra
 import { authTemplatesDir, scriptsDir } from "../utils/paths.js";
 import { run } from "../utils/exec.js";
 import { loadEnvFile } from "../utils/env.js";
+import { assertSafeName } from "../utils/strings.js";
 import type { DbDriver } from "../utils/database.js";
+
+const SAFE_EMAIL = /^[A-Za-z0-9._%+\-]+@[A-Za-z0-9.\-]+\.[A-Za-z]{2,}$/;
 
 const setUserRoleScript = path.join(scriptsDir, "set-user-role.mjs");
 
@@ -133,6 +136,17 @@ export function registerAuthCommand(program: Command) {
     .command("user:role <email> <role>")
     .description("Set a user's RBAC role by email (e.g. `forgejs user:role jane@example.com admin`)")
     .action(async (email: string, role: string) => {
+      if (!SAFE_EMAIL.test(email)) {
+        log.error(`Invalid email "${email}" - must be a valid email address.`);
+        process.exitCode = 1;
+        return;
+      }
+      try { assertSafeName(role, "role"); } catch (err) {
+        log.error((err as Error).message);
+        process.exitCode = 1;
+        return;
+      }
+
       const root = findProjectRoot(process.cwd());
       const config = await readProjectConfig(root);
 
