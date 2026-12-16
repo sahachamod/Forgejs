@@ -2,7 +2,8 @@
 "use strict";
 
 const { resolve } = require("path");
-const entry = resolve(__dirname, "..", "dist", "index.js");
+const { pathToFileURL } = require("url");
+const entry = pathToFileURL(resolve(__dirname, "..", "dist", "index.js")).href;
 
 async function run() {
   await import(entry);
