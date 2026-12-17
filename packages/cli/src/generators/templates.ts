@@ -1,4 +1,4 @@
-import { toCamelCase, toKebabCase, toPascalCase, toTableName } from "../utils/strings.js";
+import { toCamelCase, toKebabCase, toPascalCase, toSnakeCase, toTableName } from "../utils/strings.js";
 import { isSqlDriver, type DbDriver } from "../utils/database.js";
 
 export function controllerTemplate(rawName: string): { fileName: string; content: string } {
@@ -394,6 +394,160 @@ export default async function ${varName}Routes(fastify: FastifyInstance) {
   return { fileName: `${resource}.ts`, content, registerSnippet, importSnippet };
 }
 
+export function mailTemplate(rawName: string): { fileName: string; content: string } {
+  const name = toPascalCase(rawName).replace(/Mail$/, "");
+  const className = `${name}Mail`;
+
+  const content = `import type { MailMessage } from "./Mail.js";
+
+export class ${className} implements MailMessage {
+  subject = "${name} notification";
+
+  constructor(public readonly data: Record<string, unknown> = {}) {}
+
+  html(): string {
+    return \`
+      <div style="font-family: sans-serif; max-width: 600px; margin: 0 auto;">
+        <h1>\${this.subject}</h1>
+        <p>Hello,</p>
+        <p>This is the ${name} email template. Customize it in this file.</p>
+        <hr style="border: none; border-top: 1px solid #e5e7eb; margin: 24px 0;" />
+        <p style="color: #6b7280; font-size: 12px;">
+          Sent by \${process.env.APP_NAME ?? "ForgeJS App"}
+        </p>
+      </div>
+    \`;
+  }
+
+  text(): string {
+    return \`\${this.subject}\\n\\nHello,\\n\\nThis is the ${name} email template.\`;
+  }
+}
+`;
+
+  return { fileName: `${className}.ts`, content };
+}
+
+export function notificationTemplate(rawName: string): {
+  fileName: string;
+  content: string;
+  importSnippet: string;
+  registerSnippet: string;
+} {
+  const name = toPascalCase(rawName).replace(/Notification$/, "");
+  const className = `${name}Notification`;
+
+  const content = `import type { Notification, NotificationChannel } from "./Notification.js";
+
+interface ${name}Data {
+  // shape this notification's payload
+  userId: string;
+  message: string;
+}
+
+export class ${className} implements Notification<${name}Data> {
+  channels: NotificationChannel[] = ["database", "mail"];
+
+  constructor(public readonly data: ${name}Data) {}
+
+  toMail() {
+    return {
+      subject: "${name} notification",
+      html: \`<p>\${this.data.message}</p>\`,
+    };
+  }
+
+  toDatabase() {
+    return {
+      type: "${toSnakeCase(name)}",
+      userId: this.data.userId,
+      data: { message: this.data.message },
+      readAt: null,
+    };
+  }
+}
+`;
+
+  const importSnippet = `import { ${className} } from "./${className}.js";`;
+  const registerSnippet = `  ${className}: new ${className}({ userId: "", message: "" }),`;
+
+  return { fileName: `${className}.ts`, content, importSnippet, registerSnippet };
+}
+
+export function channelTemplate(rawName: string): { fileName: string; content: string } {
+  const name = toPascalCase(rawName).replace(/Channel$/, "");
+  const className = `${name}Channel`;
+  const event = toKebabCase(name);
+
+  const content = `import type { FastifyInstance } from "fastify";
+import type { WebSocket } from "ws";
+
+interface ${name}Payload {
+  // shape data sent over this channel
+  message: string;
+  userId?: string;
+}
+
+export class ${className} {
+  static path = "/ws/${event}";
+
+  static register(fastify: FastifyInstance) {
+    fastify.get(${className}.path, { websocket: true }, (socket: WebSocket, request) => {
+      socket.on("message", (raw: Buffer) => {
+        try {
+          const payload: ${name}Payload = JSON.parse(raw.toString());
+          // broadcast to all clients in this channel
+          for (const client of fastify.websocketServer.clients) {
+            if (client.readyState === 1) {
+              client.send(JSON.stringify({
+                channel: "${event}",
+                ...payload,
+                timestamp: new Date().toISOString(),
+              }));
+            }
+          }
+        } catch {
+          socket.send(JSON.stringify({ error: "Invalid message format" }));
+        }
+      });
+
+      socket.send(JSON.stringify({ channel: "${event}", status: "connected" }));
+    });
+  }
+}
+`;
+
+  return { fileName: `${className}.ts`, content };
+}
+
+export function scheduleTemplate(rawName: string): {
+  fileName: string;
+  content: string;
+  importSnippet: string;
+  registerSnippet: string;
+} {
+  const name = toPascalCase(rawName).replace(/Schedule$/, "");
+  const className = `${name}Schedule`;
+
+  const content = `import type { ScheduledTask } from "./Scheduler.js";
+
+export class ${className} implements ScheduledTask {
+  name = "${className}";
+  cron = "0 * * * *"; // every hour — adjust as needed
+
+  async handle() {
+    console.log(\`[${className}] Running at \${new Date().toISOString()}\`);
+    // implement your scheduled logic here
+  }
+}
+`;
+
+  const importSnippet = `import { ${className} } from "./${className}.js";`;
+  const registerSnippet = `  new ${className}(),`;
+
+  return { fileName: `${className}.ts`, content, importSnippet, registerSnippet };
+}
+
 export function testTemplate(rawName: string): { fileName: string; content: string } {
   const name = toPascalCase(rawName);
   const resource = toKebabCase(name);
@@ -484,4 +638,254 @@ describe("/api/${resource}", () => {
 `;
 
   return { fileName: `${name}.test.ts`, content };
+}
+
+export interface ResourceResult {
+  controller: { fileName: string; content: string; relPath: string };
+  model: { fileName: string; content: string; relPath: string };
+  migration: { fileName: string; content: string; relPath: string } | null;
+  route: { fileName: string; content: string; relPath: string; importSnippet: string; registerSnippet: string };
+  request: { fileName: string; content: string; relPath: string };
+  test: { fileName: string; content: string; relPath: string };
+}
+
+export function resourceTemplate(rawName: string, driver: DbDriver = "none"): ResourceResult {
+  const ctrl = controllerTemplate(rawName);
+  const model = modelTemplate(rawName, driver);
+  const route = routeTemplate(rawName);
+  const request = requestTemplate(rawName);
+  const test = testTemplate(rawName);
+  const migration = isSqlDriver(driver) ? migrationTemplate(`create_${toTableName(rawName)}_table`) : null;
+
+  return {
+    controller: { ...ctrl, relPath: `app/Http/Controllers/Api/V1/${ctrl.fileName}` },
+    model: { ...model, relPath: `app/Models/${model.fileName}` },
+    migration: migration ? { ...migration, relPath: `database/migrations/${migration.fileName}` } : null,
+    route: { ...route, relPath: `routes/${route.fileName}` },
+    request: { ...request, relPath: `app/Http/Requests/${request.fileName}` },
+    test: { ...test, relPath: `tests/Feature/${test.fileName}` },
+  };
+}
+
+export function crudPageTemplate(rawName: string): { fileName: string; content: string } {
+  const name = toPascalCase(rawName);
+  const resource = toKebabCase(name);
+  const label = name.replace(/([a-z])([A-Z])/g, "$1 $2");
+  const camel = toCamelCase(name);
+
+  const content = `import { useEffect, useState } from "react";
+
+interface ${name}Item {
+  id: string | number;
+  [key: string]: unknown;
+}
+
+const API_URL = \`\${import.meta.env.VITE_API_URL ?? "http://localhost:4000"}/api/${resource}\`;
+
+export default function ${name}CrudPage() {
+  const [items, setItems] = useState<${name}Item[]>([]);
+  const [loading, setLoading] = useState(true);
+  const [editing, setEditing] = useState<${name}Item | null>(null);
+  const [showForm, setShowForm] = useState(false);
+  const [form, setForm] = useState<Record<string, string>>({});
+  const [error, setError] = useState("");
+
+  async function fetchItems() {
+    setLoading(true);
+    try {
+      const res = await fetch(API_URL);
+      const json = await res.json();
+      setItems(json.data ?? []);
+    } catch {
+      setError("Failed to load ${label} items");
+    } finally {
+      setLoading(false);
+    }
+  }
+
+  useEffect(() => { fetchItems(); }, []);
+
+  async function handleSubmit(e: React.FormEvent) {
+    e.preventDefault();
+    setError("");
+    const method = editing ? "PUT" : "POST";
+    const url = editing ? \`\${API_URL}/\${editing.id}\` : API_URL;
+    try {
+      const res = await fetch(url, {
+        method,
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(form),
+      });
+      if (!res.ok) throw new Error(await res.text());
+      setShowForm(false);
+      setEditing(null);
+      setForm({});
+      await fetchItems();
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Save failed");
+    }
+  }
+
+  async function handleDelete(id: string | number) {
+    if (!confirm("Delete this ${label}?")) return;
+    try {
+      await fetch(\`\${API_URL}/\${id}\`, { method: "DELETE" });
+      await fetchItems();
+    } catch {
+      setError("Delete failed");
+    }
+  }
+
+  return (
+    <div className="mx-auto max-w-5xl p-6">
+      <div className="mb-6 flex items-center justify-between">
+        <h1 className="text-2xl font-bold text-gray-900 dark:text-white">${label} Management</h1>
+        <button
+          onClick={() => { setEditing(null); setForm({}); setShowForm(true); }}
+          className="rounded-lg bg-blue-600 px-4 py-2 text-sm font-medium text-white hover:bg-blue-700"
+        >
+          + New ${label}
+        </button>
+      </div>
+
+      {error && (
+        <div className="mb-4 rounded-lg bg-red-50 p-3 text-sm text-red-700 dark:bg-red-900/30 dark:text-red-400">
+          {error}
+        </div>
+      )}
+
+      {showForm && (
+        <form onSubmit={handleSubmit} className="mb-6 rounded-lg border border-gray-200 bg-white p-6 dark:border-gray-700 dark:bg-gray-800">
+          <h2 className="mb-4 text-lg font-semibold text-gray-900 dark:text-white">
+            {editing ? "Edit" : "Create"} ${label}
+          </h2>
+          <div className="mb-4">
+            <label className="mb-1 block text-sm font-medium text-gray-700 dark:text-gray-300">Name</label>
+            <input
+              type="text"
+              value={form.name ?? ""}
+              onChange={(e) => setForm({ ...form, name: e.target.value })}
+              className="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm dark:border-gray-600 dark:bg-gray-700 dark:text-white"
+              placeholder="Enter name..."
+            />
+          </div>
+          <div className="flex gap-2">
+            <button type="submit" className="rounded-lg bg-blue-600 px-4 py-2 text-sm text-white hover:bg-blue-700">
+              {editing ? "Update" : "Create"}
+            </button>
+            <button
+              type="button"
+              onClick={() => { setShowForm(false); setEditing(null); }}
+              className="rounded-lg border border-gray-300 px-4 py-2 text-sm text-gray-700 hover:bg-gray-50 dark:border-gray-600 dark:text-gray-300"
+            >
+              Cancel
+            </button>
+          </div>
+        </form>
+      )}
+
+      {loading ? (
+        <div className="py-12 text-center text-gray-500">Loading...</div>
+      ) : items.length === 0 ? (
+        <div className="py-12 text-center text-gray-500">No ${label} items yet. Create one to get started.</div>
+      ) : (
+        <div className="overflow-hidden rounded-lg border border-gray-200 dark:border-gray-700">
+          <table className="w-full text-left text-sm">
+            <thead className="bg-gray-50 text-xs uppercase text-gray-700 dark:bg-gray-800 dark:text-gray-400">
+              <tr>
+                <th className="px-6 py-3">ID</th>
+                {Object.keys(items[0]).filter((k) => k !== "id").slice(0, 4).map((k) => (
+                  <th key={k} className="px-6 py-3">{k}</th>
+                ))}
+                <th className="px-6 py-3 text-right">Actions</th>
+              </tr>
+            </thead>
+            <tbody>
+              {items.map((item) => (
+                <tr key={String(item.id)} className="border-t border-gray-200 bg-white dark:border-gray-700 dark:bg-gray-900">
+                  <td className="px-6 py-4 font-medium">{String(item.id)}</td>
+                  {Object.entries(item).filter(([k]) => k !== "id").slice(0, 4).map(([k, v]) => (
+                    <td key={k} className="px-6 py-4 text-gray-600 dark:text-gray-400">{String(v ?? "")}</td>
+                  ))}
+                  <td className="px-6 py-4 text-right">
+                    <button
+                      onClick={() => { setEditing(item); setForm(item as Record<string, string>); setShowForm(true); }}
+                      className="mr-2 text-blue-600 hover:underline dark:text-blue-400"
+                    >
+                      Edit
+                    </button>
+                    <button
+                      onClick={() => handleDelete(item.id)}
+                      className="text-red-600 hover:underline dark:text-red-400"
+                    >
+                      Delete
+                    </button>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      )}
+    </div>
+  );
+}
+`;
+
+  return { fileName: `${name}CrudPage.tsx`, content };
+}
+
+export function factoryTemplate(rawName: string): { fileName: string; content: string } {
+  const name = toPascalCase(rawName).replace(/Factory$/, "");
+  const camel = toCamelCase(name);
+  const className = `${name}Factory`;
+
+  const content = `import { randomUUID } from "node:crypto";
+
+export interface ${name}Attrs {
+  id?: string;
+  name?: string;
+  email?: string;
+  createdAt?: Date;
+  [key: string]: unknown;
+}
+
+let sequence = 0;
+
+export class ${className} {
+  private overrides: Partial<${name}Attrs> = {};
+
+  static new(overrides: Partial<${name}Attrs> = {}): ${className} {
+    const factory = new ${className}();
+    factory.overrides = overrides;
+    return factory;
+  }
+
+  make(overrides: Partial<${name}Attrs> = {}): ${name}Attrs {
+    sequence++;
+    return {
+      id: randomUUID(),
+      name: \`${name} \${sequence}\`,
+      email: \`${camel}-\${sequence}@test.local\`,
+      createdAt: new Date(),
+      ...this.overrides,
+      ...overrides,
+    };
+  }
+
+  makeMany(count: number, overrides: Partial<${name}Attrs> = {}): ${name}Attrs[] {
+    return Array.from({ length: count }, () => this.make(overrides));
+  }
+
+  static make(overrides: Partial<${name}Attrs> = {}): ${name}Attrs {
+    return ${className}.new().make(overrides);
+  }
+
+  static makeMany(count: number, overrides: Partial<${name}Attrs> = {}): ${name}Attrs[] {
+    return ${className}.new().makeMany(count, overrides);
+  }
+}
+`;
+
+  return { fileName: `${className}.ts`, content };
 }

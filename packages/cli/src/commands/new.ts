@@ -9,6 +9,7 @@ import { assertSafeName, toKebabCase } from "../utils/strings.js";
 import { run } from "../utils/exec.js";
 import { applyDbDriver, DB_DRIVERS, DB_DRIVER_LABELS, type DbDriver } from "../utils/database.js";
 import { applyAuthStrategy, AUTH_STRATEGIES, AUTH_STRATEGY_LABELS, type AuthStrategy } from "../utils/auth.js";
+import { type ProjectType, PROJECT_TYPES, PROJECT_TYPE_LABELS } from "../utils/project.js";
 
 const PLACEHOLDER = "__APP_NAME__";
 
@@ -104,8 +105,9 @@ export function registerNewCommand(program: Command) {
     .option("--no-install", "Skip installing dependencies")
     .option("--db <driver>", `Database driver: ${DB_DRIVERS.join(", ")}`)
     .option("--auth <strategy>", `Auth strategy: ${AUTH_STRATEGIES.join(", ")}`)
-    .option("--api-only", "Scaffold only the backend API - no apps/web, no frontend build/CI job")
-    .action(async (appName: string, opts: { install: boolean; db?: string; auth?: string; apiOnly?: boolean }) => {
+    .option("--type <type>", `Project type: ${PROJECT_TYPES.join(", ")}`)
+    .option("--api-only", "Shortcut for --type api")
+    .action(async (appName: string, opts: { install: boolean; db?: string; auth?: string; apiOnly?: boolean; type?: string }) => {
       try {
         assertSafeName(appName, "project name");
       } catch (error) {
@@ -123,68 +125,102 @@ export function registerNewCommand(program: Command) {
         return;
       }
 
-      let driver: DbDriver;
-      if (opts.db) {
-        if (!DB_DRIVERS.includes(opts.db as DbDriver)) {
-          log.error(`Unknown --db "${opts.db}". Choose one of: ${DB_DRIVERS.join(", ")}`);
+      // Resolve project type
+      let projectType: ProjectType;
+      if (opts.apiOnly) {
+        projectType = "api";
+      } else if (opts.type) {
+        if (!PROJECT_TYPES.includes(opts.type as ProjectType)) {
+          log.error(`Unknown --type "${opts.type}". Choose one of: ${PROJECT_TYPES.join(", ")}`);
           process.exitCode = 1;
           return;
         }
-        driver = opts.db as DbDriver;
+        projectType = opts.type as ProjectType;
       } else if (process.stdin.isTTY) {
         const answer = await prompts({
           type: "select",
-          name: "driver",
-          message: "Which database should this app use?",
-          choices: DB_DRIVERS.map((d) => ({ title: DB_DRIVER_LABELS[d], value: d })),
+          name: "projectType",
+          message: "What type of project do you want to create?",
+          choices: PROJECT_TYPES.map((t) => ({ title: PROJECT_TYPE_LABELS[t], value: t })),
           initial: 0,
         });
-        if (!answer.driver) {
-          log.warn("No database selected, defaulting to --db none.");
+        if (!answer.projectType) {
+          log.warn("No type selected, defaulting to full-stack.");
         }
-        driver = (answer.driver as DbDriver) ?? "none";
+        projectType = (answer.projectType as ProjectType) ?? "fullstack";
       } else {
-        driver = "none";
+        projectType = "fullstack";
       }
 
-      let authStrategy: AuthStrategy;
-      if (opts.auth) {
-        if (!AUTH_STRATEGIES.includes(opts.auth as AuthStrategy)) {
-          log.error(`Unknown --auth "${opts.auth}". Choose one of: ${AUTH_STRATEGIES.join(", ")}`);
-          process.exitCode = 1;
-          return;
+      const hasApi = true;
+      const hasWeb = projectType === "fullstack";
+
+      let driver: DbDriver = "none";
+      if (hasApi) {
+        if (opts.db) {
+          if (!DB_DRIVERS.includes(opts.db as DbDriver)) {
+            log.error(`Unknown --db "${opts.db}". Choose one of: ${DB_DRIVERS.join(", ")}`);
+            process.exitCode = 1;
+            return;
+          }
+          driver = opts.db as DbDriver;
+        } else if (process.stdin.isTTY) {
+          const answer = await prompts({
+            type: "select",
+            name: "driver",
+            message: "Which database should this app use?",
+            choices: DB_DRIVERS.map((d) => ({ title: DB_DRIVER_LABELS[d], value: d })),
+            initial: 0,
+          });
+          if (!answer.driver) {
+            log.warn("No database selected, defaulting to --db none.");
+          }
+          driver = (answer.driver as DbDriver) ?? "none";
         }
-        authStrategy = opts.auth as AuthStrategy;
-      } else if (process.stdin.isTTY) {
-        const answer = await prompts({
-          type: "select",
-          name: "strategy",
-          message: "Which auth strategy should this app use?",
-          choices: AUTH_STRATEGIES.map((s) => ({ title: AUTH_STRATEGY_LABELS[s], value: s })),
-          initial: 0,
-        });
-        authStrategy = (answer.strategy as AuthStrategy) ?? "none";
-      } else {
-        authStrategy = "none";
       }
 
-      log.title(`Forging ${kebabName}`);
-      log.info(`Copying project template...`);
-      await fs.copy(projectTemplateDir, targetDir);
-      await walkAndReplace(targetDir, kebabName);
+      let authStrategy: AuthStrategy = "none";
+      if (hasApi) {
+        if (opts.auth) {
+          if (!AUTH_STRATEGIES.includes(opts.auth as AuthStrategy)) {
+            log.error(`Unknown --auth "${opts.auth}". Choose one of: ${AUTH_STRATEGIES.join(", ")}`);
+            process.exitCode = 1;
+            return;
+          }
+          authStrategy = opts.auth as AuthStrategy;
+        } else if (process.stdin.isTTY) {
+          const answer = await prompts({
+            type: "select",
+            name: "strategy",
+            message: "Which auth strategy should this app use?",
+            choices: AUTH_STRATEGIES.map((s) => ({ title: AUTH_STRATEGY_LABELS[s], value: s })),
+            initial: 0,
+          });
+          authStrategy = (answer.strategy as AuthStrategy) ?? "none";
+        }
+      }
 
-      log.info(`Wiring up database driver: ${DB_DRIVER_LABELS[driver]}`);
-      await applyDbDriver(targetDir, kebabName, driver);
+      log.title(`Forging ${kebabName} (${PROJECT_TYPE_LABELS[projectType]})`);
 
-      if (authStrategy !== "none") {
-        log.info(`Wiring up auth: ${AUTH_STRATEGY_LABELS[authStrategy]}`);
-        await applyAuthStrategy(targetDir, kebabName, authStrategy, driver);
+      if (hasApi) {
+        log.info(`Copying project template...`);
+        await fs.copy(projectTemplateDir, targetDir);
+        await walkAndReplace(targetDir, kebabName);
+
+        log.info(`Wiring up database driver: ${DB_DRIVER_LABELS[driver]}`);
+        await applyDbDriver(targetDir, kebabName, driver);
+
+        if (authStrategy !== "none") {
+          log.info(`Wiring up auth: ${AUTH_STRATEGY_LABELS[authStrategy]}`);
+          await applyAuthStrategy(targetDir, kebabName, authStrategy, driver);
+        }
       }
 
       await fs.writeJSON(
         path.join(targetDir, "forgejs.config.json"),
         {
           name: kebabName,
+          type: projectType,
           database: { driver },
           auth: { strategy: authStrategy },
         },
@@ -199,8 +235,11 @@ export function registerNewCommand(program: Command) {
         ["github", ".github"],
         ["husky", ".husky"],
       ];
+      const renameDirs = [targetDir];
+      if (hasApi) renameDirs.push(path.join(targetDir, "apps", "api"));
+      if (hasWeb) renameDirs.push(path.join(targetDir, "apps", "web"));
       for (const [from, to] of renameMap) {
-        for (const dir of [targetDir, path.join(targetDir, "apps", "api"), path.join(targetDir, "apps", "web")]) {
+        for (const dir of renameDirs) {
           const fromPath = path.join(dir, from);
           if (await fs.pathExists(fromPath)) {
             await fs.move(fromPath, path.join(dir, to), { overwrite: true });
@@ -210,7 +249,9 @@ export function registerNewCommand(program: Command) {
 
       // Create a working .env from .env.example, replacing placeholder secrets
       // with cryptographically random values so no two scaffolds share secrets.
-      const envDirs = [targetDir, path.join(targetDir, "apps", "api"), path.join(targetDir, "apps", "web")];
+      const envDirs = [targetDir];
+      if (hasApi) envDirs.push(path.join(targetDir, "apps", "api"));
+      if (hasWeb) envDirs.push(path.join(targetDir, "apps", "web"));
       let envCreated = false;
       const secretReplacements: [RegExp, () => string][] = [
         [/forgejs-dev-jwt-secret-please-change-in-production/g, () => randomBytes(32).toString("hex")],
@@ -235,12 +276,12 @@ export function registerNewCommand(program: Command) {
         await fs.chmod(preCommitHook, 0o755);
       }
 
-      if (!opts.apiOnly) {
+      if (hasWeb) {
         await writeComponentsManifest(targetDir);
       }
 
-      if (opts.apiOnly) {
-        log.info("Stripping apps/web (--api-only)...");
+      if (!hasWeb && hasApi) {
+        log.info("Stripping apps/web (API-only)...");
         await stripWebApp(targetDir);
       }
 
@@ -254,11 +295,7 @@ export function registerNewCommand(program: Command) {
       }
 
       if (opts.install) {
-        log.info(
-          opts.apiOnly
-            ? "Installing dependencies with npm..."
-            : "Installing dependencies with npm (single install at the project root - apps/api and apps/web are npm workspaces)..."
-        );
+        log.info("Installing dependencies with npm (workspaces)...");
         try {
           await run("npm", ["install"], targetDir);
           log.success("Dependencies installed.");
@@ -281,11 +318,11 @@ export function registerNewCommand(program: Command) {
 
       log.title("Done! Next steps:");
       console.log(`  cd ${kebabName}`);
-      if (opts.apiOnly) {
+      if (projectType === "api") {
         console.log(`  forgejs dev                       # run the API at http://localhost:4000`);
       } else {
         console.log(`  forgejs ui:add navbar sidebar     # pull in prebuilt Tailwind components`);
-        console.log(`  forgejs dev                       # run the API (http://localhost:4000) + web (http://localhost:5173) together`);
+        console.log(`  forgejs dev                       # run API (http://localhost:4000) + web (http://localhost:5173)`);
       }
       if (authStrategy !== "none") {
         console.log(`\n  Auth endpoints under /api/auth: csrf, register, login, ${authStrategy === "jwt" ? "refresh, " : ""}logout, me`);

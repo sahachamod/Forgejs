@@ -4,7 +4,7 @@
 
 <br/>
 
-[![Typing SVG](https://readme-typing-svg.demolab.com?font=Fira+Code&weight=700&size=24&duration=3000&pause=1000&color=38BDF8&center=true&vCenter=true&multiline=true&repeat=true&width=750&height=70&lines=%E2%9A%A1+Scaffold+a+full-stack+app+in+10+seconds;%F0%9F%8E%A8+116+UI+Components+%2B+103+3D+Components;%F0%9F%9B%A1%EF%B8%8F+Production-hardened+from+day+one)](https://git.io/typing-svg)
+[![Typing SVG](https://readme-typing-svg.demolab.com?font=Fira+Code&weight=700&size=24&duration=3000&pause=1000&color=38BDF8&center=true&vCenter=true&multiline=true&repeat=true&width=750&height=70&lines=%E2%9A%A1+Scaffold+full-stack+TypeScript+apps+in+10+seconds;%F0%9F%8E%A8+122+UI+Components+%2B+103+3D+Components;%F0%9F%9B%A1%EF%B8%8F+Production-hardened+from+day+one;%F0%9F%94%A5+98+CLI+Commands+%7C+Deploy+Anywhere)](https://git.io/typing-svg)
 
 <br/>
 
@@ -31,8 +31,8 @@
 <td>
 
 ```
-  116 UI Components     103 3D Components     29 CLI Commands
-  10 Page Templates     Visual DB Designer    Production Ready
+  122 UI Components     103 3D Components     98 CLI Commands
+  16 Page Templates     Visual DB Designer    Production Ready
 ```
 
 </td>
@@ -85,10 +85,10 @@ cd my-app && npm install && forgejs dev
 |:---:|---|---|
 | **1** | One command, full stack | `forgejs new` scaffolds API + frontend + database + auth + CI/CD + `.env` in seconds |
 | **2** | Laravel-style architecture | Controllers, Models, Services, Middleware, Events, Jobs, Policies |
-| **3** | 116 UI components | Mobile-responsive Tailwind components with live visual gallery and SaaS dashboards |
+| **3** | 122 UI components | Mobile-responsive Tailwind components with live visual gallery and SaaS dashboards |
 | **4** | 103 3D components | Interactive Three.js scenes, backgrounds, buttons, effects (opt-in) |
 | **5** | Visual DB Designer | Browser-based ERD tool with SQL import/export at `/dev/database` |
-| **6** | 29 CLI commands | Generators for every layer of your app, not empty stubs |
+| **6** | 98 CLI commands | Generators for every layer of your app, not empty stubs |
 | **7** | 4 databases | PostgreSQL, MySQL, SQLite, MongoDB — chosen at scaffold time |
 | **8** | Auth built in | JWT or session, RBAC, SSO/OIDC, audit logging, argon2id hashing |
 | **9** | Production hardened | Helmet, rate limiting, CORS, CSRF, schema validation, Docker, CI/CD |
@@ -125,7 +125,7 @@ npx @sahan_chamod/forgejs new my-app
 <img src="https://capsule-render.vercel.app/api?type=rect&color=0:334155,100:0f172a&height=2" width="100%" />
 </div>
 
-## Complete Command Reference (29 Commands)
+## Complete Command Reference (98 Commands)
 
 <div align="center">
 
@@ -155,9 +155,11 @@ forgejs new my-app --db none --no-install
 forgejs new my-api --db postgres --api-only
 ```
 
-### Code Generators (15 commands)
+### Code Generators (22 commands)
 
 ```bash
+forgejs make:resource <Name>              # ⚡ Full resource: controller+model+migration+route+request+test
+forgejs make:crud <Name>                  # ⚡ Full CRUD: API resource + admin UI page
 forgejs make:controller <Name>             # CRUD controller (index/show/store/update/destroy)
 forgejs make:model <Name>                  # Knex model (SQL) or Mongoose schema (MongoDB)
 forgejs make:middleware <Name>             # Fastify preHandler middleware
@@ -171,6 +173,10 @@ forgejs make:route <name> -c <Controller>  # Route file, auto-registered in rout
 forgejs make:migration <name>              # Knex migration (SQL drivers only)
 forgejs make:seeder <Name>                 # Database seeder
 forgejs make:test <Name>                   # Feature test with CRUD stubs + auth placeholders
+forgejs make:mail <Name>                   # Transactional email template
+forgejs make:notification <Name>           # Multi-channel notification (email+DB+push)
+forgejs make:channel <Name>               # WebSocket channel with broadcasting
+forgejs make:schedule <Name>              # Cron-based scheduled task
 forgejs make:auth <session|jwt>            # Add/replace auth strategy on existing project
 forgejs make:auth-pages                    # Generate SignUp/SignIn React pages
 ```
@@ -226,7 +232,7 @@ forgejs user:role support@company.com moderator
 ### UI Components (5 commands)
 
 ```bash
-forgejs ui:list                            # Browse all 116 components with descriptions
+forgejs ui:list                            # Browse all 122 components with descriptions
 forgejs ui:add <names...>                  # Install components (pages → src/pages/, UI → src/components/ui/)
 forgejs ui:remove <names...>              # Remove installed components
 forgejs ui:mui                             # Add Material UI (ThemeProvider + CssBaseline)
@@ -259,6 +265,8 @@ forgejs ui:add barchart linechart areachart donutchart piechart heatmap sparklin
 forgejs ui:add signinpage signuppage forgotpasswordpage landingpage
 forgejs ui:add admindashboard superadmindashboard searchdashboard
 forgejs ui:add userprofilepage navbardark dashboardsidebar
+forgejs ui:add notfoundpage servererrorpage settingspage
+forgejs ui:add billingpage onboardingpage changelogpage
 
 # Remove components
 forgejs ui:remove sidebar modal
@@ -290,13 +298,178 @@ forgejs gh:protect --yes
 forgejs gh:protect --branch develop --reviews 2
 ```
 
+### Infrastructure (3 commands)
+
+```bash
+forgejs storage:init                       # Add file storage (local + S3/R2)
+forgejs cache:init                         # Add caching layer (memory + Redis)
+forgejs ws:init                            # Add WebSocket support + React hook
+```
+
+**Usage:**
+```bash
+forgejs storage:init       # Creates config/storage.ts + Services/Storage.ts
+forgejs cache:init         # Creates config/cache.ts + Services/Cache.ts
+forgejs ws:init            # Creates plugins/websocket.ts + useWebSocket hook
+```
+
+### Deployment (1 command)
+
+```bash
+forgejs deploy [options]                   # Deploy to Docker, Railway, Fly.io, or Render
+  --target <platform>                      #   docker | railway | fly | render
+  --dry-run                                #   Generate config without deploying
+```
+
+**Usage:**
+```bash
+forgejs deploy                             # Interactive platform selector
+forgejs deploy --target docker             # Build Docker image
+forgejs deploy --target fly --dry-run      # Generate fly.toml only
+forgejs deploy --target railway            # Deploy to Railway
+```
+
+### API & Integrations (3 commands)
+
+```bash
+forgejs api:version <version>              # Create a versioned API route group (/api/v2/)
+forgejs api:export [-o path]               # Export OpenAPI spec + TypeScript client
+forgejs graphql:init                       # Add GraphQL layer (Mercurius + GraphiQL)
+```
+
+**Usage:**
+```bash
+forgejs api:version v2                     # Creates routes/v2/ with prefix /api/v2/
+forgejs api:export                         # Exports openapi.json + api-client.ts
+forgejs api:export -o spec.json            # Custom output path
+forgejs graphql:init                       # Creates graphql/ + /graphql endpoint
+```
+
+### Testing (1 command)
+
+```bash
+forgejs test:e2e                           # Set up Playwright for end-to-end testing
+```
+
+**Usage:**
+```bash
+forgejs test:e2e                           # Creates playwright.config.ts + e2e/ specs
+# Then: npm install && npx playwright install && npm run test:e2e
+```
+
+### i18n, Storybook, Environment (3 commands)
+
+```bash
+forgejs i18n:init                          # Add internationalization (translations + React hook)
+forgejs storybook:init                     # Set up Storybook for component dev
+forgejs env:encrypt                        # Encrypt .env into .env.vault for git
+forgejs env:decrypt                        # Decrypt .env.vault back to .env
+```
+
+**Usage:**
+```bash
+forgejs i18n:init                          # Creates i18n/ + useTranslation hook + LocaleMiddleware
+forgejs storybook:init                     # Creates .storybook/ config + sample story
+forgejs env:encrypt                        # AES-256-GCM encrypted vault file
+forgejs env:decrypt                        # Restore .env from vault
+```
+
+### Plugin System (3 commands)
+
+```bash
+forgejs plugin:create <name>               # Scaffold a new ForgeJS plugin
+forgejs plugin:install <package>           # Install a plugin from npm
+forgejs plugin:list                        # List installed plugins
+```
+
+### Production Readiness (11 commands)
+
+```bash
+forgejs queue:init                         # BullMQ job queue with Redis workers
+forgejs rate-limit:init                    # API rate limiting (@fastify/rate-limit)
+forgejs cors:init                          # CORS configuration with env-based origins
+forgejs health:init                        # Health/ready/live endpoints with DB probes
+forgejs mail:init                          # Email provider (Resend / SendGrid / SMTP)
+forgejs log:init                           # Structured logging (Pino + pretty dev)
+forgejs sentry:init                        # Error tracking + APM (API + Web)
+forgejs feature-flag:init                  # Feature flags with rollouts & allowlists
+forgejs search:init                        # Full-text search (MeiliSearch)
+forgejs backup:db                          # Database backup (pg_dump / mysqldump / copy)
+forgejs backup:restore <file>              # Restore database from backup
+```
+
+### Developer Experience (6 commands)
+
+```bash
+forgejs tinker                             # Interactive REPL with models & services
+forgejs ci:init                            # CI/CD pipeline (GitHub Actions / GitLab CI)
+forgejs docker:compose                     # Docker Compose with DB, Redis, MinIO, Mailpit
+forgejs lint:init                          # ESLint + Prettier with ForgeJS conventions
+forgejs pwa:init                           # Progressive Web App (manifest + service worker)
+forgejs make:factory <name>                # Model factory for generating test data
+
+# ── SaaS Essentials ──
+forgejs stripe:init                        # Stripe payments, subscriptions & webhook handlers
+forgejs oauth:init                         # Social login (Google, GitHub, Discord)
+forgejs tenant:init                        # Multi-tenancy with row-level isolation
+forgejs webhook:init                       # Webhook sender (HMAC-signed, retry) + receiver
+forgejs analytics:init                     # Event tracking (PostHog / Mixpanel / custom)
+
+# ── Database & Runtime ──
+forgejs cron:start                         # Run scheduled tasks from make:schedule
+forgejs db:fresh                           # Drop all tables + re-migrate + seed
+forgejs db:studio                          # Browser-based database viewer
+forgejs mock:server                        # JSON mock API server for frontend dev
+
+# ── SEO & Growth ──
+forgejs seo:init                           # SeoHead component, sitemap, robots.txt, Open Graph
+forgejs email-template:init                # HTML email system with layout & templates
+forgejs make:email <name>                  # Create a new email template
+forgejs admin:generate User Product        # Auto-generate CRUD admin panel from models
+
+# ── DX Polish ──
+forgejs doctor                             # Diagnose project health (Node, deps, config)
+forgejs upgrade                            # Self-update ForgeJS CLI
+forgejs workspace:add <name>               # Add a new package to the monorepo
+
+# ── Enterprise & Automation ──
+forgejs rbac:init                          # Roles & permissions with guard middleware
+forgejs make:validator <name>              # TypeBox request validation schema
+forgejs make:dto <name>                    # Data Transfer Object for API responses
+forgejs api:docs                           # Swagger UI documentation at /docs
+forgejs queue:dashboard                    # Bull Board job monitoring UI
+forgejs realtime:init                      # Server-Sent Events (SSE) for real-time
+forgejs notification:push                  # Web push notifications (VAPID)
+forgejs monit                              # Process monitor endpoint (/api/monit)
+forgejs changelog:generate                 # Auto-changelog from conventional commits
+forgejs license:check                      # Dependency license compliance audit
+forgejs db:diagram                         # ER diagram (Mermaid) from migrations
+forgejs perf:analyze                       # Bundle size analysis
+forgejs a11y:audit                         # Accessibility audit (axe-core)
+```
+
+### Dev Server (Platform Selector)
+
+```bash
+forgejs dev                                # Interactive: choose API, Web, or Full-Stack
+forgejs dev --all                          # Run all available platforms
+forgejs dev --api                          # API only
+forgejs dev --web                          # Web only
+```
+
+### Interactive Mode
+
+```bash
+forgejs menu                               # Open interactive command menu (arrow keys)
+```
+
 <br/>
 
 <div align="center">
 <img src="https://capsule-render.vercel.app/api?type=rect&color=0:0f172a,100:334155&height=2" width="100%" />
 </div>
 
-## The 116 UI Components
+## The 122 UI Components
 
 <div align="center">
 
@@ -315,7 +488,7 @@ Every scaffolded project ships with a **visual component gallery** at `/componen
 | **Data Display** | 24 | Avatar, AvatarGroup, Table, Pagination, StatCard, Rating, Timeline, DescriptionList, Chip, TreeView, Calendar, List, PricingCard, TestimonialCard, FeatureCard, UserCard, MetricBar, ActivityFeed, FileList, SortableHeader, KanbanColumn, Stat, ComparisonTable, Marquee |
 | **Utility** | 9 | CopyButton, Kbd, CodeBlock, Truncate, Highlight, ScrollToTop, ThemeSwitcher, VisuallyHidden, StepperForm |
 | **Charts** | 11 | BarChart, HorizontalBarChart, LineChart, MultiLineChart, AreaChart, DonutChart, PieChart, Sparkline, ProgressRing, RadarChart, Heatmap |
-| **Pages** | 10 | SignIn, SignUp, ForgotPassword, Landing, AdminDashboard, SuperAdminDashboard, SearchDashboard, UserProfile, NavbarDark, DashboardSidebar |
+| **Pages** | 16 | SignIn, SignUp, ForgotPassword, Landing, AdminDashboard, SuperAdminDashboard, SearchDashboard, UserProfile, NavbarDark, DashboardSidebar, NotFound (404), ServerError (500), Settings, Billing, Onboarding, Changelog |
 
 <br/>
 
@@ -408,10 +581,10 @@ flowchart LR
 
 ```mermaid
 flowchart TB
-    CLI["forgejs CLI (29 commands)"] -->|new| Project
+    CLI["forgejs CLI (98 commands)"] -->|new| Project
     subgraph Project["Generated project (npm workspace)"]
         API["apps/api — Fastify<br/>Controllers, Middleware, Models<br/>Services, Events, Jobs, Policies<br/>Routes, Database, Storage"]
-        WEB["apps/web — React + Vite + Tailwind<br/>116 UI Components, 10 Page Templates<br/>Visual DB Designer, Documentation<br/>103 3D Components (opt-in)"]
+        WEB["apps/web — React + Vite + Tailwind<br/>122 UI Components, 16 Page Templates<br/>Visual DB Designer, Documentation<br/>103 3D Components (opt-in)"]
     end
     CLI -->|"make:*"| API
     CLI -->|"ui:add / ui:3d"| WEB
@@ -485,7 +658,7 @@ flowchart TB
 |---|---|---|
 | Home | `/` | Project dashboard with quick links |
 | Documentation | `/docs` | Full framework guide (Laravel-style sidebar) |
-| Component Gallery | `/components` | Live previews of all 116 UI components |
+| Component Gallery | `/components` | Live previews of all 122 UI components |
 | Database Designer | `/dev/database` | Visual ERD with SQL editor |
 | API Docs | `:4000/docs` | Auto-generated Swagger/OpenAPI |
 | 3D Gallery | `/3d` | 103 ThreeUI components (after `ui:3d`) |
@@ -672,7 +845,7 @@ The project was scaffolded with `--api-only`. Run `forgejs info` to check.
 
 <div align="center">
 
-[![Typing SVG](https://readme-typing-svg.demolab.com?font=Fira+Code&weight=700&size=22&duration=4000&pause=2000&color=94A3B8&center=true&vCenter=true&width=700&lines=Built+for+shipping+full-stack+apps+fast.;116+components.+103+3D+scenes.+29+commands.;MIT+licensed.+Star+it+if+it+saved+you+time+%E2%AD%90)](https://git.io/typing-svg)
+[![Typing SVG](https://readme-typing-svg.demolab.com?font=Fira+Code&weight=700&size=22&duration=4000&pause=2000&color=94A3B8&center=true&vCenter=true&width=700&lines=Built+for+shipping+full-stack+apps+fast.;122+components.+103+3D+scenes.+98+commands.;MIT+licensed.+Star+it+if+it+saved+you+time+%E2%AD%90)](https://git.io/typing-svg)
 
 <br/>
 

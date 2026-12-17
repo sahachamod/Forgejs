@@ -33,6 +33,10 @@ export function toKebabCase(input: string): string {
     .toLowerCase();
 }
 
+export function toSnakeCase(input: string): string {
+  return toKebabCase(input).replace(/-/g, "_");
+}
+
 export function toTableName(input: string): string {
   const kebab = toKebabCase(input);
   const snake = kebab.replace(/-/g, "_");

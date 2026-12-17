@@ -127,5 +127,11 @@
   "searchdashboard": { "title": "SearchDashboard", "description": "Search results page with filters, categories, list/grid view toggle, and sorting.", "file": "SearchDashboard.tsx", "category": "pages" },
   "userprofilepage": { "title": "UserProfilePage", "description": "User profile page with editable info, security settings, connected accounts, and notifications.", "file": "UserProfilePage.tsx", "category": "pages" },
   "navbardark": { "title": "NavbarDark", "description": "Dark-themed responsive navbar with logo, links, and mobile hamburger menu.", "file": "NavbarDark.tsx", "category": "pages" },
-  "dashboardsidebar": { "title": "DashboardSidebar", "description": "Collapsible dashboard sidebar with nested menu, badges, user section, and expand/collapse.", "file": "DashboardSidebar.tsx", "category": "pages" }
+  "dashboardsidebar": { "title": "DashboardSidebar", "description": "Collapsible dashboard sidebar with nested menu, badges, user section, and expand/collapse.", "file": "DashboardSidebar.tsx", "category": "pages" },
+  "notfoundpage": { "title": "NotFoundPage", "description": "404 error page with go-back and go-home buttons.", "file": "NotFoundPage.tsx", "category": "pages" },
+  "servererrorpage": { "title": "ServerErrorPage", "description": "500 server error page with retry button and error code.", "file": "ServerErrorPage.tsx", "category": "pages" },
+  "settingspage": { "title": "SettingsPage", "description": "Settings page with tabbed sections: profile, account, notifications, appearance.", "file": "SettingsPage.tsx", "category": "pages" },
+  "billingpage": { "title": "BillingPage", "description": "Billing page with plan selector, payment method, invoice history, and annual toggle.", "file": "BillingPage.tsx", "category": "pages" },
+  "onboardingpage": { "title": "OnboardingPage", "description": "Multi-step onboarding wizard with progress bar, radio/checkbox inputs, and completion state.", "file": "OnboardingPage.tsx", "category": "pages" },
+  "changelogpage": { "title": "ChangelogPage", "description": "Changelog timeline with version badges, categorized changes, and alternating layout.", "file": "ChangelogPage.tsx", "category": "pages" }
 }

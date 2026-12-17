@@ -30,8 +30,16 @@ export function webSrcDir(projectRoot: string): string {
   return path.join(projectRoot, "apps", "web", "src");
 }
 
+export type ProjectType = "fullstack" | "api";
+export const PROJECT_TYPES: ProjectType[] = ["fullstack", "api"];
+export const PROJECT_TYPE_LABELS: Record<ProjectType, string> = {
+  fullstack: "Full-Stack (API + Web)",
+  api: "API Only (Fastify backend)",
+};
+
 export type ForgeConfig = {
   name: string;
+  type: ProjectType;
   database: { driver: string };
   auth?: { strategy: string };
 };
